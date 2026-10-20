@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>PixelSteg · LSB Steganography</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #0a0f1e;
+            --card: #141c2f;
+            --border: #26334d;
+            --accent: #4f8cf7;
+            --accent-glow: rgba(79, 140, 247, 0.25);
+            --text: #edf2fb;
+            --text-muted: #8896b8;
+            --radius: 14px;
+            --shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+            --red: #e74c5e;
+            --green: #4ade80;
+            --yellow: #facc15;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 14px 50px;
+            background-image: radial-gradient(ellipse at 20% 50%, rgba(79, 140, 247, 0.05) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 50%, rgba(79, 140, 247, 0.05) 0%, transparent 70%);
+        }
+        header {
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 22px;
+            width: 100%;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        header .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 12px;
+            border-radius: 100px;
+            margin-left: 8px;
+            -webkit-text-fill-color: #fff;
+            vertical-align: middle;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .toggle-wrap {
+            display: flex;
+            background: var(--card);
+            border-radius: 60px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+            width: 100%;
+            max-width: 480px;
+            flex-shrink: 0;
+        }
+        .toggle-btn {
+            flex: 1;
+            padding: 10px 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 1;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        .toggle-btn.active {
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+        .toggle-btn:not(.active):hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .panels {
+            width: 100%;
+            max-width: 780px;
+            position: relative;
+        }
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 22px 28px;
+            box-shadow: var(--shadow);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .panel.hidden {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+            visibility: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+        }
+        .panel.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            visibility: visible;
+            pointer-events: auto;
+            position: relative;
+        }
+        .panel h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .panel .sub {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: -4px;
+            margin-bottom: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            align-items: center;
+        }
+        .row>label {
+            flex: 1 0 110px;
+            font-weight: 500;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .row>input,
+        .row>textarea,
+        .row>select {
+            flex: 2 1 170px;
+        }
+        input[type="file"] {
+            background: var(--bg);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1.5px dashed var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            width: 100%;
+            transition: border-color 0.25s;
+        }
+        input[type="file"]:hover {
+            border-color: var(--accent);
+        }
+        input[type="file"]::file-selector-button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.2s;
+        }
+        input[type="file"]::file-selector-button:hover {
+            background: #3a7be0;
+        }
+        select {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            width: 100%;
+            transition: border-color 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            appearance: auto;
+        }
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        select option {
+            background: var(--card);
+            color: var(--text);
+        }
+        input[type="password"],
+        input[type="number"],
+        input[type="text"] {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            width: 100%;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        textarea {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            padding: 8px 12px;
+            resize: vertical;
+            min-height: 70px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            width: 100%;
+            line-height: 1.5;
+        }
+        textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .range-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 2 1 170px;
+        }
+        .range-wrap input[type="range"] {
+            flex: 1;
+            min-width: 70px;
+            accent-color: var(--accent);
+            background: var(--bg);
+            height: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .range-wrap .value {
+            min-width: 26px;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .capacity-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+            padding: 6px 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .capacity-row .cap-item {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .capacity-row .cap-item strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .capacity-row .cap-item.accent {
+            color: var(--accent);
+        }
+        .capacity-row .cap-item.accent strong {
+            color: var(--accent);
+        }
+
+        .adv-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 14px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        .adv-toggle:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+        .adv-toggle .arrow {
+            transition: transform 0.3s ease;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+        .adv-toggle .arrow.open {
+            transform: rotate(90deg);
+        }
+        .adv-settings {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 0;
+        }
+        .adv-settings.open {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 4px;
+        }
+        .adv-settings .row {
+            gap: 8px 14px;
+        }
+        .adv-settings .row>label {
+            flex: 1 0 90px;
+            font-size: 0.78rem;
+        }
+
+        button.primary,
+        button.danger {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            border: none;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        button.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        button.primary:hover {
+            background: #3a7be0;
+            box-shadow: 0 6px 24px var(--accent-glow);
+        }
+        button.primary:active {
+            transform: scale(0.98);
+        }
+        button.danger {
+            background: var(--red);
+            color: #fff;
+        }
+        button.danger:hover {
+            background: #c0392b;
+        }
+        button.danger:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .result-box {
+            margin-top: 4px;
+            padding: 14px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+        .result-box.show {
+            display: block;
+        }
+        .result-box label {
+            font-weight: 500;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .preview-grid .preview-item {
+            background: #0a0f1e;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+        .preview-grid .preview-item .label {
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            z-index: 2;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+        }
+        .preview-grid .preview-item .label.marked {
+            color: var(--red);
+        }
+        .preview-grid .preview-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            max-height: 220px;
+            background: #0a0f1e;
+        }
+        .preview-grid .preview-item .badge-mark {
+            position: absolute;
+            bottom: 6px;
+            right: 8px;
+            background: rgba(231, 76, 94, 0.85);
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+        .preview-grid .preview-item .badge-original {
+            position: absolute;
+            bottom: 6px;
+            right: 8px;
+            background: rgba(79, 140, 247, 0.7);
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+
+        @media (max-width: 560px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .preview-grid .preview-item img {
+                max-height: 180px;
+            }
+        }
+
+        #decryptedMessage {
+            font-family: 'JetBrains Mono', 'Menlo', monospace;
+            font-size: 0.9rem;
+            color: var(--green);
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 4px 0;
+        }
+        .msg-not-found {
+            color: var(--yellow);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .msg-success {
+            color: var(--green);
+        }
+        .msg-error {
+            color: var(--red);
+        }
+        .msg-info {
+            color: var(--accent);
+        }
+
+        .status-banner {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            background: var(--bg);
+            border-left: 3px solid var(--text-muted);
+            margin: 2px 0 4px;
+        }
+        .status-banner.info {
+            border-left-color: var(--accent);
+            color: var(--text-muted);
+        }
+        .status-banner.success {
+            border-left-color: var(--green);
+            color: var(--green);
+        }
+        .status-banner.error {
+            border-left-color: var(--red);
+            color: var(--red);
+        }
+        .status-banner.warning {
+            border-left-color: var(--yellow);
+            color: var(--yellow);
+        }
+        .status-banner .highlight {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .sanitize-result {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .sanitize-result strong {
+            color: var(--text);
+        }
+
+        .inline-flex {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mt-1 {
+            margin-top: 4px;
+        }
+        .mb-1 {
+            margin-bottom: 4px;
+        }
+        .gap-1 {
+            gap: 4px;
+        }
+
+        .file-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+        }
+        .file-row input[type="file"] {
+            flex: 2 1 200px;
+        }
+        .file-row select {
+            flex: 1 1 140px;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 14px 8px 36px;
+            }
+            header h1 {
+                font-size: 1.6rem;
+            }
+            .panel {
+                padding: 16px 12px 20px;
+                gap: 12px;
+            }
+            .row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+            .row>label {
+                flex: 1 1 auto;
+            }
+            .row>input,
+            .row>textarea,
+            .row>select {
+                flex: 1 1 auto;
+            }
+            .range-wrap {
+                flex: 1 1 auto;
+            }
+            .toggle-btn {
+                font-size: 0.7rem;
+                padding: 8px 6px;
+            }
+            .adv-settings .row {
+                gap: 4px;
+            }
+            .capacity-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                padding: 8px 12px;
+            }
+            .file-row {
+                flex-direction: column;
+            }
+            .file-row input[type="file"] {
+                flex: 1 1 auto;
+            }
+            .file-row select {
+                flex: 1 1 auto;
+            }
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (pointer: coarse) {
+            button.primary,
+            button.danger,
+            .toggle-btn,
+            .adv-toggle,
+            input[type="file"] {
+                min-height: 44px;
+            }
+            input[type="file"]::file-selector-button {
+                padding: 8px 16px;
+            }
+            select {
+                min-height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PixelSteg <span class="badge">LSB</span></h1>
+        <p>Hide or extract secrets in PNG images — 100% client-side.</p>
+    </header>
+
+    <div class="toggle-wrap" role="group">
+        <button class="toggle-btn active" data-mode="encrypt" id="toggleEncrypt">🔒 Hide</button>
+        <button class="toggle-btn" data-mode="decrypt" id="toggleDecrypt">🔓 Extract</button>
+        <button class="toggle-btn" data-mode="sanitize" id="toggleSanitize">🧹 Sanitize</button>
+    </div>
+
+    <div class="panels">
+
+        <!-- ═══ ENCRYPT PANEL ═══ -->
+        <div id="panelEncrypt" class="panel visible">
+            <h2>🖊️ Hide a Secret</h2>
+            <div class="sub">Embed a message into a PNG image.</div>
+
+            <div class="file-row">
+                <input type="file" id="encFile" accept="image/png,image/*" />
+                <select id="encSample" aria-label="Sample images">
+                    <option value="">📁 Choose a sample…</option>
+                    <option value="gradient">🌈 Gradient</option>
+                    <option value="checker">🧩 Checkerboard</option>
+                    <option value="nature">🌿 Nature</option>
+                    <option value="city">🌆 Cityscape</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <label for="secretMsg">✏️ Secret message</label>
+                <textarea id="secretMsg" placeholder="Type your hidden message here…" rows="2"></textarea>
+            </div>
+
+            <!-- Capacity — always visible -->
+            <div class="capacity-row">
+                <span class="cap-item">📦 Capacity: <strong id="capacityDisplay">—</strong> chars</span>
+                <span class="cap-item accent">✏️ Used: <strong id="usedDisplay">0</strong></span>
+                <span class="cap-item" id="bitsDisplay">🔢 1 bit/channel</span>
+            </div>
+
+            <button class="adv-toggle" id="encAdvToggle" type="button">
+                <span class="arrow">▶</span> Advanced Settings
+            </button>
+
+            <div class="adv-settings" id="encAdvSettings">
+                <div class="row">
+                    <label>🔑 Password</label>
+                    <input type="password" id="encPassword" placeholder="Optional encryption password" />
+                </div>
+                <div class="row">
+                    <label>📊 Bits / channel</label>
+                    <div class="range-wrap">
+                        <input type="range" id="bitsSlider" min="1" max="4" value="1" step="1" />
+                        <span class="value" id="bitsValue">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="primary" id="encryptBtn">⬇️ Embed &amp; Download PNG</button>
+
+            <div id="encResult" class="result-box">
+                <label>📸 Preview</label>
+                <div class="preview-grid">
+                    <div class="preview-item">
+                        <span class="label">📥 Original</span>
+                        <img id="origPreview" alt="Original" />
+                        <span class="badge-original">original</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="label marked">🔴 Changed pixels</span>
+                        <img id="stegoPreview" alt="Stego with marks" />
+                        <span class="badge-mark">⬡ changed</span>
+                    </div>
+                </div>
+                <div style="margin-top:8px;font-size:0.75rem;color:var(--text-muted);text-align:center;">
+                    💡 Red pixels show where data was embedded. Right‑click an image to save manually.
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ DECRYPT PANEL ═══ -->
+        <div id="panelDecrypt" class="panel hidden">
+            <h2>🔍 Extract a Secret</h2>
+            <div class="sub">Recover a hidden message from a steganographic PNG.</div>
+
+            <div class="file-row">
+                <input type="file" id="decFile" accept="image/png,image/*" />
+                <select id="decSample" aria-label="Sample images">
+                    <option value="">📁 Choose a sample…</option>
+                    <option value="gradient">🌈 Gradient</option>
+                    <option value="checker">🧩 Checkerboard</option>
+                    <option value="nature">🌿 Nature</option>
+                    <option value="city">🌆 Cityscape</option>
+                </select>
+            </div>
+
+            <div id="decStatus" class="status-banner info">
+                💡 Select an image, then click <strong>Extract</strong>.
+            </div>
+
+            <button class="adv-toggle" id="decAdvToggle" type="button">
+                <span class="arrow">▶</span> Advanced Settings
+            </button>
+
+            <div class="adv-settings" id="decAdvSettings">
+                <div class="row">
+                    <label>🔑 Password</label>
+                    <input type="password" id="decPassword" placeholder="Password used for encryption" />
+                </div>
+                <div class="row">
+                    <label>📊 Bits / channel</label>
+                    <div class="range-wrap">
+                        <input type="range" id="decBitsSlider" min="1" max="4" value="1" step="1" />
+                        <span class="value" id="decBitsValue">1</span>
+                    </div>
+                </div>
+                <div class="row" style="font-size:0.75rem;color:var(--text-muted);">
+                    <span>💡 Try different bits settings if extraction fails.</span>
+                </div>
+            </div>
+
+            <button class="primary" id="decryptBtn">🔎 Extract Message</button>
+
+            <div id="decResult" class="result-box">
+                <label>📨 Extracted message</label>
+                <div id="decryptedMessage"></div>
+            </div>
+        </div>
+
+        <!-- ═══ SANITIZE PANEL ═══ -->
+        <div id="panelSanitize" class="panel hidden">
+            <h2>🧹 Wipe Hidden Data</h2>
+            <div class="sub">Zero out all LSBs to destroy any embedded secrets.</div>
+
+            <div class="file-row">
+                <input type="file" id="sanFile" accept="image/png,image/*" />
+                <select id="sanSample" aria-label="Sample images">
+                    <option value="">📁 Choose a sample…</option>
+                    <option value="gradient">🌈 Gradient</option>
+                    <option value="checker">🧩 Checkerboard</option>
+                    <option value="nature">🌿 Nature</option>
+                    <option value="city">🌆 Cityscape</option>
+                </select>
+            </div>
+
+            <div id="sanStatus" class="status-banner info">
+                💡 Select an image to permanently wipe all hidden LSB data.
+            </div>
+
+            <button class="danger" id="sanitizeBtn">⚠️ Sanitize &amp; Download</button>
+
+            <div id="sanResult" class="result-box">
+                <label>✅ Result</label>
+                <div class="sanitize-result" id="sanitizeResult"></div>
+                <div class="preview-grid" style="margin-top:8px;">
+                    <div class="preview-item">
+                        <span class="label">📥 Original</span>
+                        <img id="sanOrigPreview" alt="Original" />
+                        <span class="badge-original">original</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="label">🧹 Sanitized</span>
+                        <img id="sanOutput" alt="Sanitized" />
+                        <span class="badge-mark">✓ wiped</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <canvas id="canvas" style="display:none;"></canvas>
+    <canvas id="canvas2" style="display:none;"></canvas>
+
+    <script>
+        // ─── DOM refs ──────────────────────────────────────────────
+        const encFile = document.getElementById('encFile');
+        const decFile = document.getElementById('decFile');
+        const sanFile = document.getElementById('sanFile');
+        const encSample = document.getElementById('encSample');
+        const decSample = document.getElementById('decSample');
+        const sanSample = document.getElementById('sanSample');
+        const secretMsg = document.getElementById('secretMsg');
+        const encPassword = document.getElementById('encPassword');
+        const decPassword = document.getElementById('decPassword');
+        const bitsSlider = document.getElementById('bitsSlider');
+        const decBitsSlider = document.getElementById('decBitsSlider');
+        const bitsValue = document.getElementById('bitsValue');
+        const decBitsValue = document.getElementById('decBitsValue');
+        const capacityDisplay = document.getElementById('capacityDisplay');
+        const usedDisplay = document.getElementById('usedDisplay');
+        const bitsDisplay = document.getElementById('bitsDisplay');
+        const origPreview = document.getElementById('origPreview');
+        const stegoPreview = document.getElementById('stegoPreview');
+        const encResult = document.getElementById('encResult');
+        const decResult = document.getElementById('decResult');
+        const decryptedMessage = document.getElementById('decryptedMessage');
+        const decStatus = document.getElementById('decStatus');
+        const sanResult = document.getElementById('sanResult');
+        const sanitizeResult = document.getElementById('sanitizeResult');
+        const sanOutput = document.getElementById('sanOutput');
+        const sanOrigPreview = document.getElementById('sanOrigPreview');
+        const sanStatus = document.getElementById('sanStatus');
+        const canvas = document.getElementById('canvas');
+        const canvas2 = document.getElementById('canvas2');
+        const encryptBtn = document.getElementById('encryptBtn');
+        const decryptBtn = document.getElementById('decryptBtn');
+        const sanitizeBtn = document.getElementById('sanitizeBtn');
+
+        // ─── Advanced toggles ──────────────────────────────────────
+        const encAdvToggle = document.getElementById('encAdvToggle');
+        const decAdvToggle = document.getElementById('decAdvToggle');
+        const encAdvSettings = document.getElementById('encAdvSettings');
+        const decAdvSettings = document.getElementById('decAdvSettings');
+
+        function toggleAdvanced(toggleBtn, settingsEl) {
+            const arrow = toggleBtn.querySelector('.arrow');
+            const isOpen = settingsEl.classList.contains('open');
+            if (isOpen) {
+                settingsEl.classList.remove('open');
+                arrow.classList.remove('open');
+            } else {
+                settingsEl.classList.add('open');
+                arrow.classList.add('open');
+            }
+        }
+        encAdvToggle.addEventListener('click', () => toggleAdvanced(encAdvToggle, encAdvSettings));
+        decAdvToggle.addEventListener('click', () => toggleAdvanced(decAdvToggle, decAdvSettings));
+
+        // ─── Bits slider sync ─────────────────────────────────────
+        bitsSlider.addEventListener('input', () => {
+            bitsValue.textContent = bitsSlider.value;
+            bitsDisplay.textContent = `🔢 ${bitsSlider.value} bit/channel`;
+            updateCapacity();
+        });
+        decBitsSlider.addEventListener('input', () => {
+            decBitsValue.textContent = decBitsSlider.value;
+        });
+
+        // ─── Panel switching ──────────────────────────────────────
+        const toggleEncrypt = document.getElementById('toggleEncrypt');
+        const toggleDecrypt = document.getElementById('toggleDecrypt');
+        const toggleSanitize = document.getElementById('toggleSanitize');
+        const panelEncrypt = document.getElementById('panelEncrypt');
+        const panelDecrypt = document.getElementById('panelDecrypt');
+        const panelSanitize = document.getElementById('panelSanitize');
+
+        function setMode(mode) {
+            [toggleEncrypt, toggleDecrypt, toggleSanitize].forEach(b => b.classList.remove('active'));
+            [panelEncrypt, panelDecrypt, panelSanitize].forEach(p => {
+                p.classList.remove('visible');
+                p.classList.add('hidden');
+            });
+            if (mode === 'encrypt') {
+                toggleEncrypt.classList.add('active');
+                panelEncrypt.classList.remove('hidden');
+                panelEncrypt.classList.add('visible');
+            } else if (mode === 'decrypt') {
+                toggleDecrypt.classList.add('active');
+                panelDecrypt.classList.remove('hidden');
+                panelDecrypt.classList.add('visible');
+                updateDecryptStatus('info', '💡 Select an image, then click <strong>Extract</strong>.');
+            } else {
+                toggleSanitize.classList.add('active');
+                panelSanitize.classList.remove('hidden');
+                panelSanitize.classList.add('visible');
+                updateSanStatus('info', '💡 Select an image to permanently wipe all hidden LSB data.');
+            }
+        }
+        toggleEncrypt.addEventListener('click', () => setMode('encrypt'));
+        toggleDecrypt.addEventListener('click', () => setMode('decrypt'));
+        toggleSanitize.addEventListener('click', () => setMode('sanitize'));
+
+        // ─── Sample image generation ──────────────────────────────
+        function generateSampleImage(type) {
+            const c = document.createElement('canvas');
+            c.width = 400;
+            c.height = 300;
+            const ctx = c.getContext('2d');
+
+            const drawGradient = () => {
+                const grd = ctx.createLinearGradient(0, 0, 400, 300);
+                grd.addColorStop(0, '#4f8cf7');
+                grd.addColorStop(0.5, '#8b5cf6');
+                grd.addColorStop(1, '#ec4899');
+                ctx.fillStyle = grd;
+                ctx.fillRect(0, 0, 400, 300);
+                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                ctx.font = 'bold 32px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('PixelSteg', 200, 130);
+                ctx.font = '16px Inter, system-ui, sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                ctx.fillText('🌈 Sample', 200, 190);
+                // add some noise
+                for (let i = 0; i < 800; i++) {
+                    ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.15})`;
+                    ctx.fillRect(Math.random() * 400, Math.random() * 300, 2, 2);
+                }
+            };
+
+            const drawChecker = () => {
+                const colors = ['#1a1a2e', '#16213e', '#0f3460', '#e94560', '#533483'];
+                const s = 40;
+                for (let y = 0; y < 300; y += s) {
+                    for (let x = 0; x < 400; x += s) {
+                        const idx = ((x / s) + (y / s)) % 2;
+                        ctx.fillStyle = idx === 0 ? colors[Math.floor(Math.random() * colors.length)] : '#1a1a2e';
+                        ctx.fillRect(x, y, s, s);
+                    }
+                }
+                ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🧩', 200, 150);
+            };
+
+            const drawNature = () => {
+                const grd = ctx.createLinearGradient(0, 0, 0, 300);
+                grd.addColorStop(0, '#87CEEB');
+                grd.addColorStop(0.4, '#4a9e6b');
+                grd.addColorStop(0.7, '#2d6a4f');
+                grd.addColorStop(1, '#1b4332');
+                ctx.fillStyle = grd;
+                ctx.fillRect(0, 0, 400, 300);
+                // sun
+                ctx.beginPath();
+                ctx.arc(320, 60, 35, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,215,0,0.7)';
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                ctx.font = '18px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText('🌿 Nature', 200, 280);
+            };
+
+            const drawCity = () => {
+                ctx.fillStyle = '#0c0e1a';
+                ctx.fillRect(0, 0, 400, 300);
+                const bldgs = [
+                    [20, 180, 40, 120],
+                    [65, 140, 35, 160],
+                    [105, 200, 30, 100],
+                    [140, 120, 45, 180],
+                    [190, 170, 35, 130],
+                    [230, 100, 50, 200],
+                    [285, 160, 40, 140],
+                    [330, 130, 35, 170],
+                    [370, 190, 28, 110]
+                ];
+                bldgs.forEach(([x, y, w, h]) => {
+                    const bright = 40 + Math.random() * 60;
+                    ctx.fillStyle = `rgb(${bright},${bright+20},${bright+40})`;
+                    ctx.fillRect(x, y, w, h);
+                    // windows
+                    const cols = Math.floor(w / 12);
+                    const rows = Math.floor(h / 14);
+                    for (let r = 0; r < rows; r++) {
+                        for (let c = 0; c < cols; c++) {
+                            if (Math.random() > 0.3) {
+                                ctx.fillStyle = `rgba(255,200,80,${0.3+Math.random()*0.6})`;
+                                ctx.fillRect(x + 4 + c * 12, y + 6 + r * 14, 5, 7);
+                            }
+                        }
+                    }
+                });
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                ctx.font = '16px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText('🌆 Cityscape', 200, 290);
+                // stars
+                for (let i = 0; i < 60; i++) {
+                    ctx.fillStyle = `rgba(255,255,255,${0.2+Math.random()*0.6})`;
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * 400, Math.random() * 80, 1 + Math.random() * 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            };
+
+            switch (type) {
+                case 'gradient':
+                    drawGradient();
+                    break;
+                case 'checker':
+                    drawChecker();
+                    break;
+                case 'nature':
+                    drawNature();
+                    break;
+                case 'city':
+                    drawCity();
+                    break;
+                default:
+                    drawGradient();
+            }
+            return c.toDataURL('image/png');
+        }
+
+        // ─── Sample image handling ────────────────────────────────
+        function loadSampleImage(sampleType, fileInput, previewImg) {
+            if (!sampleType) return null;
+            const dataUrl = generateSampleImage(sampleType);
+            // Create a File from the data URL
+            const blob = dataURLToBlob(dataUrl);
+            const file = new File([blob], `sample_${sampleType}.png`, { type: 'image/png' });
+            // Set the file input
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            fileInput.files = dt.files;
+            // Trigger change event
+            fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+            // Also show preview if available
+            if (previewImg) {
+                previewImg.src = dataUrl;
+                previewImg.style.display = 'block';
+            }
+            return file;
+        }
+
+        function dataURLToBlob(dataUrl) {
+            const parts = dataUrl.split(',');
+            const mime = parts[0].match(/:(.*?);/)[1];
+            const bstr = atob(parts[1]);
+            const n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            for (let i = 0; i < n; i++) {
+                u8arr[i] = bstr.charCodeAt(i);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        // ─── Sample dropdown handlers ─────────────────────────────
+        encSample.addEventListener('change', function() {
+            if (this.value) {
+                loadSampleImage(this.value, encFile, origPreview);
+                // Also clear stego preview
+                stegoPreview.src = '';
+                encResult.classList.remove('show');
+                updateCapacity();
+            }
+        });
+        decSample.addEventListener('change', function() {
+            if (this.value) {
+                loadSampleImage(this.value, decFile, null);
+                decResult.classList.remove('show');
+                updateDecryptStatus('info', '📸 Sample loaded. Click <strong>Extract</strong>.');
+            }
+        });
+        sanSample.addEventListener('change', function() {
+            if (this.value) {
+                loadSampleImage(this.value, sanFile, sanOrigPreview);
+                sanResult.classList.remove('show');
+                updateSanStatus('info', '📸 Sample loaded. Click <strong>Sanitize</strong>.');
+            }
+        });
+
+        // ─── Capacity ─────────────────────────────────────────────
+        function updateCapacity() {
+            const file = encFile.files[0];
+            if (!file) { capacityDisplay.textContent = '—'; return; }
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            img.onload = function() {
+                const bits = parseInt(bitsSlider.value);
+                const maxBits = img.width * img.height * 3 * bits;
+                const maxChars = Math.floor(maxBits / 8) - 30;
+                capacityDisplay.textContent = Math.max(0, maxChars);
+                updateUsed();
+                URL.revokeObjectURL(url);
+            };
+            img.onerror = () => { capacityDisplay.textContent = '—';
+                URL.revokeObjectURL(url); };
+            img.src = url;
+        }
+
+        function updateUsed() {
+            const msg = secretMsg.value;
+            usedDisplay.textContent = msg.length;
+        }
+        encFile.addEventListener('change', updateCapacity);
+        secretMsg.addEventListener('input', updateUsed);
+
+        // ─── Decrypt status updates ──────────────────────────────
+        function updateDecryptStatus(type, html) {
+            decStatus.className = `status-banner ${type}`;
+            decStatus.innerHTML = html;
+        }
+
+        function updateSanStatus(type, html) {
+            sanStatus.className = `status-banner ${type}`;
+            sanStatus.innerHTML = html;
+        }
+
+        // ─── Helpers ──────────────────────────────────────────────
+        function loadImageToCanvas(file, canvasEl) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const ctx = canvasEl.getContext('2d');
+                        canvasEl.width = img.width;
+                        canvasEl.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        resolve(canvasEl);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function getImageDataFromFile(file, canvasEl) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const ctx = canvasEl.getContext('2d');
+                        canvasEl.width = img.width;
+                        canvasEl.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        const imageData = ctx.getImageData(0, 0, img.width, img.height);
+                        resolve({ imageData, width: img.width, height: img.height, ctx });
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function getImageDataFromCanvas(canvasEl) {
+            const ctx = canvasEl.getContext('2d');
+            return ctx.getImageData(0, 0, canvasEl.width, canvasEl.height);
+        }
+
+        // ─── Magic header ──────────────────────────────────────────
+        const MAGIC = 'PXSTG|';
+        const MAGIC_VERSION = '1|';
+
+        // ─── Encryption (AES-GCM) ──────────────────────────────────
+        async function encryptMessage(msg, password) {
+            if (!password) return msg;
+            const enc = new TextEncoder();
+            const data = enc.encode(msg);
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']
+            );
+            const key = await crypto.subtle.deriveKey({
+                    name: 'PBKDF2',
+                    salt: salt,
+                    iterations: 100000,
+                    hash: 'SHA-256'
+                },
+                keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+            );
+            const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv },
+                key, data
+            );
+            const combined = new Uint8Array(salt.length + iv.length + ciphertext.byteLength);
+            combined.set(salt, 0);
+            combined.set(iv, salt.length);
+            combined.set(new Uint8Array(ciphertext), salt.length + iv.length);
+            return btoa(String.fromCharCode(...combined));
+        }
+
+        async function decryptMessage(encoded, password) {
+            if (!password) return encoded;
+            try {
+                const combined = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+                const salt = combined.slice(0, 16);
+                const iv = combined.slice(16, 28);
+                const ciphertext = combined.slice(28);
+                const enc = new TextEncoder();
+                const keyMaterial = await crypto.subtle.importKey(
+                    'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']
+                );
+                const key = await crypto.subtle.deriveKey({
+                        name: 'PBKDF2',
+                        salt: salt,
+                        iterations: 100000,
+                        hash: 'SHA-256'
+                    },
+                    keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+                );
+                const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv },
+                    key, ciphertext
+                );
+                return new TextDecoder().decode(decrypted);
+            } catch (e) {
+                throw new Error('Decryption failed. Wrong password or corrupted data.');
+            }
+        }
+
+        // ─── Core steganography ──────────────────────────────────
+        function buildPayload(msg, passwordUsed) {
+            const flag = passwordUsed ? '1' : '0';
+            return MAGIC + MAGIC_VERSION + flag + '|' + msg;
+        }
+
+        function parsePayload(raw) {
+            if (!raw.startsWith(MAGIC)) return null;
+            const rest = raw.slice(MAGIC.length);
+            const parts = rest.split('|');
+            if (parts.length < 3) return null;
+            const version = parts[0];
+            const flag = parts[1];
+            const payload = parts.slice(2).join('|');
+            return { version, passwordUsed: flag === '1', payload };
+        }
+
+        // Embed bits with chunked processing (async)
+        async function embedBitsChunked(data, bits, binary, onProgress) {
+            const mask = (1 << bits) - 1;
+            let bitIdx = 0;
+            const len = data.length;
+            const chunkSize = 60000; // ~15k pixels per chunk
+            let processed = 0;
+
+            while (processed < len) {
+                const end = Math.min(processed + chunkSize, len);
+                for (let i = processed; i < end; i++) {
+                    if ((i + 1) % 4 === 0) continue;
+                    if (bitIdx < binary.length) {
+                        const chunk = binary.substr(bitIdx, bits);
+                        const val = parseInt(chunk.padEnd(bits, '0'), 2);
+                        data[i] = (data[i] & ~mask) | val;
+                        bitIdx += bits;
+                    } else {
+                        data[i] = data[i] & ~mask;
+                    }
+                }
+                processed = end;
+                if (onProgress) {
+                    const pct = Math.min(100, Math.round((processed / len) * 100));
+                    onProgress(pct);
+                }
+                // Yield to UI
+                await new Promise(r => setTimeout(r, 0));
+            }
+            return bitIdx;
+        }
+
+        // Extract bits with chunked processing (async)
+        async function extractBitsChunked(data, bits, onProgress) {
+            const mask = (1 << bits) - 1;
+            let bitBuffer = '';
+            let textAccum = '';
+            const term = '###END###';
+            const len = data.length;
+            const chunkSize = 60000;
+            let processed = 0;
+
+            while (processed < len) {
+                const end = Math.min(processed + chunkSize, len);
+                for (let i = processed; i < end; i++) {
+                    if ((i + 1) % 4 === 0) continue;
+                    const val = data[i] & mask;
+                    bitBuffer += val.toString(2).padStart(bits, '0');
+                    while (bitBuffer.length >= 8) {
+                        const byte = bitBuffer.substr(0, 8);
+                        bitBuffer = bitBuffer.substr(8);
+                        const ch = String.fromCharCode(parseInt(byte, 2));
+                        textAccum += ch;
+                        if (textAccum.endsWith(term)) {
+                            return textAccum.replace(term, '');
+                        }
+                        if (textAccum.length > 300000) return null;
+                    }
+                }
+                processed = end;
+                if (onProgress) {
+                    const pct = Math.min(100, Math.round((processed / len) * 100));
+                    onProgress(pct);
+                }
+                await new Promise(r => setTimeout(r, 0));
+            }
+            return null;
+        }
+
+        // ─── Mark changed pixels ──────────────────────────────────
+        function markChangedPixels(origData, modData) {
+            const len = origData.length;
+            const out = new Uint8ClampedArray(len);
+            for (let i = 0; i < len; i += 4) {
+                const changed = origData[i] !== modData[i] ||
+                    origData[i + 1] !== modData[i + 1] ||
+                    origData[i + 2] !== modData[i + 2];
+                if (changed) {
+                    // Bright red overlay with some original
+                    const mix = 0.75;
+                    out[i] = 255 * mix + origData[i] * (1 - mix);
+                    out[i + 1] = origData[i + 1] * (1 - mix) * 0.3;
+                    out[i + 2] = origData[i + 2] * (1 - mix) * 0.3;
+                    out[i + 3] = 255;
+                } else {
+                    out[i] = origData[i];
+                    out[i + 1] = origData[i + 1];
+                    out[i + 2] = origData[i + 2];
+                    out[i + 3] = origData[i + 3];
+                }
+            }
+            return out;
+        }
+
+        // ─── Encrypt image ──────────────────────────────────────────
+        async function encryptImage() {
+            const file = encFile.files[0];
+            const msg = secretMsg.value;
+            const password = encPassword.value;
+            const bits = parseInt(bitsSlider.value);
+
+            if (!file) { alert('Select a cover image or choose a sample.'); return; }
+            if (!msg.trim()) { alert('Type a message to hide.'); return; }
+
+            encryptBtn.disabled = true;
+            encryptBtn.innerHTML = '⏳ Processing…';
+
+            try {
+                const { imageData, width, height, ctx } = await getImageDataFromFile(file, canvas);
+                const origData = new Uint8ClampedArray(imageData.data);
+                const data = imageData.data;
+
+                // Build payload with magic header
+                const passwordUsed = !!password;
+                let payload = buildPayload(msg, passwordUsed);
+                if (password) {
+                    try {
+                        payload = buildPayload(await encryptMessage(msg, password), true);
+                    } catch (e) {
+                        alert('Encryption error: ' + e.message);
+                        encryptBtn.disabled = false;
+                        encryptBtn.innerHTML = '⬇️ Embed &amp; Download PNG';
+                        return;
+                    }
+                }
+                const fullPayload = payload + '###END###';
+                const binary = stringToBin(fullPayload);
+
+                const maxBits = width * height * 3 * bits;
+                if (binary.length > maxBits) {
+                    const maxChars = Math.floor(maxBits / 8) - 30;
+                    alert(`Message too long!\nCapacity: ~${maxChars} chars\nYour payload: ${fullPayload.length} chars`);
+                    encryptBtn.disabled = false;
+                    encryptBtn.innerHTML = '⬇️ Embed &amp; Download PNG';
+                    return;
+                }
+
+                // Embed with progress
+                await embedBitsChunked(data, bits, binary, (pct) => {
+                    encryptBtn.innerHTML = `⏳ Embedding… ${pct}%`;
+                });
+
+                // Put the modified image data back
+                ctx.putImageData(imageData, 0, 0);
+
+                // Mark changed pixels
+                const markedData = markChangedPixels(origData, data);
+                const markedImageData = new ImageData(markedData, width, height);
+                const ctx2 = canvas2.getContext('2d');
+                canvas2.width = width;
+                canvas2.height = height;
+                ctx2.putImageData(markedImageData, 0, 0);
+
+                // Show previews
+                const origUrl = canvas.toDataURL('image/png');
+                const stegoUrl = canvas2.toDataURL('image/png');
+
+                origPreview.src = origUrl;
+                origPreview.style.display = 'block';
+                stegoPreview.src = stegoUrl;
+                stegoPreview.style.display = 'block';
+                encResult.classList.add('show');
+
+                // Download
+                await downloadImage(canvas, 'stego.png');
+
+                encryptBtn.innerHTML = '✅ Done!';
+                setTimeout(() => {
+                    encryptBtn.innerHTML = '⬇️ Embed &amp; Download PNG';
+                    encryptBtn.disabled = false;
+                }, 2000);
+
+            } catch (err) {
+                console.error(err);
+                alert('Error: ' + err.message);
+                encryptBtn.disabled = false;
+                encryptBtn.innerHTML = '⬇️ Embed &amp; Download PNG';
+            }
+        }
+
+        // ─── Decrypt image ──────────────────────────────────────────
+        async function decryptImage() {
+            const file = decFile.files[0];
+            const password = decPassword.value;
+            const bits = parseInt(decBitsSlider.value);
+
+            if (!file) { alert('Select a stego image or choose a sample.'); return; }
+
+            decryptBtn.disabled = true;
+            decryptBtn.innerHTML = '⏳ Extracting…';
+            updateDecryptStatus('info', '⏳ Extracting data from image…');
+
+            try {
+                const { imageData, width, height } = await getImageDataFromFile(file, canvas);
+                const data = imageData.data;
+
+                // Extract with progress
+                const extracted = await extractBitsChunked(data, bits, (pct) => {
+                    decryptBtn.innerHTML = `⏳ Extracting… ${pct}%`;
+                    updateDecryptStatus('info', `⏳ Extracting… ${pct}%`);
+                });
+
+                if (extracted === null) {
+                    updateDecryptStatus('warning',
+                        '🔍 <strong>No hidden message found.</strong><br />' +
+                        'Try changing the <strong>Bits / channel</strong> setting (1–4) or check if the image contains data from PixelSteg.'
+                    );
+                    decResult.classList.remove('show');
+                    decryptBtn.innerHTML = '🔎 Extract Message';
+                    decryptBtn.disabled = false;
+                    return;
+                }
+
+                // Parse the magic header
+                const parsed = parsePayload(extracted);
+                if (!parsed) {
+                    updateDecryptStatus('error',
+                        '❌ <strong>This image was not encrypted with PixelSteg.</strong><br />' +
+                        'Only images created with this tool can be decrypted. Try a different image.'
+                    );
+                    decResult.classList.remove('show');
+                    decryptBtn.innerHTML = '🔎 Extract Message';
+                    decryptBtn.disabled = false;
+                    return;
+                }
+
+                // Check if password is needed
+                if (parsed.passwordUsed && !password) {
+                    updateDecryptStatus('warning',
+                        '🔑 <strong>This image is password-protected.</strong><br />' +
+                        'Enter the password in <strong>Advanced Settings</strong> and try again.'
+                    );
+                    decResult.classList.remove('show');
+                    decryptBtn.innerHTML = '🔎 Extract Message';
+                    decryptBtn.disabled = false;
+                    return;
+                }
+
+                // Decrypt if needed
+                let finalMsg = parsed.payload;
+                if (parsed.passwordUsed && password) {
+                    try {
+                        finalMsg = await decryptMessage(parsed.payload, password);
+                    } catch (e) {
+                        updateDecryptStatus('error',
+                            '❌ <strong>Decryption failed.</strong><br />' +
+                            'Wrong password or corrupted data. Please check the password and try again.'
+                        );
+                        decResult.classList.remove('show');
+                        decryptBtn.innerHTML = '🔎 Extract Message';
+                        decryptBtn.disabled = false;
+                        return;
+                    }
+                }
+
+                // Success!
+                decResult.classList.add('show');
+                if (finalMsg.trim() === '') {
+                    decryptedMessage.innerHTML = '<span class="msg-not-found">(empty message)</span>';
+                } else {
+                    decryptedMessage.textContent = finalMsg;
+                }
+
+                const pwStatus = parsed.passwordUsed ? '🔑 password-protected' : '🔓 no password';
+                updateDecryptStatus('success',
+                    `✅ <strong>Message extracted successfully!</strong> (${pwStatus})<br />` +
+                    `📊 Used ${bits} bit/channel · Image: ${width}×${height}`
+                );
+
+                decryptBtn.innerHTML = '✅ Done!';
+                setTimeout(() => {
+                    decryptBtn.innerHTML = '🔎 Extract Message';
+                    decryptBtn.disabled = false;
+                }, 2000);
+
+            } catch (err) {
+                console.error(err);
+                updateDecryptStatus('error', '❌ Error: ' + err.message);
+                decryptBtn.innerHTML = '🔎 Extract Message';
+                decryptBtn.disabled = false;
+            }
+        }
+
+        // ─── Sanitize image ──────────────────────────────────────────
+        async function sanitizeImage() {
+            const file = sanFile.files[0];
+            if (!file) { alert('Select an image to sanitize or choose a sample.'); return; }
+
+            sanitizeBtn.disabled = true;
+            sanitizeBtn.innerHTML = '⏳ Sanitizing…';
+            updateSanStatus('info', '⏳ Sanitizing image…');
+
+            try {
+                const { imageData, width, height, ctx } = await getImageDataFromFile(file, canvas);
+                const origData = new Uint8ClampedArray(imageData.data);
+                const data = imageData.data;
+
+                // Zero out lower 4 bits (covers 1-4 bits depth)
+                const len = data.length;
+                const chunkSize = 80000;
+                for (let start = 0; start < len; start += chunkSize) {
+                    const end = Math.min(start + chunkSize, len);
+                    for (let i = start; i < end; i++) {
+                        if ((i + 1) % 4 === 0) continue;
+                        data[i] = data[i] & 0xF0;
+                    }
+                    const pct = Math.min(100, Math.round((end / len) * 100));
+                    sanitizeBtn.innerHTML = `⏳ Sanitizing… ${pct}%`;
+                    await new Promise(r => setTimeout(r, 0));
+                }
+
+                ctx.putImageData(imageData, 0, 0);
+
+                // Show previews
+                const origUrl = canvas.toDataURL('image/png');
+
+                // Mark changed pixels for sanitization (show what was wiped)
+                const markedData = markChangedPixels(origData, data);
+                const markedImageData = new ImageData(markedData, width, height);
+                const ctx2 = canvas2.getContext('2d');
+                canvas2.width = width;
+                canvas2.height = height;
+                ctx2.putImageData(markedImageData, 0, 0);
+                const sanUrl = canvas2.toDataURL('image/png');
+
+                sanOrigPreview.src = origUrl;
+                sanOrigPreview.style.display = 'block';
+                sanOutput.src = sanUrl;
+                sanOutput.style.display = 'block';
+                sanResult.classList.add('show');
+
+                sanitizeResult.innerHTML = `
+                    ✅ <strong>Image sanitized successfully.</strong><br />
+                    <span style="font-size:0.82rem;color:var(--text-muted);">
+                        All LSBs (lower 4 bits) have been zeroed out.<br />
+                        Any hidden data has been permanently destroyed.
+                        ${width}×${height} · ${Math.round(len/4)} pixels processed.
+                    </span>
+                `;
+                updateSanStatus('success', `✅ Sanitized ${width}×${height} image. Downloading…`);
+
+                // Download
+                await downloadImage(canvas, 'sanitized.png');
+
+                sanitizeBtn.innerHTML = '✅ Done!';
+                setTimeout(() => {
+                    sanitizeBtn.innerHTML = '⚠️ Sanitize &amp; Download';
+                    sanitizeBtn.disabled = false;
+                }, 2000);
+
+            } catch (err) {
+                console.error(err);
+                updateSanStatus('error', '❌ Error: ' + err.message);
+                sanitizeBtn.innerHTML = '⚠️ Sanitize &amp; Download';
+                sanitizeBtn.disabled = false;
+            }
+        }
+
+        // ─── Download helper (mobile-friendly) ──────────────────────
+        function downloadImage(canvasEl, filename) {
+            return new Promise((resolve) => {
+                try {
+                    const url = canvasEl.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = filename;
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+
+                    // For mobile: use click with a small delay
+                    setTimeout(() => {
+                        link.click();
+                        setTimeout(() => {
+                            document.body.removeChild(link);
+                            resolve();
+                        }, 300);
+                    }, 100);
+                } catch (e) {
+                    // Fallback: open in new tab
+                    const url = canvasEl.toDataURL('image/png');
+                    window.open(url, '_blank');
+                    resolve();
+                }
+            });
+        }
+
+        // ─── Binary conversion ────────────────────────────────────
+        function stringToBin(str) {
+            let out = '';
+            for (let i = 0; i < str.length; i++) {
+                let bin = str.charCodeAt(i).toString(2);
+                out += '0'.repeat(8 - bin.length) + bin;
+            }
+            return out;
+        }
+
+        // ─── File input change handlers ──────────────────────────
+        encFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                // Show original preview
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    origPreview.src = e.target.result;
+                    origPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(this.files[0]);
+                // Clear sample dropdown
+                encSample.value = '';
+                // Clear stego preview
+                stegoPreview.src = '';
+                encResult.classList.remove('show');
+                updateCapacity();
+            }
+        });
+
+        decFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                decSample.value = '';
+                decResult.classList.remove('show');
+                updateDecryptStatus('info', '📸 Image loaded. Click <strong>Extract</strong>.');
+            }
+        });
+
+        sanFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                sanSample.value = '';
+                sanResult.classList.remove('show');
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    sanOrigPreview.src = e.target.result;
+                    sanOrigPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(this.files[0]);
+                updateSanStatus('info', '📸 Image loaded. Click <strong>Sanitize</strong>.');
+            }
+        });
+
+        // ─── Button handlers ──────────────────────────────────────
+        encryptBtn.addEventListener('click', encryptImage);
+        decryptBtn.addEventListener('click', decryptImage);
+        sanitizeBtn.addEventListener('click', sanitizeImage);
+
+        // ─── Init ──────────────────────────────────────────────────
+        updateCapacity();
+        updateUsed();
+        bitsDisplay.textContent = `🔢 1 bit/channel`;
+
+        // Set initial decrypt status
+        updateDecryptStatus('info', '💡 Select an image, then click <strong>Extract</strong>.');
+        updateSanStatus('info', '💡 Select an image to permanently wipe all hidden LSB data.');
+
+        console.log('🔐 PixelSteg loaded. Use the tool to hide or extract secrets in PNG images.');
+        console.log('📌 Magic header: "' + MAGIC + '"');
+        console.log('💡 For large images, processing is chunked to avoid freezing.');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapters | SSC Science Study Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="data.js" defer></script>
+    <style>
+        /* ===== FIXED DARK BLUE THEME ===== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary-color: #0d9488;
+            --accent-color: #dc2626;
+            --light-color: #0f172a;
+            --dark-color: #f8fafc;
+            --gray-light: #1e293b;
+            --gray-medium: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.4);
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--light-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--gray-medium);
+            margin: 0;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--light-color);
+            min-width: 200px;
+            box-shadow: var(--shadow-heavy);
+            border-radius: var(--border-radius-sm);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: var(--gray-light);
+            color: var(--primary-color);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* ===== CHAPTER LIST ===== */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 160px);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 2rem;
+            padding: 0.75rem 1rem;
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Chapter List */
+        .chapter-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-item {
+            background: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+
+        .chapter-item:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .chapter-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        .chapter-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .chapter-item p {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Back Section */
+        .back-section {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--gray-light);
+            color: var(--dark-color);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo p {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+        }
+
+        .footer-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-medium);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-quote {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+            font-style: italic;
+            color: var(--gray-medium);
+        }
+
+        .footer-quote .quote {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-quote .author {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gray-medium), var(--border-color));
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                margin-top: 1rem;
+            }
+            
+            .main-nav.active {
+                display: block;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 1.5rem;
+            }
+            
+            .dropdown:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .chapter-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-medium);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </a>
+                <div class="logo-text">
+                    <h1 id="subjectTitle">Subject Chapters</h1>
+                    <p>Select a chapter to access study resources</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle"><i class="fas fa-book"></i> Subjects <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="subject.html?subject=physics" class="dropdown-item"><i class="fas fa-atom"></i> Physics</a>
+                            <a href="subject.html?subject=chemistry" class="dropdown-item"><i class="fas fa-flask"></i> Chemistry</a>
+                            <a href="subject.html?subject=biology" class="dropdown-item"><i class="fas fa-dna"></i> Biology</a>
+                            <a href="subject.html?subject=higherMath" class="dropdown-item"><i class="fas fa-calculator"></i> Higher Math</a>
+                            <a href="subject.html?subject=generalMath" class="dropdown-item"><i class="fas fa-square-root-alt"></i> General Math</a>
+                            <a href="subject.html?subject=ict" class="dropdown-item"><i class="fas fa-laptop-code"></i> ICT</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-star"></i> Features</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-chart-line"></i> Progress</a></li>
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-cog"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="breadcrumb" id="breadcrumb">
+            <a href="index.html">Home</a> &gt; 
+            <span id="breadcrumbSubject">Loading...</span>
+        </nav>
+
+        <section class="chapter-list" id="chaptersContainer">
+            <!-- Chapters will be loaded here -->
+        </section>
+
+        <div class="back-section">
+            <a href="index.html" class="btn btn-secondary">
+                <i class="fas fa-book"></i> Back to All Subjects
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>SSC Science Portal</h3>
+                    <p>Your trusted companion for SSC Science Group exam preparation in Bangladesh.</p>
+                    <p>Comprehensive resources, organized learning, and expert guidance.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Features</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> All Subjects</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Exam Schedule</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Previous Papers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Popular Subjects</h4>
+                    <ul class="footer-links">
+                        <li><a href="subject.html?subject=physics"><i class="fas fa-atom"></i> Physics</a></li>
+                        <li><a href="subject.html?subject=chemistry"><i class="fas fa-flask"></i> Chemistry</a></li>
+                        <li><a href="subject.html?subject=biology"><i class="fas fa-dna"></i> Biology</a></li>
+                        <li><a href="subject.html?subject=higherMath"><i class="fas fa-calculator"></i> Higher Math</a></li>
+                        <li><a href="subject.html?subject=ict"><i class="fas fa-laptop-code"></i> ICT</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="contact-info" style="margin-top: 1.5rem;">
+                        <p><i class="fas fa-envelope"></i> support@sscportal.edu.bd</p>
+                        <p><i class="fas fa-phone"></i> +880 1XXX-XXXXXX</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-quote">
+                <p class="quote">"Education is the most powerful weapon which you can use to change the world."</p>
+                <p class="author">- Nelson Mandela</p>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SSC Science Study Portal. All rights reserved. | Designed for Bangladeshi Students</p>
+                <p><a href="#" style="color: var(--primary-color);">Privacy Policy</a> | <a href="#" style="color: var(--primary-color);">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== DATA STRUCTURE =====
+        const resourceCategories = {
+            youtube: { name: "YouTube Videos", icon: "fab fa-youtube", description: "Educational video tutorials" },
+            notes: { name: "Notes", icon: "fas fa-sticky-note", description: "Chapter-wise summary notes" },
+            pdfs: { name: "PDFs", icon: "fas fa-file-pdf", description: "Downloadable PDF documents" },
+            qa: { name: "Q&A", icon: "fas fa-question-circle", description: "Important questions and answers" },
+            mcq: { name: "MCQs", icon: "fas fa-list-ol", description: "Multiple choice questions" },
+            explanation: { name: "Explanations", icon: "fas fa-lightbulb", description: "Detailed concept explanations" }
+        };
+
+        // ===== MOBILE MENU =====
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobileMenuToggle');
+            const nav = document.getElementById('mainNav');
+            
+            if (toggle && nav) {
+                toggle.addEventListener('click', function() {
+                    nav.classList.toggle('active');
+                    this.innerHTML = nav.classList.contains('active') ? 
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+            }
+        }
+
+        // ===== GET URL PARAMETERS =====
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                subject: params.get('subject')
+            };
+        }
+
+        // ===== LOAD CHAPTERS =====
+        function loadChapters() {
+            const params = getUrlParams();
+            const subjectId = params.subject;
+            
+            if (!subjectId || !sscDatabase.subjects[subjectId]) {
+                showError('Subject not found. Please select a valid subject from the homepage.');
+                return;
+            }
+            
+            const subject = sscDatabase.subjects[subjectId];
+            
+            // Update page title
+            document.title = `${subject.name} Chapters | SSC Science Study Portal`;
+            document.getElementById('subjectTitle').textContent = subject.name + ' Chapters';
+            document.getElementById('breadcrumbSubject').textContent = subject.name;
+            
+            // Load chapters
+            const container = document.getElementById('chaptersContainer');
+            const chapterKeys = Object.keys(subject.chapters);
+            
+            if (chapterKeys.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--gray-medium); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">No Chapters Available</h3>
+                        <p style="color: var(--gray-medium);">Chapters will be added soon. Check back later!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            chapterKeys.forEach((chapterKey, index) => {
+                const chapter = subject.chapters[chapterKey];
+                const resourceCount = Object.values(chapter.resources).reduce((sum, arr) => sum + arr.length, 0);
+                
+                const element = document.createElement('a');
+                element.href = `chapter.html?subject=${subjectId}&chapter=${chapterKey}`;
+                element.className = 'chapter-item';
+                element.innerHTML = `
+                    <span class="chapter-number">${index + 1}</span>
+                    <h3>${chapter.title}</h3>
+                    <p>Click to view study resources</p>
+                    <small>${resourceCount} resources available</small>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+        // ===== SHOW ERROR =====
+        function showError(message) {
+            const main = document.querySelector('main');
+            if (main) {
+                main.innerHTML = `
+                    <div style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3); color: #fca5a5; padding: 1.5rem; border-radius: var(--border-radius); text-align: center; margin: 2rem 0;">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Error</h2>
+                        <p>${message}</p>
+                        <a href="index.html" class="btn" style="margin-top: 1rem;">
+                            <i class="fas fa-home"></i> Go Back to Home
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        // ===== INITIALIZE PAGE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            setupMobileMenu();
+            loadChapters();
+        });
+    </script>
+</body>
+</html>

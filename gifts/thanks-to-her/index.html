@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>my honest heart · for u 🌙</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'SF Pro Text', system-ui, -apple-system, 'Roboto', sans-serif;
+    background: radial-gradient(circle at 10% 20%, #0b1120, #0f172a, #030614);
+    color: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* soft glass container */
+.container {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(15, 25, 45, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 48px;
+    border: 1px solid rgba(255, 220, 240, 0.2);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+    padding: 2rem 1.8rem;
+    transition: all 0.2s ease;
+    animation: fadeRise 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes fadeRise {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 2.6rem;
+    text-align: center;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #ffe0f0, #ffb7d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    word-break: keep-all;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border-bottom: 1px dashed rgba(255, 200, 220, 0.3);
+    display: inline-block;
+    width: auto;
+    margin: 0 auto 1.8rem auto;
+    padding-bottom: 8px;
+    letter-spacing: 0.2px;
+    font-weight: 400;
+}
+
+.message {
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.message p {
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.highlight {
+    color: #ffbecf;
+    font-weight: 600;
+    background: linear-gradient(120deg, rgba(255,140,170,0.15), rgba(255,120,150,0.05));
+    padding: 0 4px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.special-worry {
+    background: rgba(255, 100, 130, 0.12);
+    border-left: 3px solid #ff98b9;
+    padding: 0.8rem 1rem;
+    border-radius: 24px;
+    margin: 1.5rem 0;
+    font-style: normal;
+    backdrop-filter: blur(2px);
+}
+
+.signature {
+    margin-top: 2rem;
+    text-align: right;
+    font-size: 0.9rem;
+    opacity: 0.75;
+    border-top: 1px solid rgba(255,255,245,0.15);
+    padding-top: 1.2rem;
+    font-style: italic;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    color: #ffbfd5;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-block;
+    width: 100%;
+    background: rgba(255,210,225,0.05);
+    padding: 10px 0;
+    border-radius: 80px;
+    backdrop-filter: blur(4px);
+}
+
+.footer:active {
+    transform: scale(0.97);
+    background: rgba(255,210,225,0.15);
+}
+
+/* floating hearts animation */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.4;
+    filter: drop-shadow(0 0 3px rgba(255,80,120,0.3));
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.2;
+    }
+    30% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-120px) rotate(12deg);
+        opacity: 0;
+    }
+}
+
+/* interactive toast message */
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    color: #ffdfea;
+    padding: 12px 24px;
+    border-radius: 60px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 200;
+    border: 1px solid rgba(255,180,200,0.5);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: monospace;
+    letter-spacing: 0.3px;
+}
+
+.toast-msg.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* mobile optimized spacing */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.6rem 1.2rem;
+    }
+    h1 {
+        font-size: 2.1rem;
+    }
+    .message p {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+    .highlight {
+        font-size: 0.98rem;
+    }
+    .special-worry {
+        padding: 0.7rem 0.9rem;
+    }
+    .footer {
+        font-size: 1rem;
+    }
+}
+
+::selection {
+    background: #ff9fbf;
+    color: #0a0f1c;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>for u, my chocolate 🍫❤️</h1>
+    <div style="text-align: center;">
+        <div class="subtitle">from ur overthinking iranian boy · who loves u more than words</div>
+    </div>
+
+    <div class="message">
+        <p>I’ve been carrying smth heavy, n u deserve to know — not cuz I’m leaving, but cuz <span class="highlight">u r my home</span> n I can’t hide my heart from u.</p>
+
+        <p>I love u. Not js cuz u r cute, funny, n make everything warmer. I love u cuz u changed my world. When I wake up, when I struggle, when I’m lost — my mind always runs to <span class="highlight">u</span>.</p>
+
+        <p>N then u trusted me with smth so intimate. <strong>I realized</strong> how deep ur trust runs. N the thought of anything hurting u, breaks smth inside me.</p>
+
+        <div class="special-worry">
+            <strong>My head:</strong><br>
+            Iran · Bangladesh · different worlds. Two ppl madly in love, but reality keeps whispering: <em>"what if life gets in the way?"</em> I'm about to start university. u have ur own storms. Our countries, our futures, the uncertainty — my logical brain screams that this might one day end in a goodbye I never wanna say.
+        </div>
+
+        <p>Since the very first day, I've been scared. Scared that smth beyond our control — visas, politics, family, distance — will force us apart. u gave me hope, and I cling to it. N the truth is <span class="highlight">I love u too much</span> to be the rsn for ur tears.</p>
+
+        <p>I'm a logical guy. Overthinker. Realist. N my logic whispers: <em>"ts love story has so many walls around it."</em> But my heart? It screams ur name every single second. And idk which one wins in the end. But I know one thing: I never, ever wanna be the bad guy. I don't wanna hurt that precious love u gave me.</p>
+
+        <p>u trusted me fully. N that means alot to me — but I'm also more worried than ever. What if one day, cuz of life’s cruel circumstances, I have to tell u a final goodbye? What if I can't give u the life u deserve cuz the world puts oceans and barriers between us? That thought haunts my nights.</p>
+
+        <p>My head thinks more these days. But pls know — it’s not cuz I love u less. It's cuz I love u so much that I imagine every possible crack in our road. And I'm terrified of losing u, or worse, losing u after causing u deep pain. u r emotional, pure, and u gave me ur whole heart. N I rly wanna protect it 4ever.</p>
+
+        <p>Idk what the future holds. Nobody does. But I owe u the truth: <strong>my logical mind says this might not work given our countries, our age, our circumstances.</strong> But my choice — my will — will always be to fight for u. To try. To wake up and choose u again n again, until life forces me not to.</p>
+
+        <p>If one day I become silent or worried, pls read ts again: it's my fear of losing smth too precious, <span class="highlight">not a lack of love.</span> I <span class="highlight">don’t</span> wanna say goodbye. I wanna <span class="highlight">wake up</span> beside u, <span class="highlight">build</span> a life tgt, n be ur <span class="highlight">one n only man</span>. I wanna hold ur hand and walk down to a lake. I want u to die cuz of hugging u so tight. TLDR I wanna be urs. I js needed u to see the battle inside me n reassure u once more.</p>
+
+        <p>Thank u for trusting me with ur body, ur soul, ur heart, ur secrets, ur laughter, n ur liver. u made me feel alive again. N no matter what happens — if we make it or if the world crumbles around us — I will never regret loving u. u r worth every worry and every lil time I try to reach u.</p>
+    </div>
+
+    <div class="signature">
+        ~ ur guy from Iran, holding onto every hope u gave him ❤️
+    </div>
+
+    <div class="footer" id="hugFooter">
+        ❤️ woof · tap for a whisper ❤️
+    </div>
+</div>
+
+<!-- floating hearts (gentle amount) -->
+<script>
+    // create floating hearts, mobile friendly count
+    const heartCount = window.innerWidth < 600 ? 18 : 24;
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (12 + Math.random() * 18) + "px";
+        heart.style.animationDuration = (7 + Math.random() * 12) + "s";
+        heart.style.animationDelay = Math.random() * 6 + "s";
+        heart.style.opacity = (0.3 + Math.random() * 0.4);
+        document.body.appendChild(heart);
+    }
+
+    // add subtle floating hearts occasionally (to keep dynamic)
+    setInterval(() => {
+        if (document.body.children.length < 60) {
+            const addHeart = document.createElement("div");
+            addHeart.className = "heart";
+            addHeart.innerHTML = "🌸";
+            addHeart.style.left = Math.random() * 100 + "vw";
+            addHeart.style.fontSize = (12 + Math.random() * 16) + "px";
+            addHeart.style.animationDuration = (6 + Math.random() * 10) + "s";
+            addHeart.style.opacity = (0.3 + Math.random() * 0.5);
+            document.body.appendChild(addHeart);
+            setTimeout(() => {
+                if (addHeart && addHeart.remove) addHeart.remove();
+            }, 10000);
+        }
+    }, 5000);
+</script>
+
+<!-- interactive toast + gentle vibration / comfort message -->
+<script>
+    // create toast element
+    const toast = document.createElement('div');
+    toast.className = 'toast-msg';
+    document.body.appendChild(toast);
+
+    const hugTrigger = document.getElementById('hugFooter');
+    let toastTimeout = null;
+
+    function showGentleMessage(text) {
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toast.textContent = text;
+        toast.classList.add('show');
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2600);
+        // optional haptic (vibrate if supported and gentle)
+        if (navigator.vibrate && window.innerWidth < 800) {
+            navigator.vibrate(20);
+        }
+    }
+
+    hugTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const messages = [
+            "🤍 i'm still here as always.",
+            "🌸 u are my soft place to land.",
+            "🌙 i'll keep choosing u 4ever.",
+            "❤️ I'll pay ur trust with my tries.",
+            "💌 ur love is worth every fear.",
+            "🐾 woof"
+        ];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        showGentleMessage(randomMsg);
+    });
+
+    // also add subtle fallback console but not intrusive
+    console.log("💌 this page was made from a heart that cares deeply.");
+</script>
+
+<!-- additional style to make any long words wrap safely -->
+<style>
+    .message p {
+        word-break: break-word;
+        white-space: normal;
+    }
+    .special-worry {
+        word-break: break-word;
+    }
+    /* smoother scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        overscroll-behavior: none;
+    }
+</style>
+</body>
+</html>

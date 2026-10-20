@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AESTHETIC CYBER-ORACLE // TASTE ANALYSIS</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --surface: #111118;
+            --surface2: #181820;
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff00c8;
+            --neon-yellow: #ffe600;
+            --neon-green: #00ff6a;
+            --neon-orange: #ff6b00;
+            --neon-purple: #b347ea;
+            --text: #d0d0d8;
+            --text-dim: #888894;
+            --text-bright: #f4f4f8;
+            --border: #22222c;
+            --glow-cyan: 0 0 18px #00f0ff55, 0 0 40px #00f0ff22;
+            --glow-magenta: 0 0 18px #ff00c855, 0 0 40px #ff00c822;
+            --glow-yellow: 0 0 18px #ffe60055, 0 0 40px #ffe60022;
+            --font-mono: 'Courier New', 'SF Mono', 'Fira Code', monospace;
+            --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --safe-bottom: env(safe-area-inset-bottom, 16px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.5;
+            padding: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridPulse 8s ease-in-out infinite;
+        }
+        @keyframes gridPulse {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Scanlines */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.04) 2px,
+                    rgba(0, 0, 0, 0.04) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main container */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 18px 24px;
+            box-shadow:
+                0 0 30px rgba(0, 240, 255, 0.08),
+                0 0 60px rgba(255, 0, 200, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            transition: all 0.3s ease;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Neon top accent line */
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    var(--neon-cyan),
+                    var(--neon-magenta),
+                    var(--neon-cyan),
+                    transparent);
+            border-radius: 2px;
+            animation: accentGlow 4s ease-in-out infinite;
+        }
+        @keyframes accentGlow {
+            0%,
+            100% {
+                opacity: 0.5;
+                box-shadow: 0 0 12px var(--neon-cyan), 0 0 24px var(--neon-magenta);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 24px var(--neon-cyan), 0 0 48px var(--neon-magenta), 0 0 72px var(--neon-purple);
+            }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+        .header .logo-icon {
+            font-size: 2.8rem;
+            display: block;
+            animation: floatIcon 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px var(--neon-cyan));
+        }
+        @keyframes floatIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .header h1 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-bright);
+            text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+            margin: 4px 0 2px;
+            text-transform: uppercase;
+        }
+        .header .subtitle {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+            text-transform: uppercase;
+        }
+
+        /* Progress bar */
+        .progress-wrap {
+            flex-shrink: 0;
+            margin: 14px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .progress-bar-outer {
+            flex: 1;
+            height: 5px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px var(--neon-cyan);
+        }
+        .progress-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            min-width: 36px;
+            text-align: right;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeSlideIn 0.35s ease-out;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .question-number {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 8px var(--neon-yellow);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            font-size: 0.9rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+            letter-spacing: 0.02em;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+            transition: transform 0.08s ease;
+        }
+        .option-btn:hover,
+        .option-btn:focus-visible {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 240, 255, 0.03);
+            color: var(--text-bright);
+            background: #18181f;
+        }
+        .option-btn.selected {
+            border-color: var(--neon-magenta) !important;
+            box-shadow: 0 0 20px rgba(255, 0, 200, 0.25), inset 0 0 30px rgba(255, 0, 200, 0.06) !important;
+            background: #1c101a !important;
+            color: #fff !important;
+            animation: pulseSelect 0.6s ease-out;
+        }
+        @keyframes pulseSelect {
+            0% {
+                box-shadow: 0 0 0px rgba(255, 0, 200, 0);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 0, 200, 0.5), inset 0 0 40px rgba(255, 0, 200, 0.1);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 0, 200, 0.25), inset 0 0 30px rgba(255, 0, 200, 0.06);
+            }
+        }
+        .option-emoji {
+            font-size: 1.3rem;
+            margin-right: 6px;
+            vertical-align: -2px;
+        }
+
+        /* Next button */
+        .btn-next {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 28px;
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            border-radius: 25px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            text-shadow: 0 0 8px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+            align-self: flex-end;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .btn-next:active {
+            transform: scale(0.94);
+        }
+        .btn-next:hover,
+        .btn-next:focus-visible {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-cyan), 0 0 50px rgba(0, 240, 255, 0.4);
+            text-shadow: none;
+            outline: none;
+        }
+        .btn-next:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        /* Results screen */
+        .results-container {
+            animation: fadeSlideIn 0.5s ease-out;
+            text-align: center;
+        }
+        .result-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #fff;
+            text-shadow: 0 0 30px var(--neon-magenta), 0 0 60px var(--neon-purple), 0 0 90px var(--neon-magenta);
+            margin: 8px 0;
+            text-transform: uppercase;
+            animation: glitchText 5s infinite;
+        }
+        @keyframes glitchText {
+            0%,
+            94%,
+            96%,
+            98%,
+            100% {
+                transform: translate(0);
+            }
+            95% {
+                transform: translate(-2px, 1px);
+            }
+            97% {
+                transform: translate(2px, -1px);
+            }
+            99% {
+                transform: translate(-1px, -2px);
+            }
+        }
+        .result-description {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.5;
+            margin: 10px 0 14px;
+            padding: 0 4px;
+        }
+        .result-details {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: left;
+            margin-top: 10px;
+        }
+        .result-details h3 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 8px var(--neon-yellow);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .result-details .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0;
+        }
+        .result-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.05);
+            white-space: nowrap;
+            text-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+        }
+        .confidence-bar-wrap {
+            margin-top: 10px;
+        }
+        .confidence-bar-outer {
+            height: 6px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .confidence-bar-inner {
+            height: 100%;
+            background: var(--neon-green);
+            border-radius: 10px;
+            box-shadow: 0 0 14px var(--neon-green);
+            transition: width 0.8s ease-out;
+        }
+        .confidence-text {
+            font-size: 0.7rem;
+            color: var(--neon-green);
+            margin-top: 3px;
+            text-align: right;
+            text-shadow: 0 0 6px var(--neon-green);
+        }
+        .runner-ups {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-align: left;
+        }
+        .runner-ups span {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+        .btn-restart {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 24px;
+            background: transparent;
+            border: 2px solid var(--neon-magenta);
+            color: var(--neon-magenta);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            border-radius: 25px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            text-shadow: 0 0 8px var(--neon-magenta);
+            box-shadow: 0 0 10px rgba(255, 0, 200, 0.1);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .btn-restart:active {
+            transform: scale(0.94);
+        }
+        .btn-restart:hover,
+        .btn-restart:focus-visible {
+            background: var(--neon-magenta);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-magenta);
+            text-shadow: none;
+            outline: none;
+        }
+
+        /* Welcome screen */
+        .welcome-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.5;
+            padding: 0 4px;
+        }
+        .welcome-text .highlight {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            font-weight: 600;
+        }
+        .btn-start {
+            display: block;
+            margin: 18px auto 0;
+            padding: 13px 32px;
+            background: transparent;
+            border: 2px solid var(--neon-yellow);
+            color: var(--neon-yellow);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            text-shadow: 0 0 10px var(--neon-yellow);
+            box-shadow: 0 0 16px rgba(255, 230, 0, 0.1);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .btn-start:active {
+            transform: scale(0.94);
+        }
+        .btn-start:hover,
+        .btn-start:focus-visible {
+            background: var(--neon-yellow);
+            color: #000;
+            box-shadow: 0 0 35px var(--neon-yellow);
+            text-shadow: none;
+            outline: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .app-container {
+                padding: 14px 10px 16px;
+                border-radius: 16px;
+            }
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .option-btn {
+                padding: 11px 10px;
+                font-size: 0.82rem;
+            }
+            .result-badge {
+                font-size: 1.5rem;
+            }
+        }
+        @media (min-width: 420px) {
+            .app-container {
+                padding: 24px 22px 28px;
+            }
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="header">
+            <span class="logo-icon">💿</span>
+            <h1>AESTHETIC ORACLE</h1>
+            <p class="subtitle">// taste analysis engine v4.2</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap" id="progressWrap" style="display:none;">
+            <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="progressBar" style="width:0%;"></div>
+            </div>
+            <span class="progress-text" id="progressText">0/15</span>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content" id="mainContent">
+            <!-- Dynamically filled -->
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== AESTHETIC DATA ====================
+            const aestheticData = {
+                'gothic': {
+                    desc: 'You are drawn to the dark, mysterious, and romantic. Shadows feel like home, and beauty lives in the macabre. Your soul resonates with Victorian melancholy and dramatic elegance.',
+                    tags: ['dark romance', 'Victorian', 'melancholy', 'dramatic', 'shadows'],
+                    palette: 'Black, deep burgundy, midnight purple, silver'
+                },
+                'emo': {
+                    desc: 'Deeply emotional and introspective, you wear your heart on your sleeve. Music is your therapy, and you find comfort in expressing raw, unfiltered feelings.',
+                    tags: ['emotional', 'expressive', 'music-driven', 'introspective', 'heartfelt'],
+                    palette: 'Black, red, white, charcoal gray'
+                },
+                'scene': {
+                    desc: 'Bold, colorful, and unapologetically loud. You love standing out with neon brights, big hair, and an energetic attitude that refuses to be ignored.',
+                    tags: ['colorful', 'energetic', 'bold', 'neon', 'playful'],
+                    palette: 'Neon pink, lime green, electric blue, black'
+                },
+                'grunge': {
+                    desc: 'Raw, unpolished, and authentically you. Plaid shirts, worn-out denim, and a rebellious spirit define your effortlessly cool existence.',
+                    tags: ['raw', 'rebellious', 'effortless', '90s', 'authentic'],
+                    palette: 'Olive, maroon, charcoal, faded denim blue'
+                },
+                'punk': {
+                    desc: 'Anti-establishment and fiercely independent. Leather jackets, safety pins, and a DIY ethos run through your veins. You question authority and make your own rules.',
+                    tags: ['rebellious', 'DIY', 'anti-establishment', 'leather', 'fierce'],
+                    palette: 'Black, silver, red, white'
+                },
+                'metalhead': {
+                    desc: 'Loud guitars, thunderous drums, and a heart of gold beneath the spikes. You appreciate power, intensity, and the cathartic release of heavy music.',
+                    tags: ['intense', 'powerful', 'cathartic', 'heavy', 'loyal'],
+                    palette: 'Black, dark gray, blood red, denim blue'
+                },
+                'egirl eboy': {
+                    desc: 'Internet-native and style-savvy, you blend cute with edgy. Gaming culture meets alternative fashion in your world of playful rebellion.',
+                    tags: ['internet', 'gaming', 'edgy-cute', 'trendy', 'playful'],
+                    palette: 'Pink, black, white, neon accents'
+                },
+                'gothcore': {
+                    desc: 'You take gothic essence and amplify it through a modern, internet-filtered lens. Dark architecture, haunting visuals, and an otherworldly presence define you.',
+                    tags: ['haunting', 'architectural', 'modern gothic', 'ethereal', 'dark'],
+                    palette: 'Black, white, silver, deep violet'
+                },
+                'vampire core': {
+                    desc: 'Eternal, seductive, and dangerously elegant. You are captivated by immortal romance, velvet darkness, and the allure of the nocturnal.',
+                    tags: ['immortal', 'seductive', 'nocturnal', 'velvet', 'elegant'],
+                    palette: 'Crimson, black, gold, ivory'
+                },
+                'witchcore': {
+                    desc: 'Herbs drying from the ceiling, candlelight flickering, and a deep connection to nature\'s magic. You find power in rituals, moon phases, and ancient wisdom.',
+                    tags: ['magical', 'nature', 'ritual', 'moon', 'herbal'],
+                    palette: 'Forest green, burnt orange, deep purple, brown'
+                },
+                'voidcore': {
+                    desc: 'The vast emptiness calls to you. You find strange comfort in the abyss, the unknown, and the infinite darkness that holds all potential.',
+                    tags: ['abyssal', 'infinite', 'contemplative', 'empty', 'profound'],
+                    palette: 'Pure black, dark gray, faint white specks'
+                },
+                'traumacore': {
+                    desc: 'Your aesthetic processes deep feelings through surreal, often unsettling imagery. There is healing in expressing the inexpressible.',
+                    tags: ['surreal', 'healing', 'expressive', 'raw', 'cathartic'],
+                    palette: 'Muted pastels, gray, faded pink, pale blue'
+                },
+                'weirdcore': {
+                    desc: 'Strangeness is your comfort zone. Liminal spaces, odd juxtapositions, and the uncanny feel more authentic to you than mainstream reality.',
+                    tags: ['uncanny', 'strange', 'liminal', 'quirky', 'unique'],
+                    palette: 'Muted tones, unexpected brights, washed-out colors'
+                },
+                'dreamcore': {
+                    desc: 'You float through life with one foot in a dream. Soft-focus memories, floating clouds, and ethereal landscapes are your true home.',
+                    tags: ['ethereal', 'surreal', 'dreamy', 'soft', 'floating'],
+                    palette: 'Soft lavender, baby blue, cotton candy pink, white'
+                },
+                'cryptidcore': {
+                    desc: 'Mothman is your spirit animal. You are fascinated by the unknown creatures lurking just beyond the tree line, and you embrace the mysterious.',
+                    tags: ['mysterious', 'cryptid', 'forest', 'unknown', 'curious'],
+                    palette: 'Deep green, brown, amber, dark gray'
+                },
+                'angelcore': {
+                    desc: 'Heavenly light, flowing white fabrics, and an aura of divine grace surround you. You embody purity, kindness, and celestial beauty.',
+                    tags: ['divine', 'celestial', 'pure', 'graceful', 'heavenly'],
+                    palette: 'White, gold, soft cream, pale blue'
+                },
+                'fairycore': {
+                    desc: 'Butterfly wings, dewdrops on mushrooms, and the magic of the forest floor. You belong to an enchanted realm of tiny wonders.',
+                    tags: ['enchanted', 'whimsical', 'forest', 'delicate', 'magical'],
+                    palette: 'Moss green, lilac, shimmer gold, soft pink'
+                },
+                'coquette': {
+                    desc: 'Bows, lace, and a flirtatious charm define your world. You embrace soft femininity with a playful, romantic edge that captivates everyone.',
+                    tags: ['romantic', 'flirtatious', 'lace', 'feminine', 'playful'],
+                    palette: 'Blush pink, cream, soft red, pale gold'
+                },
+                'cottagecore': {
+                    desc: 'Fresh-baked bread, wildflower meadows, and a simple life close to nature. You find joy in domestic tranquility and pastoral beauty.',
+                    tags: ['pastoral', 'domestic', 'nature', 'simple', 'warm'],
+                    palette: 'Sage green, cream, terracotta, sunflower yellow'
+                },
+                'princesscore': {
+                    desc: 'Royal elegance meets fairy-tale dreams. You deserve ball gowns, tiaras, and a life filled with grace, luxury, and enchanting romance.',
+                    tags: ['royal', 'elegant', 'fairy-tale', 'luxurious', 'graceful'],
+                    palette: 'Blush pink, gold, ivory, soft blue'
+                },
+                'kawaii': {
+                    desc: 'Everything is adorable! Pastel colors, cute characters, and an infectious positivity radiate from your joyful, childlike wonder.',
+                    tags: ['cute', 'pastel', 'joyful', 'childlike', 'positive'],
+                    palette: 'Baby pink, mint green, lavender, sunny yellow'
+                },
+                'babygirl aesthetic': {
+                    desc: 'Soft, sweet, and endearingly gentle. You embrace nurturing energy with a touch of vulnerable charm that makes hearts melt.',
+                    tags: ['soft', 'sweet', 'nurturing', 'gentle', 'vulnerable'],
+                    palette: 'Powder pink, cream, soft peach, dove gray'
+                },
+                'lovecore': {
+                    desc: 'Your world revolves around love in all its forms. Heart-shaped everything, romantic gestures, and an overwhelming belief in the power of connection.',
+                    tags: ['romantic', 'affectionate', 'heartfelt', 'passionate', 'devoted'],
+                    palette: 'Red, pink, white, rose gold'
+                },
+                'pinkcore': {
+                    desc: 'Pink is not just a color; it is a lifestyle. You bathe the world in rosy hues and find endless joy in the most delightful shade.',
+                    tags: ['pink', 'vibrant', 'unapologetic', 'bold', 'happy'],
+                    palette: 'Hot pink, soft pink, magenta, rose'
+                },
+                'sanriocore': {
+                    desc: 'Hello Kitty and friends are your chosen family. Kawaii culture and Sanrio characters fill your life with adorable comfort.',
+                    tags: ['kawaii', 'Sanrio', 'cute', 'nostalgic', 'collectible'],
+                    palette: 'Pastel pink, red, white, soft yellow'
+                },
+                'dark academia': {
+                    desc: 'Dimly lit libraries, classical literature, and the pursuit of knowledge. You find romance in old books, candlelight, and intellectual depth.',
+                    tags: ['intellectual', 'classical', 'literary', 'moody', 'scholarly'],
+                    palette: 'Brown, deep green, cream, burgundy, gold'
+                },
+                'light academia': {
+                    desc: 'Sunlit study halls, optimistic learning, and a love for art and culture. Knowledge is pursued with warmth and joy.',
+                    tags: ['optimistic', 'scholarly', 'warm', 'artistic', 'curious'],
+                    palette: 'Beige, white, soft brown, sage green'
+                },
+                'chaotic academia': {
+                    desc: 'Your learning style is messy, passionate, and fueled by caffeine. You consume knowledge in wild bursts and love every chaotic moment.',
+                    tags: ['chaotic', 'passionate', 'caffeinated', 'intense', 'eclectic'],
+                    palette: 'Deep red, black, gold, coffee brown'
+                },
+                'art hoe': {
+                    desc: 'Vincent van Gogh meets urban garden. You see beauty in brushstrokes, houseplants, and the raw creative energy of artistic expression.',
+                    tags: ['artistic', 'creative', 'plant-loving', 'expressive', 'colorful'],
+                    palette: 'Yellow, orange, green, turquoise'
+                },
+                'literature core': {
+                    desc: 'Stacks of books, handwritten notes, and the smell of old pages. Stories are your escape, and words are your most treasured companions.',
+                    tags: ['bookish', 'literary', 'quiet', 'thoughtful', 'immersed'],
+                    palette: 'Cream, sepia, dark blue, forest green'
+                },
+                'vintage': {
+                    desc: 'The past holds timeless beauty. You cherish antique treasures, classic silhouettes, and the elegance of bygone eras.',
+                    tags: ['timeless', 'classic', 'antique', 'nostalgic', 'elegant'],
+                    palette: 'Sepia, cream, dusty rose, olive'
+                },
+                'old money preppy': {
+                    desc: 'Understated luxury and generational elegance. Cashmere sweaters, tailored blazers, and a quiet confidence that needs no validation.',
+                    tags: ['luxurious', 'understated', 'tailored', 'classic', 'confident'],
+                    palette: 'Navy, cream, burgundy, forest green'
+                },
+                'clean girl or bi': {
+                    desc: 'Effortlessly polished. Sleek hair, dewy skin, and a minimalist approach to beauty that radiates fresh-faced confidence.',
+                    tags: ['polished', 'fresh', 'minimal', 'dewy', 'sleek'],
+                    palette: 'Neutral beige, white, soft brown, blush'
+                },
+                'minimalist': {
+                    desc: 'Less is everything. Clean lines, open spaces, and intentional living bring you peace. You find luxury in simplicity.',
+                    tags: ['simple', 'clean', 'intentional', 'open', 'peaceful'],
+                    palette: 'White, black, gray, beige'
+                },
+                'maximalist': {
+                    desc: 'More is more! Bold patterns, clashing colors, and an explosion of personality fill your space with unapologetic joy.',
+                    tags: ['bold', 'abundant', 'colorful', 'expressive', 'loud'],
+                    palette: 'All colors, gold, patterns everywhere'
+                },
+                'mormcore': {
+                    desc: 'Normcore\'s quirky sibling. You embrace the mundane with ironic sincerity, finding style in the intentionally unstylish.',
+                    tags: ['ironic', 'mundane', 'sincere', 'quirky', 'ordinary'],
+                    palette: 'Beige, gray, washed denim, white'
+                },
+                'indi': {
+                    desc: 'Independent spirit with a curated edge. Underground music, thrift store finds, and a carefully crafted alternative identity.',
+                    tags: ['independent', 'curated', 'alternative', 'thrifty', 'music-driven'],
+                    palette: 'Mustard yellow, rust, denim blue, charcoal'
+                },
+                'vsco girl': {
+                    desc: 'Hydro flask in hand, scrunchie on wrist. You embrace a laid-back, eco-conscious beach vibe with a signature relaxed style.',
+                    tags: ['laid-back', 'eco', 'beachy', 'relaxed', 'trendy'],
+                    palette: 'Teal, coral, white, light blue'
+                },
+                'that girl aesthetic': {
+                    desc: '5 AM wake-ups, green smoothies, and a perfectly organized life. You inspire others with your dedication to becoming the best version of yourself.',
+                    tags: ['disciplined', 'organized', 'wellness', 'inspiring', 'motivated'],
+                    palette: 'White, green, beige, soft pink'
+                },
+                'it girl or boy': {
+                    desc: 'Effortlessly cool and always ahead of trends. You set the standard, and everyone else follows your lead with admiration.',
+                    tags: ['trendsetter', 'cool', 'confident', 'admired', 'stylish'],
+                    palette: 'Black, white, bold accent colors'
+                },
+                'baddie': {
+                    desc: 'Confidence is your best accessory. Sleek outfits, bold makeup, and an unshakeable self-assurance that turns heads wherever you go.',
+                    tags: ['confident', 'bold', 'sleek', 'head-turning', 'fierce'],
+                    palette: 'Black, nude, red, gold'
+                },
+                'soft girl or boy': {
+                    desc: 'Gentle energy wrapped in pastel comfort. You radiate kindness with a sweet, approachable warmth that makes everyone feel safe.',
+                    tags: ['gentle', 'sweet', 'approachable', 'pastel', 'kind'],
+                    palette: 'Pastel pink, lavender, mint, cream'
+                },
+                'model off duty': {
+                    desc: 'Runway meets reality with an effortlessly chic edge. Even in casual wear, you look like you just stepped off a photoshoot.',
+                    tags: ['chic', 'effortless', 'high-fashion', 'casual-luxe', 'poised'],
+                    palette: 'Black, white, camel, gray'
+                },
+                'cyberpunk': {
+                    desc: 'High-tech, low-life. Neon-lit streets, augmented reality, and a dystopian future fuel your aesthetic. You thrive in the electric chaos of tomorrow.',
+                    tags: ['futuristic', 'neon', 'dystopian', 'tech', 'edgy'],
+                    palette: 'Neon cyan, magenta, black, chrome'
+                },
+                'synthwave': {
+                    desc: '80s nostalgia meets futuristic dreams. Neon sunsets, retro grids, and pulsating synthesizers transport you to a vibrant alternate reality.',
+                    tags: ['retro-future', '80s', 'neon', 'vibrant', 'nostalgic'],
+                    palette: 'Hot pink, cyan, purple, dark blue'
+                },
+                'retrowave': {
+                    desc: 'Cruising down a neon highway into the sunset. Analog synths and VHS glitches create your perfect nostalgic atmosphere.',
+                    tags: ['analog', 'VHS', 'nostalgic', 'synth', 'vibrant'],
+                    palette: 'Orange, purple, teal, black'
+                },
+                'y2k': {
+                    desc: 'The turn of the millennium never ended. Metallic fabrics, low-rise everything, and a futuristic optimism define your throwback style.',
+                    tags: ['2000s', 'metallic', 'futuristic', 'nostalgic', 'bold'],
+                    palette: 'Silver, baby blue, pink, white'
+                },
+                'aliencore': {
+                    desc: 'You are not from this world, and you celebrate it. Extraterrestrial vibes, otherworldly fashion, and a cosmic disconnect from the mundane.',
+                    tags: ['extraterrestrial', 'cosmic', 'otherworldly', 'unique', 'distant'],
+                    palette: 'Iridescent, silver, green, purple'
+                },
+                'techwear': {
+                    desc: 'Function meets dystopian fashion. Utility straps, waterproof fabrics, and a sleek, tactical look prepare you for any urban mission.',
+                    tags: ['functional', 'tactical', 'urban', 'sleek', 'futuristic'],
+                    palette: 'Black, olive, gray, reflective silver'
+                },
+                'SCANDINAVIAN MINIMALISM': {
+                    desc: 'Hygge meets clean design. Warm minimalism with natural textures, soft lighting, and a peaceful, clutter-free sanctuary.',
+                    tags: ['warm-minimal', 'hygge', 'natural', 'clean', 'peaceful'],
+                    palette: 'White, light wood, gray, soft beige'
+                },
+                'royalcore': {
+                    desc: 'Gold crowns, velvet thrones, and the dignity of monarchy. You carry yourself with regal poise and appreciate the finest things.',
+                    tags: ['regal', 'luxurious', 'dignified', 'gold', 'majestic'],
+                    palette: 'Gold, royal blue, crimson, ivory'
+                },
+                'knightcore': {
+                    desc: 'Chivalry, armor, and a noble quest. You value honor, bravery, and the romantic ideal of the devoted protector.',
+                    tags: ['chivalrous', 'noble', 'armored', 'brave', 'devoted'],
+                    palette: 'Silver, steel blue, deep red, black'
+                },
+                'mermaidcore': {
+                    desc: 'Ocean waves and underwater magic. Shimmering scales, flowing hair, and a deep connection to the mysterious sea.',
+                    tags: ['oceanic', 'shimmering', 'mysterious', 'flowing', 'aquatic'],
+                    palette: 'Turquoise, seafoam green, lavender, pearl'
+                },
+                'piratecore': {
+                    desc: 'Adventure on the high seas! Treasure maps, billowing sails, and a roguish charm that lives for freedom and discovery.',
+                    tags: ['adventurous', 'roguish', 'free', 'nautical', 'bold'],
+                    palette: 'Brown, gold, crimson, black'
+                },
+                'fairytale core': {
+                    desc: 'Once upon a time is now. Enchanted forests, magical creatures, and the belief that true magic exists in everyday moments.',
+                    tags: ['enchanted', 'magical', 'storybook', 'whimsical', 'hopeful'],
+                    palette: 'Emerald green, rose pink, gold, sky blue'
+                },
+                'angel vs demon aesthetic': {
+                    desc: 'The eternal duality intrigues you. You balance light and shadow, innocence and temptation, in a captivating internal dance.',
+                    tags: ['dual', 'contrasting', 'light-dark', 'complex', 'captivating'],
+                    palette: 'White and black, gold and red, soft blue and deep crimson'
+                },
+                'mythology core': {
+                    desc: 'Ancient gods whisper to you. Greek, Norse, and mythological epics fuel your imagination and connect you to timeless archetypes.',
+                    tags: ['mythological', 'epic', 'ancient', 'archetypal', 'divine'],
+                    palette: 'Marble white, gold, terracotta, deep blue'
+                },
+                'oddcore': {
+                    desc: 'Delightfully strange and wonderfully peculiar. You collect oddities and find beauty in the unconventional and bizarre.',
+                    tags: ['peculiar', 'unconventional', 'odd', 'curious', 'unique'],
+                    palette: 'Mismatched colors, mustard, teal, rust'
+                },
+                'nostalgiacore': {
+                    desc: 'Warm memories of a past that feels safer. Grainy photos, childhood snacks, and the bittersweet ache of remembering.',
+                    tags: ['nostalgic', 'warm', 'bittersweet', 'memory', 'comforting'],
+                    palette: 'Faded yellow, sepia, soft orange, muted green'
+                },
+                'analog horror core': {
+                    desc: 'The distorted VHS tape, the glitch in the signal. You find thrilling terror in lo-fi analog media and the horrors that lurk within static.',
+                    tags: ['horror', 'analog', 'VHS', 'glitch', 'thrilling'],
+                    palette: 'Dark gray, muted red, static white, black'
+                },
+                'liminal space aesthetic': {
+                    desc: 'Empty hallways, abandoned malls, and the eerie familiarity of transitional spaces. You are mesmerized by the in-between.',
+                    tags: ['eerie', 'empty', 'transitional', 'familiar', 'uncanny'],
+                    palette: 'Fluorescent white, beige, pale yellow, gray'
+                },
+                'backrooms aesthetic': {
+                    desc: 'The endless yellow rooms resonate with your soul. Infinite, unsettling, and strangely comforting in their monotonous horror.',
+                    tags: ['infinite', 'monotonous', 'unsettling', 'yellow', 'surreal'],
+                    palette: 'Mustard yellow, fluorescent white, beige'
+                },
+                'boss girl': {
+                    desc: 'Power suits and sharp decisions. You are driven, ambitious, and unapologetically in charge of your destiny.',
+                    tags: ['ambitious', 'powerful', 'driven', 'sharp', 'confident'],
+                    palette: 'Black, white, red, navy'
+                },
+                'gymcore': {
+                    desc: 'The grind never stops. Sweat, discipline, and the satisfying burn of progress define your commitment to physical excellence.',
+                    tags: ['athletic', 'disciplined', 'strong', 'dedicated', 'energetic'],
+                    palette: 'Black, gray, neon green, white'
+                },
+                'abstract': {
+                    desc: 'Shapes, colors, and forms beyond the literal. You see the world through a lens of pure creative abstraction and emotional expression.',
+                    tags: ['abstract', 'creative', 'non-literal', 'emotional', 'artistic'],
+                    palette: 'All colors, geometric patterns'
+                },
+                'retrooo': {
+                    desc: 'Vintage vibes cranked to maximum. Bold retro patterns, classic diners, and a deep appreciation for the golden decades.',
+                    tags: ['retro', 'vintage', 'bold', 'classic', 'fun'],
+                    palette: 'Cherry red, mint green, cream, black'
+                },
+                'collagecore': {
+                    desc: 'Pieces of everything create your beautiful whole. Mixed media, layered textures, and a scrapbook aesthetic define your creative vision.',
+                    tags: ['layered', 'mixed-media', 'scrapbook', 'eclectic', 'creative'],
+                    palette: 'Varied, textured, patchwork colors'
+                },
+                'pop art': {
+                    desc: 'Bold, graphic, and unapologetically loud. Comic book panels, bright primary colors, and cultural commentary fuel your visual language.',
+                    tags: ['bold', 'graphic', 'comic', 'cultural', 'vibrant'],
+                    palette: 'Red, yellow, blue, black outlines'
+                },
+                'alt': {
+                    desc: 'Alternative to the core. You forge your own path, blending subcultures into a unique identity that defies easy categorization.',
+                    tags: ['alternative', 'unique', 'individual', 'blended', 'defiant'],
+                    palette: 'Black, silver, deep purple, dark red'
+                },
+                'vamp goth': {
+                    desc: 'Romantic vampirism meets gothic elegance. Crimson lips, pale skin, and an immortal allure that mesmerizes the mortal world.',
+                    tags: ['vampiric', 'romantic', 'immortal', 'crimson', 'elegant'],
+                    palette: 'Crimson, black, ivory, deep purple'
+                },
+                'pink goth': {
+                    desc: 'Gothic darkness dipped in sugary pink. You blend the macabre with the cute, creating a deliciously contrasting aesthetic.',
+                    tags: ['contrasting', 'cute-dark', 'pink', 'gothic', 'playful'],
+                    palette: 'Pink, black, white, lavender'
+                },
+                'black goth': {
+                    desc: 'Pure, unadulterated darkness. Head-to-toe black with no compromises. The deepest shade is your only shade.',
+                    tags: ['pure', 'uncompromising', 'black', 'dark', 'minimal-goth'],
+                    palette: 'Black, black, more black, silver accent'
+                },
+                'modern goth': {
+                    desc: 'Gothic sensibility updated for today. Cleaner lines, contemporary cuts, but the dark soul remains intact.',
+                    tags: ['contemporary', 'dark', 'clean', 'modern', 'sophisticated'],
+                    palette: 'Black, charcoal, white, deep green'
+                },
+                'trad goth': {
+                    desc: 'Original gothic tradition. Siouxsie-inspired makeup, teased hair, and the authentic 80s batcave spirit live through you.',
+                    tags: ['traditional', '80s', 'batcave', 'authentic', 'classic-goth'],
+                    palette: 'Black, white, deep purple, silver'
+                },
+                'clean goth': {
+                    desc: 'Polished darkness. Every line is intentional, every piece curated. Gothic elegance with a pristine, refined edge.',
+                    tags: ['polished', 'refined', 'curated', 'elegant', 'dark'],
+                    palette: 'Black, white, gray, subtle silver'
+                },
+                'edgy goth': {
+                    desc: 'Aggressive, industrial-tinged darkness. Chains, spikes, and an intimidating aura that keeps the world at a distance.',
+                    tags: ['aggressive', 'industrial', 'spiked', 'intimidating', 'harsh'],
+                    palette: 'Black, dark gray, blood red, rust'
+                },
+                'UK STREETWEAR': {
+                    desc: 'London grime meets high fashion. Tracksuits, trainers, and an unmistakable British urban swagger.',
+                    tags: ['British', 'urban', 'grime', 'swagger', 'street'],
+                    palette: 'Black, gray, red, white'
+                },
+                'AFRICA BADDIE STREETWEAR': {
+                    desc: 'Vibrant, bold, and unapologetically African. Ankara prints meet modern street style with fierce confidence and cultural pride.',
+                    tags: ['African', 'vibrant', 'bold', 'cultural', 'fierce'],
+                    palette: 'Gold, red, green, bold prints'
+                },
+                'ARABIAN VIBEZ CORE': {
+                    desc: 'Rich golden tones, intricate patterns, and luxurious fabrics. Arabian elegance with a modern, atmospheric twist.',
+                    tags: ['Arabian', 'luxurious', 'golden', 'intricate', 'atmospheric'],
+                    palette: 'Gold, deep red, midnight blue, ivory'
+                },
+                'BARBIE CORE': {
+                    desc: 'Life in plastic, it\'s fantastic! Hot pink everything, hyper-feminine glamour, and an unapologetic celebration of girly joy.',
+                    tags: ['pink', 'glamorous', 'hyper-feminine', 'fun', 'iconic'],
+                    palette: 'Hot pink, white, gold, baby blue'
+                },
+                'LEOPARD': {
+                    desc: 'Wild, fierce, and untamed. Leopard print is your signature, representing a bold, ferocious approach to style.',
+                    tags: ['wild', 'fierce', 'print', 'bold', 'untamed'],
+                    palette: 'Leopard spots, tan, black, gold'
+                },
+                'JAGUAR PRINT CORE': {
+                    desc: 'Sleeker than leopard, darker and more mysterious. Jaguar print reflects your stealthy, powerful, and nocturnal nature.',
+                    tags: ['stealthy', 'powerful', 'nocturnal', 'sleek', 'wild'],
+                    palette: 'Dark spots, deep brown, black, amber'
+                }
+            };
+
+            // ==================== QUESTIONS ====================
+            const questions = [{
+                id: 'q1',
+                text: 'Which color palette speaks to your soul?',
+                options: [
+                    { emoji: '🖤', label: 'Deep blacks, burgundy, midnight purples',
+                        scores: { gothic: 3, vamp_goth: 3, black_goth: 3, voidcore: 2,
+                            gothcore: 2, trad_goth: 2, vampire_core: 3, edgy_goth: 2,
+                            modern_goth: 2 } },
+                    { emoji: '💖', label: 'Soft pastels, pinks, and lavender',
+                        scores: { kawaii: 3, fairycore: 3, angelcore: 3, coquette: 3,
+                            princesscore: 3, pinkcore: 3, sanriocore: 3, babygirl: 3,
+                            lovecore: 3, soft_girl_or_boy: 3, barbie_core: 3, pink_goth: 2,
+                            dreamcore: 2 } },
+                    { emoji: '💚', label: 'Earthy greens, warm browns, terracotta',
+                        scores: { cottagecore: 3, witchcore: 3, indi: 2, fairycore: 2,
+                            cryptidcore: 2, art_hoe: 2, vintage: 2, light_academia: 2,
+                            mormcore: 2 } },
+                    { emoji: '💜', label: 'Neon brights, electric blues, hot magenta',
+                        scores: { cyberpunk: 3, synthwave: 3, retrowave: 3, scene: 3,
+                            egirl_eboy: 3, y2k: 3, aliencore: 2, techwear: 2, pop_art: 2,
+                            maximalist: 2 } },
+                    { emoji: '🤍', label: 'Neutral whites, beiges, and clean grays',
+                        scores: { minimalist: 3, clean_girl_or_bi: 3, SCANDINAVIAN_MINIMALISM: 3,
+                            model_off_duty: 3, old_money_preppy: 2, that_girl: 2,
+                            clean_goth: 2, boss_girl: 2 } }
+                ]
+            }, {
+                id: 'q2',
+                text: 'Pick your music vibe:',
+                options: [
+                    { emoji: '🎸', label: 'Heavy metal, punk, or screamo',
+                        scores: { metalhead: 3, punk: 3, grunge: 2, edgy_goth: 2, emo: 2,
+                            alt: 2, gothic: 1 } },
+                    { emoji: '🎹', label: 'Synthwave, electronic, or cyberpunk beats',
+                        scores: { cyberpunk: 3, synthwave: 3, retrowave: 3, aliencore: 2,
+                            techwear: 2, y2k: 2, egirl_eboy: 2 } },
+                    { emoji: '🎻', label: 'Classical, jazz, or dark ambient',
+                        scores: { dark_academia: 3, light_academia: 3, vintage: 2,
+                            old_money_preppy: 2, literature_core: 3, royalcore: 2,
+                            gothic: 2, voidcore: 2 } },
+                    { emoji: '🎤', label: 'Lo-fi, indie folk, or acoustic',
+                        scores: { cottagecore: 3, indi: 3, fairycore: 2, light_academia: 2,
+                            art_hoe: 2, mormcore: 2, soft_girl_or_boy: 2, dreamcore: 2 } },
+                    { emoji: '💿', label: 'K-pop, hyperpop, or viral TikTok sounds',
+                        scores: { kawaii: 3, egirl_eboy: 3, y2k: 2, barbie_core: 2,
+                            sanriocore: 2, vsco_girl: 2, that_girl: 2, it_girl_or_boy: 2,
+                            baddie: 2 } }
+                ]
+            }, {
+                id: 'q3',
+                text: 'Your ideal hangout spot:',
+                options: [
+                    { emoji: '🪦', label: 'Abandoned cathedral or moonlit cemetery',
+                        scores: { gothic: 3, vamp_goth: 3, gothcore: 3, vampire_core: 3,
+                            trad_goth: 3, black_goth: 2, voidcore: 2, witchcore: 2 } },
+                    { emoji: '🌃', label: 'Neon-lit city streets late at night',
+                        scores: { cyberpunk: 3, synthwave: 3, techwear: 3, retrowave: 2,
+                            baddie: 2, it_girl_or_boy: 2, model_off_duty: 2, alt: 2 } },
+                    { emoji: '🌿', label: 'Cozy cottage surrounded by wildflowers',
+                        scores: { cottagecore: 3, fairycore: 3, princesscore: 2,
+                            witchcore: 2, light_academia: 2, angelcore: 2, dreamcore: 2 } },
+                    { emoji: '📚', label: 'Dimly lit library with leather armchairs',
+                        scores: { dark_academia: 3, literature_core: 3, light_academia: 2,
+                            chaotic_academia: 2, vintage: 2, old_money_preppy: 2,
+                            royalcore: 2 } },
+                    { emoji: '🎨', label: 'Underground art show or weird gallery',
+                        scores: { art_hoe: 3, oddcore: 3, weirdcore: 3, maximalist: 2,
+                            abstract: 3, pop_art: 3, collagecore: 3, alt: 2 } }
+                ]
+            }, {
+                id: 'q4',
+                text: 'Choose your signature outfit:',
+                options: [
+                    { emoji: '🖤', label: 'All black — leather, lace, and chains',
+                        scores: { gothic: 3, punk: 3, metalhead: 2, edgy_goth: 3,
+                            vamp_goth: 2, black_goth: 3, trad_goth: 2, alt: 2,
+                            gothcore: 2 } },
+                    { emoji: '👗', label: 'Flowing dress or soft, romantic layers',
+                        scores: { coquette: 3, fairycore: 3, angelcore: 3, princesscore: 3,
+                            cottagecore: 2, lovecore: 2, fairytale_core: 3,
+                            soft_girl_or_boy: 2, vintage: 2 } },
+                    { emoji: '🧥', label: 'Sleek tailored blazer and clean lines',
+                        scores: { old_money_preppy: 3, minimalist: 3, clean_girl_or_bi: 3,
+                            boss_girl: 3, model_off_duty: 3, SCANDINAVIAN_MINIMALISM: 2,
+                            that_girl: 2, dark_academia: 2 } },
+                    { emoji: '⚡', label: 'Neon-accented futuristic techwear',
+                        scores: { cyberpunk: 3, techwear: 3, synthwave: 2, aliencore: 3,
+                            y2k: 2, egirl_eboy: 2, retrowave: 2 } },
+                    { emoji: '🌈', label: 'Bold patterns, clashing colors, statement pieces',
+                        scores: { maximalist: 3, pop_art: 3, art_hoe: 2, scene: 3,
+                            collagecore: 3, abstract: 2, oddcore: 2, weirdcore: 2 } }
+                ]
+            }, {
+                id: 'q5',
+                text: 'What do you do on a rainy Saturday?',
+                options: [
+                    { emoji: '📖', label: 'Read classic novels with candlelight',
+                        scores: { dark_academia: 3, literature_core: 3, light_academia: 2,
+                            vintage: 2, chaotic_academia: 2, royalcore: 2, gothic: 2 } },
+                    { emoji: '🎮', label: 'Game all day in a dark room',
+                        scores: { egirl_eboy: 3, cyberpunk: 2, emo: 2, alt: 2, scene: 2,
+                            aliencore: 2, voidcore: 2 } },
+                    { emoji: '🧁', label: 'Bake cookies and watch cozy movies',
+                        scores: { cottagecore: 3, kawaii: 2, sanriocore: 2, coquette: 2,
+                            babygirl: 3, soft_girl_or_boy: 3, pinkcore: 2, lovecore: 2 } },
+                    { emoji: '💪', label: 'Hit the gym or do an intense workout',
+                        scores: { gymcore: 3, boss_girl: 2, that_girl: 2, baddie: 2,
+                            it_girl_or_boy: 2, clean_girl_or_bi: 2 } },
+                    { emoji: '🎨', label: 'Create art, journal, or work on projects',
+                        scores: { art_hoe: 3, abstract: 2, collagecore: 2, oddcore: 2,
+                            maximalist: 2, literature_core: 2, weirdcore: 2,
+                            dreamcore: 2 } }
+                ]
+            }, {
+                id: 'q6',
+                text: 'Your phone case looks like:',
+                options: [
+                    { emoji: '🦋', label: 'Clear with cute stickers and charms',
+                        scores: { kawaii: 3, sanriocore: 3, egirl_eboy: 2, y2k: 2,
+                            coquette: 2, pinkcore: 2, barbie_core: 2, vsco_girl: 2,
+                            babygirl: 2 } },
+                    { emoji: '⬛', label: 'Plain black — no distractions',
+                        scores: { minimalist: 3, clean_girl_or_bi: 3, model_off_duty: 3,
+                            boss_girl: 2, SCANDINAVIAN_MINIMALISM: 2, old_money_preppy: 2,
+                            black_goth: 2, clean_goth: 2 } },
+                    { emoji: '💀', label: 'Skulls, band logos, or occult symbols',
+                        scores: { gothic: 3, metalhead: 3, punk: 3, emo: 2, vamp_goth: 2,
+                            edgy_goth: 3, gothcore: 2, alt: 2, witchcore: 2 } },
+                    { emoji: '🌈', label: 'Bright patterned or pop art design',
+                        scores: { pop_art: 3, maximalist: 3, scene: 3, art_hoe: 2,
+                            collagecore: 2, abstract: 2, retrooo: 2, barbie_core: 2 } },
+                    { emoji: '🌌', label: 'Holographic or iridescent cosmic vibe',
+                        scores: { aliencore: 3, synthwave: 3, retrowave: 2, cyberpunk: 2,
+                            dreamcore: 2, fairycore: 2, angelcore: 2, mermaidcore: 2 } }
+                ]
+            }, {
+                id: 'q7',
+                text: 'Pick a scent that comforts you:',
+                options: [
+                    { emoji: '🥀', label: 'Old roses, incense, and dust',
+                        scores: { gothic: 3, vamp_goth: 3, vampire_core: 3, gothcore: 2,
+                            witchcore: 2, trad_goth: 2, dark_academia: 2,
+                            voidcore: 2 } },
+                    { emoji: '🌲', label: 'Pine forest, rain, and fresh earth',
+                        scores: { cottagecore: 3, witchcore: 3, cryptidcore: 3, fairycore: 2,
+                            grunge: 2, indi: 2, knightcore: 2, mermaidcore: 2 } },
+                    { emoji: '🍦', label: 'Vanilla, sugar cookies, and warm milk',
+                        scores: { kawaii: 3, coquette: 3, babygirl: 3, lovecore: 3,
+                            sanriocore: 2, princesscore: 2, soft_girl_or_boy: 3,
+                            cottagecore: 2, pinkcore: 2 } },
+                    { emoji: '🖨️', label: 'Ozone, metal, and static electricity',
+                        scores: { cyberpunk: 3, techwear: 3, synthwave: 2, aliencore: 2,
+                            retrowave: 2, analog_horror_core: 2, liminal_space: 2,
+                            backrooms: 2 } },
+                    { emoji: '☕', label: 'Fresh coffee, old books, and leather',
+                        scores: { dark_academia: 3, light_academia: 2, literature_core: 3,
+                            vintage: 3, old_money_preppy: 3, chaotic_academia: 2,
+                            royalcore: 2 } }
+                ]
+            }, {
+                id: 'q8',
+                text: 'Your social media aesthetic is:',
+                options: [
+                    { emoji: '🌑', label: 'Dark, moody, and mysterious',
+                        scores: { gothic: 3, vamp_goth: 2, voidcore: 3, traumacore: 2,
+                            gothcore: 3, black_goth: 2, edgy_goth: 2, alt: 2,
+                            analog_horror_core: 2 } },
+                    { emoji: '🌸', label: 'Soft, dreamy, and pastel-filtered',
+                        scores: { kawaii: 3, fairycore: 3, angelcore: 3, dreamcore: 3,
+                            coquette: 2, pinkcore: 3, sanriocore: 2, soft_girl_or_boy: 3,
+                            lovecore: 2 } },
+                    { emoji: '✨', label: 'Polished, curated, and aspirational',
+                        scores: { that_girl: 3, it_girl_or_boy: 3, baddie: 3,
+                            clean_girl_or_bi: 3, model_off_duty: 3, boss_girl: 2,
+                            old_money_preppy: 2, barbie_core: 2 } },
+                    { emoji: '🎪', label: 'Chaotic, colorful, and unfiltered',
+                        scores: { maximalist: 3, scene: 3, pop_art: 3, art_hoe: 2,
+                            chaotic_academia: 3, weirdcore: 2, oddcore: 2,
+                            collagecore: 3 } },
+                    { emoji: '🏚️', label: 'Liminal, eerie, and unsettling',
+                        scores: { liminal_space: 3, backrooms: 3, analog_horror_core: 3,
+                            weirdcore: 3, traumacore: 2, voidcore: 2, oddcore: 2,
+                            cryptidcore: 2 } }
+                ]
+            }, {
+                id: 'q9',
+                text: 'What\'s your spirit accessory?',
+                options: [
+                    { emoji: '⛓️', label: 'Silver chains and heavy rings',
+                        scores: { punk: 3, metalhead: 3, gothic: 2, edgy_goth: 3, alt: 2,
+                            grunge: 2, uk_streetwear: 2, baddie: 2 } },
+                    { emoji: '🎀', label: 'Silk ribbons and delicate pearls',
+                        scores: { coquette: 3, princesscore: 3, vintage: 2,
+                            old_money_preppy: 3, royalcore: 3, angelcore: 2,
+                            lovecore: 2, fairytale_core: 3 } },
+                    { emoji: '🕶️', label: 'Futuristic visor or smart glasses',
+                        scores: { cyberpunk: 3, techwear: 3, synthwave: 2, aliencore: 3,
+                            retrowave: 2, y2k: 2 } },
+                    { emoji: '🍄', label: 'Tiny mushroom earrings or nature charms',
+                        scores: { cottagecore: 3, fairycore: 3, witchcore: 3,
+                            cryptidcore: 3, art_hoe: 2, indi: 2, dreamcore: 2 } },
+                    { emoji: '📿', label: 'Nothing — I prefer clean simplicity',
+                        scores: { minimalist: 3, clean_girl_or_bi: 3,
+                            SCANDINAVIAN_MINIMALISM: 3, clean_goth: 2, model_off_duty: 2,
+                            that_girl: 2, boss_girl: 2 } }
+                ]
+            }, {
+                id: 'q10',
+                text: 'Which movie genre pulls you in?',
+                options: [
+                    { emoji: '🧛', label: 'Gothic horror and vampire tales',
+                        scores: { gothic: 3, vamp_goth: 3, vampire_core: 3, gothcore: 3,
+                            trad_goth: 2, black_goth: 2, witchcore: 2,
+                            angel_vs_demon: 3 } },
+                    { emoji: '🤖', label: 'Sci-fi, cyberpunk, and dystopian futures',
+                        scores: { cyberpunk: 3, synthwave: 3, techwear: 3, aliencore: 3,
+                            retrowave: 2, y2k: 2 } },
+                    { emoji: '💕', label: 'Romantic comedies and heartwarming stories',
+                        scores: { lovecore: 3, coquette: 3, kawaii: 2, princesscore: 3,
+                            babygirl: 2, pinkcore: 2, barbie_core: 3,
+                            fairytale_core: 3 } },
+                    { emoji: '🎭', label: 'Arthouse films and psychological dramas',
+                        scores: { dark_academia: 3, literature_core: 2, weirdcore: 3,
+                            oddcore: 3, abstract: 3, traumacore: 2, voidcore: 2,
+                            liminal_space: 2 } },
+                    { emoji: '🗡️', label: 'Epic fantasy and mythological adventures',
+                        scores: { mythology_core: 3, knightcore: 3, royalcore: 2,
+                            fairytale_core: 3, piratecore: 2, mermaidcore: 2,
+                            witchcore: 2, angelcore: 2 } }
+                ]
+            }, {
+                id: 'q11',
+                text: 'Your bedroom decor dream:',
+                options: [
+                    { emoji: '🕯️', label: 'Velvet drapes, candelabras, dark romance',
+                        scores: { gothic: 3, vamp_goth: 3, vampire_core: 3, gothcore: 3,
+                            trad_goth: 2, dark_academia: 2, royalcore: 2,
+                            witchcore: 2 } },
+                    { emoji: '🪴', label: 'Plants everywhere, warm wood, sunlit',
+                        scores: { cottagecore: 3, art_hoe: 3, indi: 2, light_academia: 2,
+                            witchcore: 2, fairycore: 2, SCANDINAVIAN_MINIMALISM: 2 } },
+                    { emoji: '💡', label: 'Neon signs, LED strips, futuristic minimal',
+                        scores: { cyberpunk: 3, techwear: 3, synthwave: 3, egirl_eboy: 3,
+                            retrowave: 2, y2k: 2, aliencore: 2 } },
+                    { emoji: '🖼️', label: 'Gallery wall, bold art, maximalist chaos',
+                        scores: { maximalist: 3, pop_art: 3, art_hoe: 2, collagecore: 3,
+                            abstract: 3, oddcore: 2, chaotic_academia: 3 } },
+                    { emoji: '🪞', label: 'Clean lines, empty surfaces, serene calm',
+                        scores: { minimalist: 3, SCANDINAVIAN_MINIMALISM: 3,
+                            clean_girl_or_bi: 3, that_girl: 2, model_off_duty: 2,
+                            clean_goth: 2, boss_girl: 2 } }
+                ]
+            }, {
+                id: 'q12',
+                text: 'Which animal resonates with you?',
+                options: [
+                    { emoji: '🦇', label: 'Bat, raven, or black cat',
+                        scores: { gothic: 3, vamp_goth: 3, vampire_core: 3, gothcore: 3,
+                            witchcore: 3, black_goth: 2, trad_goth: 2, voidcore: 2 } },
+                    { emoji: '🐇', label: 'Bunny, deer, or gentle dove',
+                        scores: { kawaii: 3, fairycore: 3, angelcore: 3, coquette: 2,
+                            babygirl: 3, soft_girl_or_boy: 3, sanriocore: 2,
+                            princesscore: 2, lovecore: 2 } },
+                    { emoji: '🐺', label: 'Wolf, panther, or venomous snake',
+                        scores: { metalhead: 2, punk: 2, edgy_goth: 3, baddie: 3,
+                            boss_girl: 2, alt: 2, leopard: 3, jaguar_print_core: 3,
+                            uk_streetwear: 2 } },
+                    { emoji: '🦉', label: 'Owl, fox, or clever raccoon',
+                        scores: { dark_academia: 3, light_academia: 2, literature_core: 3,
+                            cryptidcore: 2, chaotic_academia: 2, oddcore: 2,
+                            weirdcore: 2 } },
+                    { emoji: '🦄', label: 'Unicorn, phoenix, or dragon',
+                        scores: { fairytale_core: 3, mythology_core: 3, dreamcore: 3,
+                            knightcore: 2, royalcore: 2, aliencore: 2,
+                            angel_vs_demon: 2, mermaidcore: 2 } }
+                ]
+            }, {
+                id: 'q13',
+                text: 'Your ideal time period:',
+                options: [
+                    { emoji: '🏰', label: 'Victorian era — corsets and candlelight',
+                        scores: { gothic: 3, vamp_goth: 3, vampire_core: 3, gothcore: 2,
+                            royalcore: 3, vintage: 3, dark_academia: 2,
+                            literature_core: 2, trad_goth: 2 } },
+                    { emoji: '🌐', label: 'Cyberpunk future — 2077 and beyond',
+                        scores: { cyberpunk: 3, techwear: 3, synthwave: 2, aliencore: 3,
+                            retrowave: 2, y2k: 2 } },
+                    { emoji: '🌻', label: '1970s — flower power and freedom',
+                        scores: { retrooo: 3, vintage: 2, art_hoe: 2, indi: 2, grunge: 2,
+                            collagecore: 2, nostalgiacore: 3 } },
+                    { emoji: '🏛️', label: 'Ancient Greece or mythical Atlantis',
+                        scores: { mythology_core: 3, knightcore: 2, royalcore: 2,
+                            mermaidcore: 3, fairytale_core: 2, angelcore: 2,
+                            angel_vs_demon: 2 } },
+                    { emoji: '📟', label: 'Y2K era — flip phones and low-rise jeans',
+                        scores: { y2k: 3, egirl_eboy: 2, scene: 2, barbie_core: 2,
+                            vsco_girl: 2, it_girl_or_boy: 2, retrooo: 2 } }
+                ]
+            }, {
+                id: 'q14',
+                text: 'Pick a drink that matches your energy:',
+                options: [
+                    { emoji: '🍷', label: 'Dark red wine or black coffee',
+                        scores: { gothic: 3, vamp_goth: 3, dark_academia: 3,
+                            vampire_core: 3, literature_core: 2, gothcore: 2,
+                            chaotic_academia: 2, vintage: 2 } },
+                    { emoji: '🧋', label: 'Bubble tea or strawberry milkshake',
+                        scores: { kawaii: 3, sanriocore: 3, egirl_eboy: 2, y2k: 2,
+                            coquette: 2, pinkcore: 3, barbie_core: 3, babygirl: 2,
+                            soft_girl_or_boy: 2 } },
+                    { emoji: '🥤', label: 'Green smoothie or matcha latte',
+                        scores: { that_girl: 3, clean_girl_or_bi: 3, minimalist: 2,
+                            SCANDINAVIAN_MINIMALISM: 2, boss_girl: 2,
+                            light_academia: 2, art_hoe: 2 } },
+                    { emoji: '⚡', label: 'Energy drink or glowing neon cocktail',
+                        scores: { cyberpunk: 3, scene: 3, egirl_eboy: 2, synthwave: 2,
+                            techwear: 2, baddie: 2, it_girl_or_boy: 2,
+                            maximalist: 2 } },
+                    { emoji: '🍵', label: 'Herbal tea with honey by the fire',
+                        scores: { cottagecore: 3, witchcore: 3, fairycore: 2,
+                            light_academia: 2, dreamcore: 2, nostalgiacore: 2,
+                            princesscore: 2 } }
+                ]
+            }, {
+                id: 'q15',
+                text: 'What do you secretly crave most?',
+                options: [
+                    { emoji: '🌑', label: 'To be understood in your darkness',
+                        scores: { gothic: 3, emo: 3, traumacore: 3, voidcore: 3,
+                            vamp_goth: 2, gothcore: 2, edgy_goth: 2, alt: 2,
+                            black_goth: 2 } },
+                    { emoji: '🌟', label: 'To live in a magical, enchanting world',
+                        scores: { fairycore: 3, angelcore: 3, dreamcore: 3,
+                            fairytale_core: 3, princesscore: 3, mermaidcore: 3,
+                            mythology_core: 2, witchcore: 2, royalcore: 2 } },
+                    { emoji: '💪', label: 'To be powerful, respected, and admired',
+                        scores: { boss_girl: 3, baddie: 3, it_girl_or_boy: 3,
+                            model_off_duty: 2, that_girl: 2, old_money_preppy: 2,
+                            gymcore: 2, uk_streetwear: 2, africa_baddie: 2 } },
+                    { emoji: '🧘', label: 'Inner peace and a simple, beautiful life',
+                        scores: { minimalist: 3, SCANDINAVIAN_MINIMALISM: 3,
+                            cottagecore: 3, light_academia: 2, clean_girl_or_bi: 2,
+                            soft_girl_or_boy: 2, witchcore: 2, indi: 2 } },
+                    { emoji: '🎆', label: 'To experience wild, unforgettable adventures',
+                        scores: { cyberpunk: 2, piratecore: 3, maximalist: 3,
+                            scene: 2, pop_art: 2, retrooo: 2, chaotic_academia: 3,
+                            knightcore: 2, aliencore: 2, cryptidcore: 2 } }
+                ]
+            }];
+
+            // ==================== STATE ====================
+            let currentQuestionIndex = 0;
+            let scores = {};
+            let userAnswers = [];
+            let quizStarted = false;
+
+            // Initialize scores
+            function resetScores() {
+                scores = {};
+                const allAesthetics = Object.keys(aestheticData);
+                allAesthetics.forEach(a => { scores[a] = 0; });
+                // Also handle any variant keys that might appear in question mappings
+            }
+
+            // Normalize aesthetic keys (handle spaces, caps, etc.)
+            function normalizeKey(key) {
+                return key.toLowerCase().replace(/[^a-z0-9_]/g, '_').replace(/_+/g, '_').replace(
+                    /^_|_$/g, '');
+            }
+
+            // Build a lookup from normalized key to original aestheticData key
+            function buildKeyLookup() {
+                const lookup = {};
+                for (const key of Object.keys(aestheticData)) {
+                    lookup[normalizeKey(key)] = key;
+                }
+                // Add manual mappings for question score keys
+                const manualMappings = {
+                    'vamp_goth': 'vamp goth',
+                    'black_goth': 'black goth',
+                    'trad_goth': 'trad goth',
+                    'modern_goth': 'modern goth',
+                    'clean_goth': 'clean goth',
+                    'edgy_goth': 'edgy goth',
+                    'pink_goth': 'pink goth',
+                    'egirl_eboy': 'egirl eboy',
+                    'vampire_core': 'vampire core',
+                    'art_hoe': 'art hoe',
+                    'literature_core': 'literature core',
+                    'old_money_preppy': 'old money preppy',
+                    'clean_girl_or_bi': 'clean girl or bi',
+                    'vsco_girl': 'vsco girl',
+                    'that_girl': 'that girl aesthetic',
+                    'it_girl_or_boy': 'it girl or boy',
+                    'soft_girl_or_boy': 'soft girl or boy',
+                    'model_off_duty': 'model off duty',
+                    'scandinavian_minimalism': 'SCANDINAVIAN MINIMALISM',
+                    'uk_streetwear': 'UK STREETWEAR',
+                    'africa_baddie': 'AFRICA BADDIE STREETWEAR',
+                    'arabian_vibez_core': 'ARABIAN VIBEZ CORE',
+                    'barbie_core': 'BARBIE CORE',
+                    'leopard': 'LEOPARD',
+                    'jaguar_print_core': 'JAGUAR PRINT CORE',
+                    'angel_vs_demon': 'angel vs demon aesthetic',
+                    'mythology_core': 'mythology core',
+                    'fairytale_core': 'fairytale core',
+                    'analog_horror_core': 'analog horror core',
+                    'liminal_space': 'liminal space aesthetic',
+                    'backrooms': 'backrooms aesthetic',
+                    'boss_girl': 'boss girl',
+                    'pop_art': 'pop art',
+                    'light_academia': 'light academia',
+                    'dark_academia': 'dark academia',
+                    'chaotic_academia': 'chaotic academia',
+                    'scandinavian_minimalism': 'SCANDINAVIAN MINIMALISM',
+                    'lovecore': 'lovecore',
+                    'pinkcore': 'pinkcore',
+                    'sanriocore': 'sanriocore',
+                    'babygirl': 'babygirl aesthetic',
+                    'witchcore': 'witchcore',
+                    'voidcore': 'voidcore',
+                    'traumacore': 'traumacore',
+                    'weirdcore': 'weirdcore',
+                    'dreamcore': 'dreamcore',
+                    'cryptidcore': 'cryptidcore',
+                    'angelcore': 'angelcore',
+                    'fairycore': 'fairycore',
+                    'coquette': 'coquette',
+                    'cottagecore': 'cottagecore',
+                    'princesscore': 'princesscore',
+                    'kawaii': 'kawaii',
+                    'gothcore': 'gothcore',
+                    'royalcore': 'royalcore',
+                    'knightcore': 'knightcore',
+                    'mermaidcore': 'mermaidcore',
+                    'piratecore': 'piratecore',
+                    'oddcore': 'oddcore',
+                    'nostalgiacore': 'nostalgiacore',
+                    'retrooo': 'retrooo',
+                    'collagecore': 'collagecore',
+                    'alt': 'alt',
+                    'indi': 'indi',
+                    'aliencore': 'aliencore',
+                    'techwear': 'techwear',
+                    'synthwave': 'synthwave',
+                    'retrowave': 'retrowave',
+                    'y2k': 'y2k',
+                    'cyberpunk': 'cyberpunk',
+                    'gothic': 'gothic',
+                    'emo': 'emo',
+                    'scene': 'scene',
+                    'grunge': 'grunge',
+                    'punk': 'punk',
+                    'metalhead': 'metalhead',
+                    'minimalist': 'minimalist',
+                    'maximalist': 'maximalist',
+                    'mormcore': 'mormcore',
+                    'baddie': 'baddie',
+                    'vintage': 'vintage',
+                    'abstract': 'abstract',
+                    'gymcore': 'gymcore',
+                };
+                for (const [nk, ok] of Object.entries(manualMappings)) {
+                    lookup[nk] = ok;
+                }
+                return lookup;
+            }
+            const keyLookup = buildKeyLookup();
+
+            function resolveAestheticKey(rawKey) {
+                const nk = normalizeKey(rawKey);
+                if (keyLookup[nk]) return keyLookup[nk];
+                // Try direct match in aestheticData
+                if (aestheticData[rawKey]) return rawKey;
+                if (aestheticData[nk]) return nk;
+                // Fuzzy: check if any aestheticData key normalizes to nk
+                for (const ak of Object.keys(aestheticData)) {
+                    if (normalizeKey(ak) === nk) return ak;
+                }
+                return null;
+            }
+
+            // ==================== DOM ELEMENTS ====================
+            const mainContent = document.getElementById('mainContent');
+            const progressWrap = document.getElementById('progressWrap');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+
+            // ==================== RENDER FUNCTIONS ====================
+            function renderWelcome() {
+                progressWrap.style.display = 'none';
+                mainContent.innerHTML = `
+                    <div class="welcome-text" style="animation: fadeSlideIn 0.5s ease-out;">
+                        <p>Welcome to the <span class="highlight">AESTHETIC ORACLE</span> — a deep-scan taste analysis engine.</p>
+                        <p style="margin-top:10px;">Answer <span class="highlight">15 short questions</span> honestly, and the algorithm will decode your true aesthetic identity with <span class="highlight">uncanny accuracy</span>.</p>
+                        <p style="margin-top:8px;font-size:0.78rem;color:var(--text-dim);">Darkness or light? Neon or nature? Your answers reveal everything.</p>
+                    </div>
+                    <button class="btn-start" id="btnStart">▶ INITIALIZE SCAN</button>
+                `;
+                document.getElementById('btnStart').addEventListener('click', startQuiz);
+            }
+
+            function startQuiz() {
+                quizStarted = true;
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                resetScores();
+                progressWrap.style.display = 'flex';
+                updateProgress();
+                renderQuestion();
+            }
+
+            function updateProgress() {
+                const total = questions.length;
+                const current = currentQuestionIndex;
+                const pct = Math.round((current / total) * 100);
+                progressBar.style.width = pct + '%';
+                progressText.textContent = current + '/' + total;
+            }
+
+            function renderQuestion() {
+                if (currentQuestionIndex >= questions.length) {
+                    showResults();
+                    return;
+                }
+                const q = questions[currentQuestionIndex];
+                updateProgress();
+                let optionsHTML = '';
+                q.options.forEach((opt, i) => {
+                    optionsHTML += `
+                        <li>
+                            <button class="option-btn" data-index="${i}">
+                                <span class="option-emoji">${opt.emoji}</span>${opt.label}
+                            </button>
+                        </li>`;
+                });
+                mainContent.innerHTML = `
+                    <div class="question-card">
+                        <p class="question-number">▸ QUESTION ${currentQuestionIndex + 1} OF ${questions.length}</p>
+                        <p class="question-text">${q.text}</p>
+                        <ul class="options-list">
+                            ${optionsHTML}
+                        </ul>
+                    </div>
+                    <button class="btn-next" id="btnNext" disabled>NEXT ▸</button>
+                `;
+                const optionBtns = mainContent.querySelectorAll('.option-btn');
+                const btnNext = document.getElementById('btnNext');
+                let selectedIndex = null;
+
+                optionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        optionBtns.forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedIndex = parseInt(this.dataset.index);
+                        btnNext.disabled = false;
+                        btnNext.focus();
+                    });
+                });
+
+                btnNext.addEventListener('click', () => {
+                    if (selectedIndex !== null) {
+                        // Record scores
+                        const chosenOption = q.options[selectedIndex];
+                        userAnswers.push({ questionId: q.id, chosenIndex: selectedIndex });
+                        for (const [rawKey, points] of Object.entries(chosenOption.scores)) {
+                            const resolvedKey = resolveAestheticKey(rawKey);
+                            if (resolvedKey && scores[resolvedKey] !== undefined) {
+                                scores[resolvedKey] += points;
+                            }
+                        }
+                        currentQuestionIndex++;
+                        renderQuestion();
+                    }
+                });
+
+                // Allow tap on entire option area for mobile ease
+                optionBtns.forEach(btn => {
+                    btn.addEventListener('touchend', function(e) {
+                        // Already handled by click
+                    });
+                });
+            }
+
+            function showResults() {
+                progressBar.style.width = '100%';
+                progressText.textContent = questions.length + '/' + questions.length;
+                progressWrap.style.display = 'flex';
+
+                // Sort aesthetics by score
+                const sorted = Object.entries(scores)
+                    .filter(([key, sc]) => sc > 0)
+                    .sort((a, b) => b[1] - a[1]);
+
+                if (sorted.length === 0) {
+                    // Fallback
+                    mainContent.innerHTML = `
+                        <div class="results-container">
+                            <p style="color:var(--neon-yellow);">No clear signal detected. Try again with different answers.</p>
+                            <button class="btn-restart" onclick="location.reload()">⟳ RESTART</button>
+                        </div>`;
+                    return;
+                }
+
+                const topResult = sorted[0];
+                const topKey = topResult[0];
+                const topScore = topResult[1];
+                const maxPossible = questions.length * 3; // max 3 points per question
+                const confidence = Math.min(Math.round((topScore / (maxPossible * 0.35)) * 100), 99);
+
+                const data = aestheticData[topKey];
+                const runnerUps = sorted.slice(1, 4);
+
+                let runnerUpsHTML = '';
+                if (runnerUps.length > 0) {
+                    runnerUpsHTML = '<div class="runner-ups"><strong>Also resonating:</strong> ';
+                    runnerUpsHTML += runnerUps.map(([k, s]) => {
+                        const pct = Math.round((s / topScore) * 100);
+                        return `<span>${k}</span> (${pct}% match)`;
+                    }).join(' · ');
+                    runnerUpsHTML += '</div>';
+                }
+
+                mainContent.innerHTML = `
+                    <div class="results-container">
+                        <p style="font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.12em;color:var(--neon-green);text-shadow:0 0 8px var(--neon-green);">▸ ANALYSIS COMPLETE</p>
+                        <div class="result-badge">${topKey}</div>
+                        <p class="result-description">${data.desc}</p>
+                        <div class="result-details">
+                            <h3>🎨 Color Palette</h3>
+                            <p style="font-size:0.82rem;color:var(--text-bright);">${data.palette}</p>
+                            <h3 style="margin-top:10px;">🏷️ Key Vibes</h3>
+                            <div class="tag-row">
+                                ${data.tags.map(t => `<span class="result-tag">${t}</span>`).join('')}
+                            </div>
+                            <div class="confidence-bar-wrap">
+                                <div class="confidence-bar-outer">
+                                    <div class="confidence-bar-inner" style="width:0%;" id="confBar"></div>
+                                </div>
+                                <p class="confidence-text">Match Confidence: <span id="confNum">0</span>%</p>
+                            </div>
+                            ${runnerUpsHTML}
+                        </div>
+                        <button class="btn-restart" id="btnRestart">⟳ RESCAN YOUR SOUL</button>
+                    </div>
+                `;
+
+                // Animate confidence bar
+                setTimeout(() => {
+                    const confBar = document.getElementById('confBar');
+                    const confNum = document.getElementById('confNum');
+                    if (confBar && confNum) {
+                        confBar.style.width = confidence + '%';
+                        // Count up animation
+                        let count = 0;
+                        const step = Math.max(1, Math.floor(confidence / 40));
+                        const interval = setInterval(() => {
+                            count += step;
+                            if (count >= confidence) {
+                                count = confidence;
+                                clearInterval(interval);
+                            }
+                            confNum.textContent = count;
+                        }, 30);
+                    }
+                }, 300);
+
+                document.getElementById('btnRestart').addEventListener('click', () => {
+                    resetScores();
+                    currentQuestionIndex = 0;
+                    userAnswers = [];
+                    quizStarted = false;
+                    renderWelcome();
+                });
+            }
+
+            // ==================== INIT ====================
+            resetScores();
+            renderWelcome();
+
+            console.log('%c🖤 AESTHETIC ORACLE v4.2 LOADED %c| %cReady to analyze your soul.',
+                'color:#ff00c8;font-size:14px;', '', 'color:#00f0ff;');
+            console.log('%cAnswer honestly for the most accurate results.',
+                'color:#ffe600;font-size:11px;');
+        })();
+    </script>
+</body>
+</html>

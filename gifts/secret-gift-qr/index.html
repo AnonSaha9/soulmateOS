@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mysterious Gateway</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        .qr-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .qr-code {
+            max-width: 90%;
+            max-height: 90%;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(0, 100, 200, 0.2);
+            opacity: 0.9;
+        }
+
+        .hidden-content {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            z-index: 10;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .glowing-btn {
+            background: linear-gradient(45deg, #0a0a2a, #0a2a2a);
+            border: 1px solid #00aaff;
+            color: #e0e0e0;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.7);
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .glowing-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 170, 255, 1);
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 15px rgba(0, 170, 255, 0.7);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(0, 170, 255, 1);
+            }
+
+            100% {
+                box-shadow: 0 0 15px rgba(0, 170, 255, 0.7);
+            }
+        }
+
+        .quiz-container {
+            width: 90%;
+            max-width: 600px;
+            background-color: rgba(20, 20, 30, 0.9);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 100, 200, 0.3);
+        }
+
+        .question {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background-color: rgba(30, 30, 40, 0.8);
+            border: 1px solid #444;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: rgba(40, 40, 60, 0.9);
+            border-color: #00aaff;
+        }
+
+        .locker-container {
+            background-color: rgba(20, 20, 30, 0.9);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 100, 200, 0.3);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .password-input {
+            background-color: rgba(30, 30, 40, 0.8);
+            border: 1px solid #444;
+            color: #e0e0e0;
+            padding: 10px;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #0a0a2a, #0a2a2a);
+            border: 1px solid #00aaff;
+            color: #e0e0e0;
+            padding: 10px 20px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #0a2a2a, #0a0a2a);
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            display: none;
+            background: radial-gradient(ellipse at center, #0a0a20 0%, #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #e0e0e0;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s;
+            z-index: 25;
+            max-width: 80%;
+        }
+
+        .line {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform-origin: 0 0;
+        }
+
+        .riddle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(10, 10, 10, 0.95);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .riddle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .riddle:hover {
+            color: #00aaff;
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+        }
+
+        .hidden-message {
+            display: none;
+            font-size: 28px;
+            color: #00aaff;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+        }
+
+        .result-message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #00aaff;
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="qr-container">
+            <!-- Replace with your actual QR code image -->
+            <img src="./pic/qr-code.png" alt="QR Code" class="qr-code">
+        </div>
+
+        <!-- Content for secret=bbg -->
+        <div id="bbg-content" class="hidden-content">
+            <h2>Initiate Knowledge Assessment</h2>
+            <p>Access the hidden database of biological knowledge</p>
+            <button class="glowing-btn" id="start-quiz">Begin Assessment</button>
+
+            <div id="quiz" class="quiz-container" style="display: none;">
+                <div id="question-1" class="question">
+                    <h3>Question 1: What is the primary function of sperm cells?</h3>
+                    <div class="options">
+                        <div class="option" data-correct="true">To fertilize the egg</div>
+                        <div class="option">To provide nutrients</div>
+                        <div class="option">To protect the reproductive system</div>
+                        <div class="option">To regulate hormones</div>
+                    </div>
+                </div>
+
+                <div id="question-2" class="question" style="display: none;">
+                    <h3>Question 2: How many chromosomes does a human sperm cell contain?</h3>
+                    <div class="options">
+                        <div class="option">46</div>
+                        <div class="option" data-correct="true">23</div>
+                        <div class="option">22</div>
+                        <div class="option">24</div>
+                    </div>
+                </div>
+
+                <div id="question-3" class="question" style="display: none;">
+                    <h3>Question 3: What is the typical lifespan of sperm inside the female reproductive tract?</h3>
+                    <div class="options">
+                        <div class="option">1-2 hours</div>
+                        <div class="option">1-2 days</div>
+                        <div class="option" data-correct="true">Up to 5 days</div>
+                        <div class="option">2 weeks</div>
+                    </div>
+                </div>
+
+                <div id="question-4" class="question" style="display: none;">
+                    <h3>Question 4: Which part of the sperm contains the genetic material?</h3>
+                    <div class="options">
+                        <div class="option" data-correct="true">Head</div>
+                        <div class="option">Midpiece</div>
+                        <div class="option">Tail</div>
+                        <div class="option">Acrosome</div>
+                    </div>
+                </div>
+
+                <div id="question-5" class="question" style="display: none;">
+                    <h3>Question 5: What is the name of the process by which sperm are produced?</h3>
+                    <div class="options">
+                        <div class="option">Oogenesis</div>
+                        <div class="option" data-correct="true">Spermatogenesis</div>
+                        <div class="option">Meiosis</div>
+                        <div class="option">Mitosis</div>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="result-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Content for secret=locker -->
+        <div id="locker-content" class="hidden-content">
+            <h2>Secure Access Terminal</h2>
+            <p>Enter the authentication code to proceed</p>
+            <div class="locker-container">
+                <input type="password" class="password-input" id="password" placeholder="Enter password">
+                <button class="submit-btn" id="submit-password">Authenticate</button>
+                <div id="password-result" class="result-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stars animation container -->
+    <div id="stars-container" class="stars-container"></div>
+
+    <!-- Name formation message -->
+    <div id="name-message" class="message"></div>
+
+    <!-- Riddle container -->
+    <div id="riddle-container" class="riddle-container">
+        <div class="riddle" id="riddle-question">
+            "Every system waits for a signal…<br>Who sent mine?"
+        </div>
+        <div class="hidden-message" id="riddle-answer">"You."</div>
+    </div>
+
+    <script>
+        // Check URL parameters on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const secret = urlParams.get('secret');
+
+            if (secret === 'bbg') {
+                document.getElementById('bbg-content').style.display = 'flex';
+            } else if (secret === 'locker') {
+                document.getElementById('locker-content').style.display = 'flex';
+            }
+            // If no secret or other secret, just show the QR code (default)
+
+            // Quiz functionality
+            const startQuizBtn = document.getElementById('start-quiz');
+            const quizContainer = document.getElementById('quiz');
+            const questions = document.querySelectorAll('.question');
+            const quizResult = document.getElementById('quiz-result');
+
+            let currentQuestion = 0;
+            let score = 0;
+
+            startQuizBtn.addEventListener('click', function () {
+                this.style.display = 'none';
+                quizContainer.style.display = 'block';
+                questions[currentQuestion].style.display = 'block';
+            });
+
+            // Add event listeners to all options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function () {
+                    // Check if answer is correct
+                    if (this.getAttribute('data-correct') === 'true') {
+                        score++;
+                    }
+
+                    // Move to next question or show result
+                    questions[currentQuestion].style.display = 'none';
+                    currentQuestion++;
+
+                    if (currentQuestion < questions.length) {
+                        questions[currentQuestion].style.display = 'block';
+                    } else {
+                        // Quiz completed
+                        if (score === questions.length) {
+                            quizResult.textContent = "Decoded message: bG9vayBhdCBteSBwZnA=";
+                            quizResult.style.color = '#00ff00';
+                        } else {
+                            quizResult.textContent = "Access denied. Incorrect answers detected.";
+                            quizResult.style.color = '#ff0000';
+                        }
+                        quizResult.style.display = 'block';
+                    }
+                });
+            });
+
+            // Password functionality
+            const passwordInput = document.getElementById('password');
+            const submitPasswordBtn = document.getElementById('submit-password');
+            const passwordResult = document.getElementById('password-result');
+
+            submitPasswordBtn.addEventListener('click', function () {
+                if (passwordInput.value === 'fackbpt') {
+                    passwordResult.textContent = "Access granted. Initializing...";
+                    passwordResult.style.color = '#00ff00';
+
+                    // Show stars animation after a delay
+                    setTimeout(showStarsAnimation, 1500);
+                } else {
+                    passwordResult.textContent = "Access denied. Incorrect password.";
+                    passwordResult.style.color = '#ff0000';
+                }
+            });
+
+            // Stars animation function
+            function showStarsAnimation() {
+                const starsContainer = document.getElementById('stars-container');
+                const nameMessage = document.getElementById('name-message');
+
+                starsContainer.style.display = 'block';
+
+                // Create stars
+                for (let i = 0; i < 200; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.width = Math.random() * 3 + 'px';
+                    star.style.height = star.style.width;
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.opacity = Math.random();
+                    starsContainer.appendChild(star);
+                }
+
+                // After 1 seconds, show name formation
+                setTimeout(function () {
+                    nameMessage.textContent = "Shah Junaina Saiyuri - The One And Only";
+                    nameMessage.style.opacity = 1;
+
+                    // Create connecting lines (simplified for this example)
+                    createConnectingLines();
+
+                    // After 6 seconds, fade away and show riddle
+                    setTimeout(function () {
+                        starsContainer.style.opacity = 0;
+                        nameMessage.style.opacity = 0;
+
+                        setTimeout(function () {
+                            document.getElementById('riddle-container').style.display = 'flex';
+                        }, 1000);
+                    }, 6000);
+                }, 1000);
+            }
+
+            // Simplified connecting lines (in a real implementation, this would be more complex)
+            function createConnectingLines() {
+                // This is a simplified version - in a real implementation
+                // you would calculate precise positions for each letter
+                for (let i = 0; i < 50; i++) {
+                    const line = document.createElement('div');
+                    line.className = 'line';
+                    line.style.width = Math.random() * 100 + 'px';
+                    line.style.height = '1px';
+                    line.style.left = Math.random() * 100 + '%';
+                    line.style.top = Math.random() * 100 + '%';
+                    line.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.getElementById('stars-container').appendChild(line);
+                }
+            }
+
+            // Riddle functionality
+            const riddleQuestion = document.getElementById('riddle-question');
+            const riddleAnswer = document.getElementById('riddle-answer');
+
+            riddleQuestion.addEventListener('click', function () {
+                riddleAnswer.style.display = 'block';
+                this.style.opacity = 0.5;
+
+                setTimeout(() => {
+                    //First change
+                    riddleAnswer.innerHTML = "🤏🏼You😭";
+                    setTimeout(() => {
+                        //Second change
+                        riddleAnswer.innerHTML = "💖You💖";
+
+                        setTimeout(() => {
+                            //Second change
+                            riddleAnswer.innerHTML = "💖💖💖💖💖💖💖💖What r u waiting for?💖💖💖💖💖💖💖";
+
+                            setTimeout(() => {
+                                //Second change
+                                riddleAnswer.innerHTML = "Bruhhhh goooo";
+
+                                setTimeout(() => {
+                                    //Second change
+                                    riddleAnswer.innerHTML = "It's done fr. I ain't adding anything more🙏🏼";
+
+                                    setTimeout(() => {
+                                        //Second change
+                                        riddleAnswer.innerHTML = "U r my tWIN foreverrrrrr😭 (now u can go😭😭)";
+                                    }, 20000);
+
+                                }, 20000);
+
+                            }, 20000);
+
+                        }, 30000);
+
+
+                    }, 20000); // 3 seconds after the first change
+                }, 5000); // first change after 5 seconds
+            });
+        });
+    </script>
+</body>
+
+</html>

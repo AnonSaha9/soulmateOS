@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Vault</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a12;
+            --secondary: #161622;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #b026ff;
+            --neon-green: #00ff9d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b8ff;
+            --card-bg: rgba(22, 22, 34, 0.7);
+            --border: #303050;
+            --glow: 0 0 20px;
+            --success: #00ff9d;
+            --error: #ff0066;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            font-family: 'Exo 2', sans-serif;
+            min-height: 100vh;
+            line-height: 1.5;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(176, 38, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 40%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background lines */
+        .cyber-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 49%, rgba(0, 243, 255, 0.05) 50%, transparent 51%),
+                linear-gradient(transparent 49%, rgba(0, 243, 255, 0.05) 50%, transparent 51%);
+            background-size: 100px 100px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-pink), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--glow) rgba(0, 243, 255, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .logo i {
+            color: var(--neon-blue);
+            margin-right: 10px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .console-section {
+            background: rgba(22, 22, 34, 0.8);
+            border: 1px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+        
+        .console-section::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.4; }
+        }
+        
+        .console-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .console-hint {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-family: 'Exo 2', sans-serif;
+        }
+        
+        .console-hint code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 0, 102, 0.1);
+            border: 1px solid var(--error);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--error);
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(255, 0, 102, 0.5);
+        }
+        
+        .status-indicator.unlocked {
+            background: rgba(0, 255, 157, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .image-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .image-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .image-card.unlocked {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(255, 0, 255, 0.1));
+        }
+        
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+        
+        .card-description {
+            padding: 15px 20px;
+            font-style: italic;
+            color: var(--text-primary);
+            background: rgba(255, 0, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .image-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .locked-message {
+            text-align: center;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 30px;
+        }
+        
+        .lock-icon {
+            font-size: 2.5rem;
+            color: var(--neon-pink);
+            animation: lockPulse 2s infinite;
+        }
+        
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .image-wrapper {
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+        
+        .release-image {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-controls {
+            display: none;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .control-btn {
+            padding: 10px 18px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 500;
+        }
+        
+        .control-btn:hover {
+            background: rgba(0, 243, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+        }
+        
+        .control-btn.primary {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            font-weight: 600;
+        }
+        
+        .control-btn.primary:hover {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+        }
+        
+        .zoom-info {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            color: var(--neon-green);
+            min-width: 70px;
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 6px;
+            border: 1px solid var(--neon-green);
+        }
+        
+        .image-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 500px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .special-note {
+            margin-top: 15px;
+            font-size: 2rem;
+            color: var(--neon-pink);
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .system-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .system-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-blue);
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .image-wrapper {
+                min-height: 180px;
+            }
+            
+            .release-image {
+                max-height: 300px;
+            }
+            
+            .image-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-btn {
+                justify-content: center;
+            }
+            
+            .card-description {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+            
+            .special-note {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 900px;
+            }
+            
+            .image-wrapper {
+                max-width: 550px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effect -->
+    <div class="cyber-lines"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">
+                <i class="fas fa-lock"></i>
+                NEON VAULT
+            </h1>
+            <p class="subtitle">CONSOLE-ACCESS REQUIRED • ENCRYPTED CONTENT</p>
+        </header>
+        
+        <div class="console-section">
+            <div class="console-header">
+                <i class="fas fa-terminal"></i>
+                <span>ACCESS TERMINAL</span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">
+                System authentication required. Use console command for access.
+            </p>
+            
+            <div class="console-hint">
+                <strong style="color: var(--neon-blue);">ACCESS PROTOCOL:</strong><br>
+                1. Press <code>F12</code> or <code>Ctrl+Shift+I</code><br>
+                2. Navigate to "Console" tab<br>
+                3. Execute admin command<br>
+                4. Only authorized personnel know the key
+            </div>
+            
+            <div class="status-indicator" id="system-status">
+                <i class="fas fa-lock"></i>
+                <span>SYSTEM: LOCKED</span>
+            </div>
+        </div>
+        
+        <div class="image-cards">
+            <!-- Image 1 -->
+            <div class="image-card" id="image-card-1">
+                <div class="card-header">
+                    <div class="card-title">ENCRYPTED FILE #001</div>
+                    <div class="status-indicator status-locked" id="status-1">
+                        <i class="fas fa-lock"></i>
+                        <span>ENCRYPTED</span>
+                    </div>
+                </div>
+                <div class="card-description">"You thought you were pro"</div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <div class="locked-message" id="locked-message-1">
+                            <i class="fas fa-lock lock-icon"></i>
+                            <div style="font-family: 'Share Tech Mono', monospace; color: var(--text-secondary);">
+                                [FILE_ENCRYPTED]<br>CONSOLE ACCESS REQUIRED
+                            </div>
+                        </div>
+                        <img src="" alt="Image 1" class="release-image" id="image-1">
+                    </div>
+                    
+                    <div class="image-controls" id="controls-1">
+                        <button class="control-btn" onclick="zoomImage(1, -0.1)">
+                            <i class="fas fa-search-minus"></i> Zoom Out
+                        </button>
+                        <button class="control-btn" onclick="zoomImage(1, 0.1)">
+                            <i class="fas fa-search-plus"></i> Zoom In
+                        </button>
+                        <button class="control-btn" onclick="resetZoom(1)">
+                            <i class="fas fa-sync-alt"></i> Reset
+                        </button>
+                        <button class="control-btn primary" onclick="openFullscreen(1)">
+                            <i class="fas fa-expand"></i> Full View
+                        </button>
+                        <button class="control-btn primary" onclick="downloadImage(1)">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <div class="zoom-info" id="zoom-display-1">100%</div>
+                    </div>
+                    
+                    <div class="special-note" id="note-1"></div>
+                    
+                    <div class="image-info">
+                        <span>RESOLUTION: 702 × 1600px</span>
+                        <span>STATUS: <span id="status-text-1" style="color: var(--error);">ENCRYPTED</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="image-card" id="image-card-2">
+                <div class="card-header">
+                    <div class="card-title">ENCRYPTED FILE #002</div>
+                    <div class="status-indicator status-locked" id="status-2">
+                        <i class="fas fa-lock"></i>
+                        <span>ENCRYPTED</span>
+                    </div>
+                </div>
+                <div class="card-description">"But you ain't"</div>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <div class="locked-message" id="locked-message-2">
+                            <i class="fas fa-lock lock-icon"></i>
+                            <div style="font-family: 'Share Tech Mono', monospace; color: var(--text-secondary);">
+                                [FILE_ENCRYPTED]<br>CONSOLE ACCESS REQUIRED
+                            </div>
+                        </div>
+                        <img src="" alt="Image 2" class="release-image" id="image-2">
+                    </div>
+                    
+                    <div class="image-controls" id="controls-2">
+                        <button class="control-btn" onclick="zoomImage(2, -0.1)">
+                            <i class="fas fa-search-minus"></i> Zoom Out
+                        </button>
+                        <button class="control-btn" onclick="zoomImage(2, 0.1)">
+                            <i class="fas fa-search-plus"></i> Zoom In
+                        </button>
+                        <button class="control-btn" onclick="resetZoom(2)">
+                            <i class="fas fa-sync-alt"></i> Reset
+                        </button>
+                        <button class="control-btn primary" onclick="openFullscreen(2)">
+                            <i class="fas fa-expand"></i> Full View
+                        </button>
+                        <button class="control-btn primary" onclick="downloadImage(2)">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <div class="zoom-info" id="zoom-display-2">100%</div>
+                    </div>
+                    
+                    <div class="special-note" id="note-2"></div>
+                    
+                    <div class="image-info">
+                        <span>RESOLUTION: 702 × 1600px</span>
+                        <span>STATUS: <span id="status-text-2" style="color: var(--error);">ENCRYPTED</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>NEON VAULT v2.1 • CONSOLE-BASED SECURITY PROTOCOL</p>
+            <div class="system-info">
+                <span><i class="fas fa-shield-alt"></i> ENCRYPTED STORAGE</span>
+                <span><i class="fas fa-terminal"></i> CONSOLE ACCESS</span>
+                <span><i class="fas fa-user-secret"></i> ADMIN ONLY</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            image1: {
+                url: "https://mc1.storage.iran.liara.space/bbg/IMG-20251201-WA0008.jpg",
+                zoom: 1,
+                maxZoom: 3,
+                minZoom: 0.3
+            },
+            image2: {
+                url: "https://mc1.storage.iran.liara.space/bbg/IMG-20251201-WA0009.jpg",
+                zoom: 1,
+                maxZoom: 3,
+                minZoom: 0.3
+            },
+            accessKey: "EatMeOut😝"
+        };
+        
+        // State
+        const state = {
+            unlocked: false
+        };
+        
+        // Global unlock function
+        window.unlockVault = function(key) {
+            if (key === config.accessKey) {
+                state.unlocked = true;
+                
+                // Update system status
+                const systemStatus = document.getElementById('system-status');
+                systemStatus.innerHTML = '<i class="fas fa-unlock"></i><span>SYSTEM: UNLOCKED</span>';
+                systemStatus.classList.add('unlocked');
+                
+                // Console log with cyberpunk style
+                console.log("%c🔓 ACCESS GRANTED!", "color: #00ff9d; font-size: 18px; font-weight: bold; text-shadow: 0 0 10px #00ff9d;");
+                console.log("%c✓ Decrypting files...", "color: #00f3ff; font-size: 14px;");
+                
+                // Unlock both images
+                unlockImage(1);
+                unlockImage(2);
+                
+                return "✓ System unlocked successfully!";
+            } else {
+                console.log("%c✗ ACCESS DENIED", "color: #ff0066; font-size: 16px; font-weight: bold; text-shadow: 0 0 10px #ff0066;");
+                console.log("%cIncorrect authentication key", "color: #ff00ff; font-size: 12px;");
+                return "✗ Authentication failed";
+            }
+        };
+        
+        // Unlock individual image
+        function unlockImage(num) {
+            const card = document.getElementById(`image-card-${num}`);
+            const lockedMsg = document.getElementById(`locked-message-${num}`);
+            const image = document.getElementById(`image-${num}`);
+            const controls = document.getElementById(`controls-${num}`);
+            const status = document.getElementById(`status-${num}`);
+            const statusText = document.getElementById(`status-text-${num}`);
+            const note = document.getElementById(`note-${num}`);
+            
+            // Update UI
+            card.classList.add('unlocked');
+            lockedMsg.style.display = 'none';
+            controls.style.display = 'flex';
+            status.innerHTML = '<i class="fas fa-unlock"></i><span>DECRYPTED</span>';
+            status.classList.add('unlocked');
+            statusText.textContent = 'DECRYPTED';
+            statusText.style.color = '#00ff9d';
+            
+            // Show special note
+            note.textContent = '🤏🏼Its visible fr👍🏼';
+            
+            // Load image
+            const img = new Image();
+            img.onload = function() {
+                image.src = config[`image${num}`].url;
+                image.style.display = 'block';
+                console.log(`%c✓ File #${num} decrypted`, `color: #b026ff;`);
+            };
+            img.onerror = function() {
+                console.error(`%c✗ Failed to load image ${num}`, "color: #ff0066;");
+                statusText.textContent = 'LOAD ERROR';
+                statusText.style.color = '#ff0066';
+            };
+            img.src = config[`image${num}`].url;
+        }
+        
+        // Zoom functions (fixed direction)
+        function zoomImage(num, delta) {
+            const image = document.getElementById(`image-${num}`);
+            const zoomDisplay = document.getElementById(`zoom-display-${num}`);
+            
+            // Update zoom level
+            config[`image${num}`].zoom += delta;
+            
+            // Clamp zoom
+            config[`image${num}`].zoom = Math.max(
+                config[`image${num}`].minZoom,
+                Math.min(config[`image${num}`].maxZoom, config[`image${num}`].zoom)
+            );
+            
+            // Apply zoom
+            image.style.transform = `scale(${config[`image${num}`].zoom})`;
+            
+            // Update display
+            zoomDisplay.textContent = `${Math.round(config[`image${num}`].zoom * 100)}%`;
+        }
+        
+        function resetZoom(num) {
+            const image = document.getElementById(`image-${num}`);
+            const zoomDisplay = document.getElementById(`zoom-display-${num}`);
+            
+            config[`image${num}`].zoom = 1;
+            image.style.transform = 'scale(1)';
+            zoomDisplay.textContent = '100%';
+        }
+        
+        // Open image in new tab (full view)
+        function openFullscreen(num) {
+            window.open(config[`image${num}`].url, '_blank');
+        }
+        
+        // Download image
+        function downloadImage(num) {
+            const link = document.createElement('a');
+            link.href = config[`image${num}`].url;
+            link.download = `neon-vault-image-${num}.jpg`;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            console.log(`%c↓ Downloading file #${num}...`, "color: #00f3ff;");
+        }
+        
+        // Initialize
+        function init() {
+            // Cyberpunk console welcome
+            console.log("%c╔══════════════════════════════════════════════════╗", "color: #00f3ff;");
+            console.log("%c║               NEON VAULT SYSTEM                 ║", "color: #00f3ff;");
+            console.log("%c║           Console Authentication Required       ║", "color: #ff00ff;");
+            console.log("%c╚══════════════════════════════════════════════════╝", "color: #00f3ff;");
+            console.log("%cTo unlock, run: unlockVault('key')", "color: #00ff9d; font-size: 14px;");
+            console.log("%cAdmin authentication required.", "color: #b0b8ff; font-size: 12px;");
+            
+            // Make function globally available
+            window.unlockVault = unlockVault;
+        }
+        
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

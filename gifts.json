@@ -1,0 +1,178 @@
+{
+  "system": {
+    "name": "SoulmateOS",
+    "owner": "Saiyuri",
+    "role": "BBG",
+    "version": "1.3",
+    "build": "2026.09.30"
+  },
+
+  "about": "Ts operating system is all urs (ours). I tried to find anything related to us maybe not specifically made for u but u were the rsn of its existence.\n\nEnjoy ur own personal operating system.",
+
+  "letter": "I've been keeping these in a folder for a while, and a folder felt like a boring place to keep them.\n\nSo I built this instead. It doesn't do much — it js holds things.",
+
+  "gifts": [
+    {
+      "id": "she-is-a-noob",
+      "title": "She Is A Noob",
+      "description": "Telling facts in a cute way. Maybe the first ever gift? idk",
+      "folder": "she-is-a-noob",
+      "icon": "🥹",
+      "date": "",
+      "tags": ["noobie"]
+    },
+    {
+      "id": "will-u-be-my-frnd",
+      "title": "Will U Be My Frnd",
+      "description": "I made it suddenly with no script but anyways u were my only target so its urs🥹",
+      "folder": "will-u-be-my-frnd",
+      "icon": "🤝",
+      "date": "",
+      "tags": ["interactive", "YesNo"]
+    },
+    {
+      "id": "matcher",
+      "title": "Neon Love Linker",
+      "description": "Not everyone can be my soulmate. It's a hard job to earn me anywayssssss",
+      "folder": "matcher",
+      "icon": "💞",
+      "date": "",
+      "tags": ["match", "soulmate"]
+    },
+    {
+      "id": "rome",
+      "title": "All Roads Lead To Rome",
+      "description": "It's ok. We can live in rome. There's no problem🙏🙏🙏",
+      "folder": "rome",
+      "icon": "🐇",
+      "date": "",
+      "tags": ["prank"]
+    },
+    {
+      "id": "bday2025",
+      "title": "Birthday 2025",
+      "description": "First ever bday gift. Good old noobie webs.",
+      "folder": "bday2025",
+      "icon": "🎈",
+      "date": "",
+      "tags": ["birthday"]
+    },
+    {
+      "id": "thanks-to-her",
+      "title": "My Honest Heart",
+      "description": "Idk y suddenly I made u ts. oh shit now i remember y😝",
+      "folder": "thanks-to-her",
+      "icon": "🌙",
+      "date": "",
+      "tags": ["letter"]
+    },
+    {
+      "id": "secret-gift-qr",
+      "title": "Mysterious Gateway",
+      "description": "Ts was a gift where i made for no rsn js to make u happy. the qr code won't work tho. maybe if u do it like '?secret=bbg' it would work.",
+      "folder": "secret-gift-qr",
+      "icon": "🔳",
+      "date": "",
+      "tags": ["mystery"]
+    },
+    {
+      "id": "gpt-leak-image-vault",
+      "title": "Neon Vault",
+      "description": "I don't have the pics anymore but it was ur gpt showing smth u wanted to hide🥹🥹🤏",
+      "folder": "gpt-leak-image-vault",
+      "icon": "🗄️",
+      "date": "",
+      "tags": ["vault"]
+    },
+    {
+      "id": "img-enc",
+      "title": "PixelSteg",
+      "description": "Might not be related but I used ts in a few secrets so u might need it idk🙏",
+      "folder": "img-enc",
+      "icon": "🔐",
+      "date": "",
+      "tags": ["tool"]
+    },
+    {
+      "id": "floating-saiyuri",
+      "title": "Floating Saiyuri",
+      "description": "Js a small gift. Looks clean n smooth tho. I like it",
+      "folder": "floating-saiyuri",
+      "icon": "✧",
+      "date": "",
+      "tags": ["interactive"]
+    },
+    {
+      "id": "taste",
+      "title": "Taste Oracle",
+      "description": "The Aesthetic Oracle. Our idea became real. Nice idea.",
+      "folder": "taste",
+      "icon": "🔮",
+      "date": "",
+      "tags": ["quiz"]
+    },
+    {
+      "id": "vibrator",
+      "title": "Vibrator Controller",
+      "description": "Not related to u but u might need it ykwim😝",
+      "folder": "vibrator",
+      "icon": "📳",
+      "date": "",
+      "tags": ["spicy", "tool"]
+    },
+    {
+      "id": "anniversary2026-v2",
+      "title": "Anniversary2026-v2",
+      "description": "Ts is the second version. Not the og. U can't run it maybe cuz it needs php.",
+      "path": "gifts/anniversary2026-v2/index.html",
+      "icon": "⏳",
+      "date": "",
+      "tags": ["anniversary", "countdown"]
+    },
+    {
+      "id": "anniversary2026-v1",
+      "title": "Anniversary2026-v1",
+      "description": "Ts is the first version of ur gift btw. I updated it on version 3 alotttt.",
+      "folder": "anniversary2026-v1",
+      "icon": "💖",
+      "date": "",
+      "tags": ["anniversary"]
+    },
+    {
+      "id": "anniversary2026-v3",
+      "title": "Anniversary2026-v3",
+      "description": "FINALLY the og best n goated gift js for u🥹🥹🥹",
+      "path": "gifts/anniversary2026-v3/main.html",
+      "icon": "🎧",
+      "date": "",
+      "tags": ["anniversary", "music"]
+    },
+    {
+      "id": "bd-edu",
+      "title": "SSC Study Portal",
+      "description": "U wanted to make ts but u gave up. liloestttt🥹🥹🤏🤏",
+      "folder": "bd-edu",
+      "icon": "📚",
+      "date": "",
+      "tags": ["study"]
+    },
+    {
+      "id": "1st-aug-gf-day-2026",
+      "title": "Girlfriend Day 2026",
+      "description": "Gf day '26. Ur first gf day gift.",
+      "folder": "1st-aug-gf-day-2026",
+      "icon": "❤️‍🔥",
+      "date": "",
+      "tags": ["holiday", "puzzle"]
+    },
+    {
+      "id": "bday2026",
+      "title": "Birthday 2026",
+      "description": "The first bday I made a good gift for my lil bbg🥹🥹🥹",
+      "folder": "bday2026",
+      "icon": "🎂",
+      "date": "",
+      "tags": ["birthday"]
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon-16x16.png"
+    />
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <title>Happy Birthday, BBG!</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Comic Neue", cursive;
+        background: linear-gradient(
+          45deg,
+          rgb(0, 255, 43),
+          rgb(42, 0, 255),
+          rgb(255, 42, 0)
+        );
+        background-size: 600% 600%;
+        animation: gradientShift 15s ease infinite;
+        color: #fff;
+        overflow-x: hidden;
+        min-height: 100vh;
+        perspective: 1000px;
+        position: relative;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .header {
+        margin-bottom: 40px;
+        transform: rotate(-2deg);
+      }
+
+      h1 {
+        font-size: 4rem;
+        text-shadow: 5px 5px 0 #ff00cc, -5px -5px 0 #00ccff;
+        margin-bottom: 20px;
+        animation: wobble 3s infinite alternate;
+      }
+
+      @keyframes wobble {
+        0% {
+          transform: rotate(-3deg) scale(1);
+        }
+
+        50% {
+          transform: rotate(3deg) scale(1.05);
+        }
+
+        100% {
+          transform: rotate(-3deg) scale(1);
+        }
+      }
+
+      .birthday-info {
+        background: rgba(170, 0, 0, 0.445);
+        padding: 20px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        transform: rotate(1deg);
+        box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(100px);
+        text-shadow: 2px 2px 2px black;
+      }
+
+      .weird-facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .fact {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 10px;
+        width: 200px;
+        transform: rotate(var(--rot, 0deg));
+        transition: transform 0.5s;
+      }
+
+      .fact:hover {
+        transform: rotate(10deg) scale(1.1);
+        z-index: 10;
+      }
+
+      .interactive-area {
+        margin: 40px 0;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.521);
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .click-me {
+        background: #ff00cc;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        margin: 10px;
+        transform: skew(-10deg);
+        transition: all 0.3s;
+      }
+
+      .click-me:hover {
+        transform: skew(10deg) scale(1.2);
+        background: #00ccff;
+      }
+
+      .surprise {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        border-radius: 10px;
+        animation: fadeIn 1s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .floating {
+        position: absolute;
+        animation: float 10s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+
+        25% {
+          transform: translate(100px, 50px) rotate(90deg);
+        }
+
+        50% {
+          transform: translate(50px, 100px) rotate(180deg);
+        }
+
+        75% {
+          transform: translate(-50px, 50px) rotate(270deg);
+        }
+
+        100% {
+          transform: translate(0, 0) rotate(360deg);
+        }
+      }
+
+      .message {
+        font-size: 1.5rem;
+        line-height: 1.6;
+        margin: 30px 0;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        transform: rotate(0.5deg);
+      }
+
+      .cake {
+        width: 200px;
+        height: 150px;
+        margin: 30px auto;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spin 20s infinite linear;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotateY(0);
+        }
+
+        to {
+          transform: rotateY(360deg);
+        }
+      }
+
+      .cake-layer {
+        position: absolute;
+        width: 100%;
+        height: 50px;
+        background: #ff6b6b;
+        border-radius: 10px;
+      }
+
+      .cake-layer:nth-child(2) {
+        top: 50px;
+        background: #4ecdc4;
+      }
+
+      .cake-layer:nth-child(3) {
+        top: 100px;
+        background: #ffe66d;
+      }
+
+      .candle {
+        position: absolute;
+        width: 10px;
+        height: 30px;
+        background: #fff;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .flame {
+        position: absolute;
+        width: 15px;
+        height: 25px;
+        background: #ff9a00;
+        border-radius: 50% 50% 20% 20%;
+        top: -55px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: flicker 0.5s infinite alternate;
+      }
+
+      @keyframes flicker {
+        0% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0.8;
+        }
+
+        100% {
+          transform: translateX(-50%) scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      .footer {
+        margin-top: 50px;
+        padding: 20px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+      }
+
+      /* Strange elements */
+      .eye {
+        position: fixed;
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        border: 2px solid black;
+        z-index: 100;
+        display: none;
+      }
+
+      .pupil {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: black;
+        border-radius: 50%;
+        top: 15px;
+        left: 15px;
+      }
+
+      .confetti {
+        position: fixed;
+        top: 0px;
+        right: 0px;
+        width: 10px;
+        height: 10px;
+        background: var(--color);
+        animation: confettiFall 5s linear forwards;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-100px) rotate(0deg);
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .pc-warning-open {
+        overflow: hidden !important;
+        height: 100% !important;
+      }
+
+      @media (max-width: 768px) {
+        .floating {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>HAPPY BIRTHDAY BBG!</h1>
+        <div class="birthday-info">
+          <h2>2011/10/07</h2>
+          <p>Friday! The 280th day of the year!</p>
+        </div>
+      </div>
+
+      <div class="weird-facts">
+        <div class="fact" style="--rot: -5deg">
+          <h3>Fact #1</h3>
+          <p>On ur birthday, bananas were 0.3% more yellow than usual.</p>
+        </div>
+        <div class="fact" style="--rot: 3deg">
+          <h3>Fact #2</h3>
+          <p>u share ur birthday with 17 million other people.</p>
+        </div>
+        <div class="fact" style="--rot: -2deg">
+          <h3>Fact #3</h3>
+          <p>If birthdays were colors, urs would be maroon.</p>
+        </div>
+        <div class="fact" style="--rot: 4deg">
+          <h3>Fact #4</h3>
+          <p>ur birthday cake has an invisible layer made of dreams.</p>
+        </div>
+      </div>
+
+      <div class="interactive-area">
+        <h2>Interactions</h2>
+        <button class="click-me" id="btn1">Click for Confetti</button>
+        <button class="click-me" id="btn2">Click for a Surprise</button>
+        <button class="click-me" id="btn3">Don't Click This</button>
+
+        <div id="surprise1" class="surprise">
+          <p>🎉 Confetti! But it's falling upwards to erfan's ahh! 🎉</p>
+        </div>
+
+        <div id="surprise2" class="surprise">
+          <p>u found the secret message: "F U"</p>
+        </div>
+
+        <div id="surprise3" class="surprise">
+          <p>
+            I told u not to click! Now everything is slightly tilted. Forever.
+          </p>
+        </div>
+      </div>
+
+      <div class="message">
+        <p>Dear Noob,</p>
+        <p>
+          On this day of ur birth, may god save ur ahh and ur presents contain
+          things that don't exist yet.
+        </p>
+        <p>Remember booboo</p>
+        <p>(Don't) have a wonderful birthday!</p>
+      </div>
+
+      <div class="cake">
+        <div class="cake-layer"></div>
+        <div class="cake-layer"></div>
+        <div class="cake-layer"></div>
+        <div class="candle"></div>
+        <div class="flame"></div>
+      </div>
+
+      <div class="footer">
+        <p>This website will self-destruct in 10... 9... 8... 7...</p>
+      </div>
+    </div>
+
+    <!-- Floating elements -->
+    <div class="floating" style="top: 10%; left: 5%; font-size: 2rem">😐</div>
+    <div class="floating" style="top: 20%; right: 10%; font-size: 3rem">😐</div>
+    <div class="floating" style="bottom: 30%; left: 15%; font-size: 2.5rem">
+      😐
+    </div>
+    <div class="floating" style="bottom: 10%; right: 5%; font-size: 4rem">
+      😐
+    </div>
+
+    <!-- Following eyes -->
+    <div class="eye" id="eye1">
+      <div class="pupil"></div>
+    </div>
+    <div class="eye" id="eye2">
+      <div class="pupil"></div>
+    </div>
+
+    <div
+      id="pc-warning"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(0, 0, 0, 0.92);
+        color: #fff;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        font-family: sans-serif;
+        top: 0px;
+        right: 0px;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      "
+    >
+      <h2>⚠️ This site works best on a PC</h2>
+      <p>
+        For the best experience, please use a desktop device.<br />
+        You can continue anyway.
+      </p>
+      <button
+        onclick="dismissWarning()"
+        style="
+          margin-top: 20px;
+          padding: 10px 20px;
+          font-size: 16px;
+          border: none;
+          border-radius: 6px;
+          background: #4caf50;
+          color: #fff;
+          cursor: pointer;
+        "
+      >
+        Continue Anyway
+      </button>
+    </div>
+
+    <script>
+      // Button interactions
+      document.getElementById("btn1").addEventListener("click", function () {
+        createConfetti();
+        document.getElementById("surprise1").style.display = "block";
+        document.getElementById("surprise2").style.display = "none";
+        document.getElementById("surprise3").style.display = "none";
+      });
+
+      document.getElementById("btn2").addEventListener("click", function () {
+        document.getElementById("surprise1").style.display = "none";
+        document.getElementById("surprise2").style.display = "block";
+        document.getElementById("surprise3").style.display = "none";
+
+        // Make the cake spin faster
+        document.querySelector(".cake").style.animationDuration = "2s";
+      });
+
+      document.getElementById("btn3").addEventListener("click", function () {
+        document.getElementById("surprise1").style.display = "none";
+        document.getElementById("surprise2").style.display = "none";
+        document.getElementById("surprise3").style.display = "block";
+
+        // Tilt the entire page
+        document.body.style.transform = "rotate(5deg)";
+
+        // Show following eyes
+        document.getElementById("eye1").style.display = "block";
+        document.getElementById("eye2").style.display = "block";
+      });
+
+      // Create confetti
+      function createConfetti() {
+        const colors = [
+          "#ff0000",
+          "#00ff00",
+          "#0000ff",
+          "#ffff00",
+          "#ff00ff",
+          "#00ffff",
+        ];
+        for (let i = 0; i < 100; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * 100 + "vw";
+          confetti.style.setProperty(
+            "--color",
+            colors[Math.floor(Math.random() * colors.length)]
+          );
+          confetti.style.animationDuration = Math.random() * 5 + 2 + "s";
+          document.body.appendChild(confetti);
+
+          // Remove confetti after animation
+          setTimeout(() => {
+            confetti.remove();
+          }, 8000);
+        }
+      }
+
+      // Make eyes follow cursor
+      document.addEventListener("mousemove", (e) => {
+        const eyes = document.querySelectorAll(".eye");
+        eyes.forEach((eye) => {
+          const rect = eye.getBoundingClientRect();
+          const eyeX = rect.left + rect.width / 2;
+          const eyeY = rect.top + rect.height / 2;
+
+          const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+          const distance = Math.min(
+            10,
+            Math.sqrt(
+              Math.pow(e.clientX - eyeX, 2) + Math.pow(e.clientY - eyeY, 2)
+            ) / 20
+          );
+
+          const pupil = eye.querySelector(".pupil");
+          pupil.style.transform = `translate(${Math.cos(angle) * distance}px, ${
+            Math.sin(angle) * distance
+          }px)`;
+        });
+      });
+
+      // Randomly change background color
+      setInterval(() => {
+        const hue = Math.floor(Math.random() * 360);
+        document.body.style.background = `linear-gradient(45deg, hsl(${hue}, 100%, 50%), hsl(${
+          hue + 120
+        }, 100%, 50%), hsl(${hue + 240}, 100%, 50%))`;
+      }, 5000);
+
+      // Make facts randomly rotate on hover
+      const facts = document.querySelectorAll(".fact");
+      facts.forEach((fact) => {
+        fact.addEventListener("mouseenter", () => {
+          fact.style.setProperty("--rot", `${Math.random() * 20 - 10}deg`);
+        });
+      });
+
+      // Add some random floating elements periodically
+      setInterval(() => {
+        if (window.innerWidth > 768) {
+          // Create floating elements only on desktop
+
+          const emojis = ["🗡️", "🎁", "🎈", "🍑", "🫵", "😭"];
+          const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+          const floating = document.createElement("div");
+          floating.className = "floating";
+          floating.textContent = emoji;
+          floating.style.left = Math.random() * 100 + "vw";
+          floating.style.top = Math.random() * 100 + "vh";
+          floating.style.fontSize = Math.random() * 3 + 1 + "rem";
+          document.body.appendChild(floating);
+
+          // Remove after animation
+          setTimeout(() => {
+            floating.remove();
+          }, 15000);
+        }
+      }, 3000);
+
+      function shouldWarn() {
+        const isMobileUA = /Mobi|Android|iPhone|iPad|iPod/i.test(
+          navigator.userAgent
+        );
+        const isSmallScreen = window.innerWidth < 1024;
+        return isMobileUA || isSmallScreen;
+      }
+
+      function showWarning() {
+        const overlay = document.getElementById("pc-warning");
+        overlay.style.display = "flex";
+        document.body.classList.add("pc-warning-open"); // disable scroll
+      }
+
+      function dismissWarning() {
+        const overlay = document.getElementById("pc-warning");
+        overlay.style.display = "none";
+        document.body.classList.remove("pc-warning-open"); // enable scroll
+        localStorage.setItem("ignorePcWarning", "true");
+      }
+
+      // Run when page loads
+      window.addEventListener("load", () => {
+        if (shouldWarn() && !localStorage.getItem("ignorePcWarning")) {
+          showWarning();
+        }
+      });
+
+      // Run again if resized
+      window.addEventListener("resize", () => {
+        if (shouldWarn() && !localStorage.getItem("ignorePcWarning")) {
+          showWarning();
+        }
+      });
+    </script>
+  </body>
+</html>

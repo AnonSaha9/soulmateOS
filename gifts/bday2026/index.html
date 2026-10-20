@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<!-- ⚡ optimized twin of index.html — same experience, lighter on CPU/GPU.
+     The full list of changes is in the comment at the bottom of this file. -->
+<html lang="en">
+<head>
+  <!-- ═══════════ basics ═══════════ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Happy Birthday 🎂✨</title>
+
+  <!-- ═══════════ description & indexing ═══════════ -->
+  <meta name="description" content="A lil gift js for my bby 🎁💗">
+  <meta name="author" content="Baba">
+  <!-- change to "noindex, nofollow" if you'd rather it stay out of Google -->
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <!-- ═══════════ browser / mobile chrome ═══════════ -->
+  <meta name="theme-color" content="#090a0f">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- add-to-home-screen on iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Happy Birthday">
+
+  <!-- ═══════════ link previews (WhatsApp, iMessage, Discord…) ═══════════ -->
+  <!-- ⚠️ replace the URL below with your real one after deploying -->
+  <link rel="canonical" href="https://bbg.mahan-zm1386.workers.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Happy Birthday">
+  <meta property="og:title" content="Happy Birthday 🎂✨">
+  <meta property="og:description" content="A lil gift js for my bby 🎁💗">
+  <meta property="og:url" content="https://bbg.mahan-zm1386.workers.dev/">
+  <!-- 1200×630 image makes the nicest preview card (optional) -->
+  <meta property="og:image" content="https://bbg.mahan-zm1386.workers.dev/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A glowing birthday surprise">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Happy Birthday 🎂✨">
+  <meta name="twitter:description" content="A lil gift js for my bby 🎁💗">
+  <meta name="twitter:image" content="https://bbg.mahan-zm1386.workers.dev/img/preview.png">
+
+  <!-- ═══════════ favicon ═══════════ -->
+  <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
+  <link rel="mask-icon" href="img/favicon.svg" color="#ff6b9d">
+  <!-- No image file? Comment out the two lines above and uncomment this one —
+       it draws a 🎂 as the tab icon with zero extra files:
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+  -->
+
+  <!-- ═══════════ fonts — self-hosted, zero external requests ═══════════ -->
+  <!-- preloaded: the two files the very first paint needs (body + hint cursive) -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/poppins-v24-latin-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dancing-script-v29-latin-700.woff2">
+  <style>
+    /* ⚡ local fonts: ~90KB total, cached, works offline, no Google round-trip.
+       font-display: swap = text shows immediately in fallback, swaps when ready. */
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/poppins-v24-latin-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/poppins-v24-latin-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/poppins-v24-latin-700.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('fonts/poppins-v24-latin-900.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Dancing Script';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/dancing-script-v29-latin-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Dancing Script';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/dancing-script-v29-latin-700.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/playfair-display-v40-latin-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/playfair-display-v40-latin-400italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/playfair-display-v40-latin-700.woff2') format('woff2');
+    }
+  </style>
+
+    <!-- ═══════════ PWA ═══════════ -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="Happy Birthday">
+  <meta name="msapplication-TileColor" content="#090a0f">
+  <meta name="msapplication-TileImage" content="img/icon-192.png">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ONE FILE. ONE JOURNEY.
+   landing → gift → glowing flowers + countdown → greeting
+   → cake (blow the candles) → a letter to scroll through
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::after, *::before { padding: 0; margin: 0; box-sizing: border-box; }
+:root { --dark-color: #000; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Poppins', cursive;
+  color: azure;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;          /* ── STEP 1 FIX: real visible height on mobile */
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  /* ── STEP 1 FIX: perspective removed from <body>.
+     It made <body> the containing block for every position:fixed layer,
+     which blew up the layout on mobile. It now lives on .scene--bloom
+     (the only scene that actually needs 3D). */
+  position: relative;
+}
+
+body.letter-mode {
+  display: block;
+  overflow-x: hidden;            /* ── STEP 1 FIX: overflow-y alone silently forces x too */
+  overflow-y: auto;
+  overscroll-behavior-y: none;   /* ── STEP 1 FIX: kill rubber-band scroll chaining */
+}
+
+/* ⚡ perf: the letter is below the fold for most of the story — let the browser
+   skip its layout/paint until it's scrolled near */
+.letter-flow { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+
+/* ═══════════ background layers ═══════════ */
+
+.night {
+  position: fixed;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 100%; height: 100%;
+  /* ⚡ perf: dropped filter:blur(0.1vmin) — visually near-invisible, but it forced
+     a fullscreen blur + recomposite on the GPU. will-change keeps this static
+     layer on its own compositor layer instead. */
+  z-index: 1;
+  background-image:
+    radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+    radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)),
+    repeating-linear-gradient(220deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(189deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(148deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    linear-gradient(90deg, rgb(0, 255, 250), rgb(240, 240, 240));
+}
+
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+.stars .star {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  /* ⚡ perf: glow via a tiny radial gradient, not box-shadow —
+     90 stars × box-shadow = 90 expensive shadow renders per frame */
+  background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.35) 45%, transparent 70%);
+  opacity: .8;
+  animation: twinkle var(--tw, 3s) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .15; transform: scale(.7); }
+  50%      { opacity: 1;   transform: scale(1.15); }
+}
+
+.shooting-star {
+  position: fixed;
+  top: 12%; left: -10%;
+  width: 140px; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: shoot 7s ease-in infinite;
+}
+.shooting-star.s2 { top: 30%; animation-delay: 2.5s; animation-duration: 8s; }
+.shooting-star.s3 { top: 8%;  animation-delay: 4.5s; animation-duration: 6s; }
+@keyframes shoot {
+  0%   { transform: translateX(0) rotate(18deg); opacity: 0; }
+  4%   { opacity: 1; }
+  12%  { transform: translateX(65vw) rotate(18deg); opacity: 0; }
+  100% { transform: translateX(65vw) rotate(18deg); opacity: 0; }
+}
+
+#fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 15; pointer-events: none; }
+
+/* ═══════════ petals ═══════════ */
+
+.petals { position: fixed; inset: 0; z-index: 18; pointer-events: none; overflow: hidden; }
+.petal {
+  position: absolute;
+  top: -4vh;
+  width: 14px; height: 14px;
+  background: radial-gradient(circle at 30% 30%, #ffd1e3, #ff6b9d);
+  border-radius: 150% 0 150% 0;
+  opacity: .85;
+  animation: petal-fall linear infinite;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
+}
+@keyframes petal-fall {
+  0%   { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(12vw) rotate(360deg) translateY(110vh); }
+}
+
+/* ═══════════ balloons ═══════════ */
+
+.balloons { position: fixed; inset: 0; z-index: 19; pointer-events: none; overflow: hidden; }
+.balloon {
+  position: absolute;
+  bottom: -14vh;
+  width: 54px; height: 68px;
+  pointer-events: auto;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, var(--c1), var(--c2));
+  border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%;
+  animation: balloon-rise linear forwards;
+  will-change: transform; /* ⚡ perf: promotes the rising balloon to its own compositor layer */
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.3));
+  transition: transform .12s ease;
+}
+.balloon:hover { transform: scale(1.08); }
+.balloon::before {
+  content: "";
+  position: absolute;
+  bottom: -7px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid var(--c2);
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: 50%;
+  width: 1.5px; height: 60px;
+  background: linear-gradient(180deg, rgba(255,255,255,.5), transparent);
+}
+.balloon span {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.9);
+  font-size: 1.05rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+/* rises from below the screen to fully past the top border, then is removed */
+@keyframes balloon-rise {
+  0%   { transform: translateY(0) translateX(0) rotate(-2deg); }
+  50%  { transform: translateY(-62vh) translateX(var(--sway, 4vw)) rotate(3deg); }
+  100% { transform: translateY(-126vh) translateX(0) rotate(-2deg); }
+}
+.balloon.popped {
+  animation: none;
+  transform: scale(1.5);
+  opacity: 0;
+  transition: transform .4s ease, opacity .4s ease;
+  pointer-events: none;
+}
+
+/* ═══════════ scenes ═══════════ */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  padding: 20px;
+}
+.scene.active { opacity: 1; pointer-events: auto; }
+.scene--landing  { z-index: 30; }
+.scene--bloom {
+  z-index: 10;
+  padding: 0;
+}
+.scene--greeting { z-index: 25; }
+.scene--cake     { z-index: 26; }
+
+/* ─── scene 1: landing ─── */
+
+.landing-center {
+  z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+  transition: opacity .8s ease, transform .8s ease;
+}
+.landing-center.fly-away {
+  opacity: 0;
+  transform: scale(.85) translateY(-40px);
+  pointer-events: none;
+}
+
+.greetings { font-size: 6rem; font-weight: 900; letter-spacing: .05em; line-height: 1.1; }
+.greetings > span { display: inline-block; animation: glow 2.5s ease-in-out infinite; }
+@keyframes glow {
+  0%, 100% { color: #fff; text-shadow: 0 0 12px #39c6d6, 0 0 50px #39c6d6, 0 0 100px #39c6d6; }
+  10%, 90% { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.35); }
+}
+
+.description { font-size: 1.4rem; margin: 18px 0 28px; font-weight: 400; opacity: .9; }
+.hint { margin-top: 34px; font-family: 'Dancing Script', cursive; font-size: 1.15rem; opacity: .55; }
+
+.gift-button {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  padding: 16px 34px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  border-radius: 999px;
+  box-shadow: 0 0 25px rgba(255,107,157,.55), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.gift-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 45px rgba(255,107,157,.85), inset 0 1px 0 rgba(255,255,255,.25);
+}
+/* ⚡ perf: pulse animates the opacity of a pre-drawn glow layer instead of
+   box-shadow — box-shadow animation repaints every frame; opacity is
+   handled by the compositor with no repaint at all */
+.gift-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 40px rgba(255,107,157,.85);
+  opacity: .25;
+  animation: pulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%, 100% { opacity: .25; }
+  50%      { opacity: .9; }
+}
+.gift-button__emoji { font-size: 1.3rem; }
+
+/* gift box */
+.gift-scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.gift-scene.show                        { opacity: 1; }
+.scene--landing.active .gift-scene.show { pointer-events: auto; }
+
+.gift-box {
+  position: relative;
+  width: 150px; height: 130px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  animation: gift-bounce 1.6s ease-in-out infinite;
+}
+@keyframes gift-bounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
+}
+.gift-box__body {
+  position: absolute;
+  bottom: 0;
+  width: 100%; height: 84px;
+  background: linear-gradient(160deg, #ff6b9d, #c44569);
+  border-radius: 8px;
+  box-shadow: 0 12px 35px rgba(255,107,157,.45);
+}
+.gift-box__body::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 22px; height: 100%;
+  transform: translateX(-50%);
+  background: #ffd76e;
+  opacity: .95;
+}
+.gift-box__lid {
+  position: absolute;
+  top: 0; left: -8px;
+  width: calc(100% + 16px);
+  height: 34px;
+  background: linear-gradient(160deg, #ff8fb1, #d95577);
+  border-radius: 6px;
+  transform-origin: left bottom;
+  transition: transform .7s cubic-bezier(.6,-0.28,.735,.045);
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3);
+}
+.gift-box__lid::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 22px; height: 100%;
+  transform: translateX(-50%);
+  background: #ffd76e;
+}
+.gift-box.opening .gift-box__lid { transform: rotate(-110deg); }
+.gift-box.opening { animation: gift-shake .5s ease-in-out 2, gift-launch 1s .9s ease-in forwards; }
+@keyframes gift-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25%      { transform: translateX(-7px) rotate(-4deg); }
+  75%      { transform: translateX(7px) rotate(4deg); }
+}
+@keyframes gift-launch {
+  0%   { transform: translateY(0) scale(1);    opacity: 1; }
+  100% { transform: translateY(-55vh) scale(.6); opacity: 0; }
+}
+.gift-box__knot {
+  position: absolute;
+  top: -16px; left: 50%;
+  transform: translateX(-50%);
+  width: 14px; height: 14px;
+  background: #ffd76e;
+  border-radius: 50%;
+  z-index: 3;
+}
+.gift-box__bow {
+  position: absolute;
+  top: -26px; left: 50%;
+  width: 34px; height: 22px;
+  border: 5px solid #ffd76e;
+  border-radius: 50% 50% 0 50%;
+  transform: translateX(-100%) rotate(8deg);
+  z-index: 3;
+}
+.gift-box__bow--right { transform: translateX(0) rotate(-8deg) scaleX(-1); }
+
+/* ─── scene 2: the blooming flowers ─── */
+
+.flowers { position: relative; transform: scale(.8); height: 500px;   perspective: 1000px;      /* ← moved here — only what needs 3D gets it */
+  pointer-events: none;     /* ← garden is decorative; never capture clicks */}
+
+/* while body has .container, the garden holds its breath */
+.container .flowers * { animation-play-state: paused !important; }
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+}
+.flower--1 { animation: moving-flower-1 4s linear infinite; }
+.flower--1 .flower__line { height: 70vmin; animation-delay: 0.3s; }
+.flower--1 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+.flower--1 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.4s backwards; }
+.flower--1 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.2s backwards; }
+.flower--1 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1s backwards; }
+.flower--1 .flower__line__leaf--5 { animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+.flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2s backwards; }
+.flower--2 { left: 50%; transform: rotate(20deg); animation: moving-flower-2 4s linear infinite; }
+.flower--2 .flower__line { height: 60vmin; animation-delay: 0.6s; }
+.flower--2 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.9s backwards; }
+.flower--2 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+.flower--2 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+.flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
+.flower--3 { left: 50%; transform: rotate(-15deg); animation: moving-flower-3 4s linear infinite; }
+.flower--3 .flower__line { animation-delay: 0.9s; }
+.flower--3 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+.flower--3 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+.flower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+.flower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+.flower__leafs { position: relative; animation: blooming-flower 2s backwards; }
+.flower__leafs--1 { animation-delay: 1.1s; }
+.flower__leafs--2 { animation-delay: 1.4s; }
+.flower__leafs--3 { animation-delay: 1.7s; }
+.flower__leafs::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  transform: translate(-50%, -100%);
+  width: 8vmin; height: 8vmin;
+  background-color: #6bf0ff;
+  filter: blur(10vmin);
+}
+.flower__leaf {
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 8vmin; height: 11vmin;
+  border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+  background-color: #a7ffee;
+  background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+  transform-origin: bottom center;
+  opacity: 0.9;
+  box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+}
+.flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
+.flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg); }
+.flower__leaf--3 { transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg); }
+.flower__leaf--4 {
+  width: 8vmin; height: 8vmin;
+  transform-origin: bottom left;
+  border-radius: 4vmin 10vmin 4vmin 4vmin;
+  transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+  background-image: linear-gradient(to top, #39c6d6, #a7ffee);
+  z-index: 1;
+  opacity: 0.8;
+}
+.flower__white-circle {
+  position: absolute;
+  left: -3.5vmin; top: -3vmin;
+  width: 9vmin; height: 4vmin;
+  border-radius: 50%;
+  background-color: #fff;
+}
+.flower__white-circle::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 45%;
+  transform: translate(-50%, -50%);
+  width: 60%; height: 60%;
+  border-radius: inherit;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(67.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(112.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(112.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(22.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(22.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(157.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(67.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(67.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    linear-gradient(90deg, rgb(255, 235, 18), rgb(255, 206, 0));
+}
+.flower__line {
+  height: 55vmin;
+  width: 1.5vmin;
+  background-image:
+    linear-gradient(to left, rgba(0,0,0,0.2), transparent, rgba(255,255,255,0.2)),
+    linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+  animation: grow-flower-tree 4s backwards;
+}
+.flower__line__leaf {
+  --w: 7vmin;
+  --h: calc(var(--w) + 2vmin);
+  position: absolute;
+  top: 20%; left: 90%;
+  width: var(--w); height: var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(20,117,122,0.4), #39c6d6);
+}
+.flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--2 { top: 45%; transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--3, .flower__line__leaf--4, .flower__line__leaf--6 {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: var(--h);
+  border-bottom-right-radius: var(--h);
+  left: -460%;
+  top: 12%;
+  transform: rotate(-70deg) rotateY(30deg);
+}
+.flower__line__leaf--4 { top: 40%; }
+.flower__line__leaf--5 { top: 0; transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0.6); }
+.flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
+.flower__light {
+  position: absolute;
+  bottom: 0vmin;
+  width: 1vmin; height: 1vmin;
+  background-color: rgb(255, 251, 0);
+  border-radius: 50%;
+  filter: blur(0.2vmin);
+  animation: light-ans 4s linear infinite backwards;
+}
+.flower__light:nth-child(odd) { background-color: #23f0ff; }
+.flower__light--1 { left: -2vmin; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin;  animation-delay: 0.5s; }
+.flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+.flower__light--4 { left: 6vmin;  animation-delay: 0.9s; }
+.flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+.flower__light--6 { left: -4vmin; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin;  animation-delay: 2s; }
+.flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+.flower__grass {
+  --c: #159faa;
+  --line-w: 1.5vmin;
+  position: absolute;
+  bottom: 12vmin; left: -7vmin;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 20;
+  transform-origin: bottom center;
+  transform: rotate(-48deg) rotateY(40deg);
+}
+.flower__grass--1 { animation: moving-grass 2s linear infinite; }
+.flower__grass--2 {
+  left: 2vmin;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--top {
+  width: 7vmin; height: 10vmin;
+  border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center;
+  transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px;
+  width: var(--line-w);
+  height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin;
+  position: absolute;
+  width: calc(var(--size) * 2.1);
+  height: var(--size);
+  border-top-left-radius: var(--size);
+  border-top-right-radius: var(--size);
+  background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+  z-index: 100;
+}
+.flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+.flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+.flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+.flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__overlay {
+  position: absolute;
+  top: -10%; right: 0%;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  filter: blur(1.5vmin);
+  z-index: 100;
+}
+.flower__g-long {
+  --w: 2vmin; --h: 6vmin;
+  --c: #159faa;
+  position: absolute;
+  bottom: 10vmin; left: -3vmin;
+  transform-origin: bottom center;
+  transform: rotate(-30deg) rotateY(-20deg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  animation: flower-g-long-ans 3s linear infinite;
+}
+@keyframes flower-g-long-ans {
+  0%, 100% { transform: rotate(-30deg) rotateY(-20deg); }
+  50%      { transform: rotate(-32deg) rotateY(-20deg); }
+}
+.flower__g-long__top {
+  top: calc(var(--h) * -1);
+  width: calc(var(--w) + 1vmin);
+  height: var(--h);
+  border-top-right-radius: 100%;
+  border-right: 0.7vmin solid var(--c);
+  transform: translate(-0.7vmin, 1vmin);
+}
+.flower__g-long__bottom {
+  width: var(--w);
+  height: 50vmin;
+  transform-origin: bottom center;
+  background-image: linear-gradient(to top, transparent 30%, var(--c));
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+  clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+}
+.flower__g-right {
+  position: absolute;
+  bottom: 6vmin; left: -2vmin;
+  transform-origin: bottom left;
+  transform: rotate(20deg);
+}
+.flower__g-right .leaf {
+  width: 30vmin; height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%);
+  -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+  mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+}
+.flower__g-right--1 { animation: flower-g-right-ans 2.5s linear infinite; }
+.flower__g-right--2 { left: 5vmin; transform: rotateY(-180deg); animation: flower-g-right-ans--2 3s linear infinite; }
+.flower__g-right--2 .leaf { height: 75vmin; filter: blur(0.3vmin); opacity: 0.8; }
+@keyframes flower-g-right-ans {
+  0%, 100% { transform: rotate(20deg); }
+  50%      { transform: rotate(24deg) rotateX(-20deg); }
+}
+@keyframes flower-g-right-ans--2 {
+  0%, 100% { transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg); }
+  50%      { transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg); }
+}
+.flower__g-front {
+  position: absolute;
+  bottom: 6vmin; left: 2.5vmin;
+  z-index: 100;
+  transform-origin: bottom center;
+  transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+  animation: flower__g-front-ans 2s linear infinite;
+}
+@keyframes flower__g-front-ans {
+  0%, 100% { transform: rotate(-28deg) rotateY(30deg) scale(1.04); }
+  50%      { transform: rotate(-35deg) rotateY(40deg) scale(1.04); }
+}
+.flower__g-front__line {
+  width: 0.3vmin;
+  height: 20vmin;
+  background-image: linear-gradient(to top, transparent, #079097, transparent 100%);
+  position: relative;
+}
+.flower__g-front__leaf-wrapper {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: bottom left;
+  transform: rotate(10deg);
+}
+.flower__g-front__leaf-wrapper:nth-child(even) {
+  left: 0vmin;
+  transform: rotateY(-180deg) rotate(5deg);
+  animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper:nth-child(odd) { animation: flower__g-front__leaf-ans 1s ease-in backwards; }
+.flower__g-front__leaf-wrapper--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--2 { top: -8vmin; transform: rotateY(-180deg) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards; }
+.flower__g-front__leaf-wrapper--4 { top: -3vmin; transform: rotateY(-180deg) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+@keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: rotateY(-180deg) scale(0); } }
+.flower__g-front__leaf-wrapper--5, .flower__g-front__leaf-wrapper--6 { top: 2vmin; }
+.flower__g-front__leaf-wrapper--7, .flower__g-front__leaf-wrapper--8 { top: 6.5vmin; }
+.flower__g-front__leaf-wrapper--2 { animation-delay: 5.2s !important; }
+.flower__g-front__leaf-wrapper--3 { animation-delay: 4.9s !important; }
+.flower__g-front__leaf-wrapper--5 { animation-delay: 4.3s !important; }
+.flower__g-front__leaf-wrapper--6 { animation-delay: 4.1s !important; }
+.flower__g-front__leaf-wrapper--7 { animation-delay: 3.8s !important; }
+.flower__g-front__leaf-wrapper--8 { animation-delay: 3.5s !important; }
+@keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans { 0% { transform: rotateY(-180deg) rotate(5deg) scale(0); } }
+.flower__g-front__leaf {
+  width: 10vmin; height: 10vmin;
+  border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184deg, 97%, 58%, 0.2);
+  background-image:
+    linear-gradient(to bottom left, transparent, var(--dark-color)),
+    linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+}
+.flower__g-fr {
+  position: absolute;
+  bottom: -4vmin;
+  left: vmin;
+  transform-origin: bottom left;
+  z-index: 10;
+  animation: flower__g-fr-ans 2s linear infinite;
+}
+@keyframes flower__g-fr-ans {
+  0%, 100% { transform: rotate(2deg); }
+  50%      { transform: rotate(4deg); }
+}
+.flower__g-fr .leaf {
+  width: 30vmin; height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+  mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+  position: relative;
+  z-index: 1;
+}
+.flower__g-fr__leaf {
+  position: absolute;
+  top: 0; left: 0;
+  width: 10vmin; height: 10vmin;
+  border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184deg, 97%, 58%, 0.2);
+  background-image:
+    linear-gradient(to bottom left, transparent, var(--dark-color) 98%),
+    linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent);
+  mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent);
+}
+.flower__g-fr__leaf--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+.flower__g-fr__leaf--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards; }
+.flower__g-fr__leaf--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards; }
+.flower__g-fr__leaf--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards; }
+.flower__g-fr__leaf--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+.flower__g-fr__leaf--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) rotateY(-180deg) scale(0); } }
+.flower__g-fr__leaf--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+.flower__g-fr__leaf--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) rotateY(-180deg) scale(0); } }
+
+.long-g { position: absolute; bottom: 25vmin; left: -42vmin; transform-origin: bottom left; }
+.long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+.long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--1 .leaf--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) rotateY(-180deg); }
+.long-g--2, .long-g--3 { bottom: -3vmin; left: -35vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--2 .leaf, .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--2 .leaf--1, .long-g--3 .leaf--1 { left: -1vmin; transform: rotateY(-180deg); }
+.long-g--3 { left: -17vmin; bottom: 0vmin; }
+.long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--4 { left: 25vmin; bottom: -3vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--4 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+.long-g--6 { left: 0vmin; bottom: -20vmin; z-index: 100; filter: blur(0.3vmin); transform: scale(0.8) rotate(2deg); }
+.long-g--7 { left: 35vmin; bottom: 20vmin; z-index: -1; filter: blur(0.3vmin); transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+.long-g .leaf {
+  --w: 15vmin;
+  --h: 40vmin;
+  --c: #1aaa15;
+  position: absolute;
+  bottom: 0;
+  width: var(--w);
+  height: var(--h);
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid var(--c);
+  -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+  mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+  transform-origin: bottom center;
+}
+.long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: rotateY(-180deg); animation: leaf-ans-2 3s linear infinite; }
+.long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) rotateY(-180deg); animation: leaf-ans-3 3s linear infinite; }
+@keyframes leaf-ans-1 {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50%      { transform: rotate(5deg) scale(1.1); }
+}
+@keyframes leaf-ans-2 {
+  0%, 100% { transform: rotateY(-180deg) rotate(5deg); }
+  50%      { transform: rotateY(-180deg) rotate(0deg) scale(1.1); }
+}
+@keyframes leaf-ans-3 {
+  0%, 100% { transform: rotate(-10deg) rotateY(-180deg); }
+  50%      { transform: rotate(-20deg) rotateY(-180deg); }
+}
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+/* ⚡ perf: no filter in keyframes — animating blur re-runs the filter chain
+   every frame; the base .flower__light blur is kept static instead */
+@keyframes light-ans {
+  0%   { opacity: 0; transform: translateY(0vmin); }
+  25%  { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50%  { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); }
+  75%  { transform: translateY(-20vmin) translateX(-2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; }
+}
+@keyframes moving-flower-1 { 0%, 100% { transform: rotate(2deg); }  50% { transform: rotate(-2deg); } }
+@keyframes moving-flower-2 { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(14deg); } }
+@keyframes moving-flower-3 { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-20deg) rotateY(-10deg); } }
+@keyframes blooming-leaf-right { 0% { transform-origin: left;  transform: rotate(70deg) rotateY(30deg) scale(0); } }
+@keyframes blooming-leaf-left  { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+@keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+@keyframes blooming-flower { 0% { transform: scale(0); } }
+@keyframes moving-grass {
+  0%, 100% { transform: rotate(-48deg) rotateY(40deg); }
+  50%      { transform: rotate(-50deg) rotateY(40deg); }
+}
+@keyframes moving-grass--2 {
+  0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); }
+  50%      { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); }
+}
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+/* countdown over the bloom */
+.bloom-countdown {
+  position: fixed;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%) translateY(30px);
+  z-index: 35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+}
+.bloom-countdown.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.bloom-countdown.leaving { opacity: 0; transform: translateX(-50%) translateY(-40px); transition: opacity .7s ease, transform .7s ease; }
+.bloom-countdown__label {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+  color: #ffe3ee;
+  text-shadow: 0 0 18px rgba(255,107,157,.7);
+  margin: 0 0 10px;
+}
+.bloom-countdown__number {
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 900;
+  color: #ffd76e;
+  text-shadow: 0 0 25px rgba(255,215,110,.8), 0 0 60px rgba(255,107,157,.5);
+}
+.bloom-countdown__number.pop { animation: count-pop .5s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes count-pop { 0% { transform: scale(1.5); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+.bloom-skip {
+  position: relative;
+  margin-top: 14px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  padding: 10px 24px;
+  font-size: .95rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  transition: background .25s ease, transform .2s ease;
+  z-index: 1000;
+}
+.bloom-skip:hover { background: rgba(255,255,255,.22); transform: scale(1.05); }
+
+/* ─── scene 3: greeting ─── */
+.birthday-title {
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  background: linear-gradient(90deg, #ffd76e, #ff6b9d, #c084fc, #ffd76e);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite, rise 1.4s cubic-bezier(.2,.9,.3,1.2) both;
+  filter: drop-shadow(0 0 30px rgba(255,107,157,.45));
+}
+@keyframes shimmer { to { background-position: 300% 0; } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(50px) scale(.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.birthday-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.3rem, 3.4vw, 2rem);
+  color: #ffe3ee;
+  margin: 14px 0 8px;
+  animation: rise 1.4s .5s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.birthday-hint {
+  font-size: .95rem;
+  color: rgba(255,255,255,.65);
+  margin: 26px 0 0;
+  animation: rise 1.4s 1.1s cubic-bezier(.2,.9,.3,1.2) both;
+}
+
+/* ─── scene 4: cake ─── */
+.cake-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #ffe3ee;
+  margin: 0 0 30px;
+  text-shadow: 0 0 25px rgba(255,107,157,.6);
+  animation: rise 1.2s both;
+}
+.cake { position: relative; width: 260px; height: 190px; cursor: pointer; }
+.cake__plate {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 320px; height: 16px;
+  background: linear-gradient(180deg, #e9e4f0, #b9b3c7);
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.cake__layer { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 10px; }
+.cake__layer--bottom {
+  bottom: 8px;
+  width: 240px; height: 80px;
+  background: linear-gradient(180deg, #8a5a44, #6b4331);
+  box-shadow: inset 0 -12px 20px rgba(0,0,0,.25);
+}
+.cake__layer--bottom::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: 0; right: 0;
+  height: 26px;
+  background: radial-gradient(circle at 10px 0, #fff0f5 22px, transparent 23px) repeat-x;
+  background-size: 40px 26px;
+  border-radius: 10px 10px 0 0;
+}
+.cake__layer--top {
+  bottom: 88px;
+  width: 180px; height: 62px;
+  background: linear-gradient(180deg, #ff9ebd, #f4739c);
+  border-radius: 10px 10px 6px 6px;
+}
+.cake__top-frosting {
+  position: absolute;
+  bottom: 150px; left: 50%;
+  transform: translateX(-50%);
+  width: 190px; height: 24px;
+  background: radial-gradient(circle at 15px 0, #fff0f5 20px, transparent 21px) repeat-x;
+  background-size: 30px 24px;
+}
+.candles {
+  position: absolute;
+  bottom: 148px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  width: 170px;
+}
+.candle {
+  position: relative;
+  width: 9px; height: 42px;
+  background: repeating-linear-gradient(45deg, #fff 0 6px, #ff6b9d 6px 12px);
+  border-radius: 4px 4px 0 0;
+  transition: opacity .4s ease;
+}
+.candle .flame {
+  position: absolute;
+  top: -20px; left: 50%;
+  width: 14px; height: 20px;
+  background: radial-gradient(circle at 50% 75%, #fff7cc 0%, #ffd76e 45%, #ff9f43 75%, transparent 78%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: flicker .18s ease-in-out infinite alternate;
+  box-shadow: 0 0 18px 6px rgba(255,190,90,.45);
+  cursor: pointer;
+  transition: opacity .35s ease, transform .35s ease;
+}
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1) rotate(-2.5deg); }
+  to   { transform: translateX(-50%) scale(1.12) rotate(2.5deg); }
+}
+.candle.out .flame { opacity: 0; transform: translateX(-50%) scale(.2); }
+.candle.out::after {
+  content: "";
+  position: absolute;
+  top: -22px; left: 50%;
+  width: 6px; height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(200,200,220,.55), transparent 70%);
+  filter: blur(3px);
+  animation: smoke 1.8s ease-out forwards;
+}
+@keyframes smoke {
+  from { opacity: .9; transform: translateX(-50%) translateY(0) scale(.7); }
+  to   { opacity: 0;  transform: translateX(-50%) translateY(-34px) scale(1.6); }
+}
+.wish-button {
+  margin-top: 34px;
+  cursor: pointer;
+  border: none;
+  padding: 13px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  border-radius: 999px;
+  box-shadow: 0 0 25px rgba(255,107,157,.5);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.wish-button:hover { transform: scale(1.05); }
+.wish-button:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* ─── the letter: in-flow, scrolls with the page ─── */
+
+.letter-flow {
+  position: relative;
+  margin-top: 100vh; /* first viewport stays the night garden; letter lives below */
+  margin-top: 100dvh;          /* ── STEP 1 FIX: same, but measured against the real mobile viewport */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 16px 90px;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+}
+body.letter-mode .letter-flow { opacity: 1; visibility: visible; }
+
+.letter {
+  position: relative;
+  width: min(640px, 94vw);
+  padding: clamp(30px, 6vw, 56px) clamp(26px, 5vw, 54px);
+  padding-top: clamp(54px, 9vw, 74px);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,107,157,.16), transparent 55%),
+    radial-gradient(90% 70% at 88% 100%, rgba(124,58,237,.16), transparent 60%),
+    linear-gradient(170deg, #151b2e 0%, #10141f 55%, #181226 100%);
+  border: 1px solid rgba(255,255,255,.13);
+  color: #f2e9ef;
+  box-shadow:
+    0 40px 90px rgba(0,0,0,.6),
+    0 0 80px rgba(255,107,157,.12),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  transform: rotate(-.6deg);
+}
+/* the paper drops in exactly when the letter-mode begins */
+body.letter-mode .letter { animation: letter-drop 1.1s cubic-bezier(.2,.9,.3,1.15) both; }
+@keyframes letter-drop {
+  from { opacity: 0; transform: rotate(2deg) translateY(-60px); }
+  to   { opacity: 1; transform: rotate(-.6deg) translateY(0); }
+}
+/* keep the words above the decorative layers */
+.letter > *:not(.letter__wax) { position: relative; z-index: 1; }
+
+/* a slow aurora drifting inside the night paper */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(38% 30% at 20% 12%, rgba(255,107,157,.15), transparent 70%),
+    radial-gradient(32% 26% at 80% 30%, rgba(123,208,252,.10), transparent 70%),
+    radial-gradient(36% 30% at 60% 88%, rgba(192,132,252,.13), transparent 70%);
+  filter: blur(6px);
+  animation: letter-aurora 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes letter-aurora {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+}
+/* tiny stars dusted onto the paper */
+.letter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 84% 12%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 42%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1px 1px at 30% 64%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 55% 82%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgba(255,255,255,.7), transparent 60%);
+  opacity: .8;
+  animation: letter-stars 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes letter-stars { from { opacity: .35; } to { opacity: .9; } }
+.letter__wax {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  width: 62px; height: 62px;
+  background: radial-gradient(circle at 34% 30%, #ff8fb1, #d6336c 60%, #7e2553);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 2;
+  animation: wax-pulse 3.2s ease-in-out infinite;
+}
+@keyframes wax-pulse {
+  0%, 100% { box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 18px rgba(255,107,157,.25), inset 0 2px 4px rgba(255,255,255,.35); }
+  50%      { box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 36px rgba(255,107,157,.6), inset 0 2px 4px rgba(255,255,255,.35); }
+}
+.letter__title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.9rem, 4.8vw, 2.8rem);
+  color: #ffd6e8;
+  margin: 6px 0 10px;
+  text-align: center;
+  text-shadow: 0 0 24px rgba(255,107,157,.55);
+}
+/* thin golden flourish under the title (and again before the signature) */
+.letter__flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: rgba(255, 215, 110, .8);
+  font-size: .95rem;
+  text-shadow: 0 0 12px rgba(255, 215, 110, .5);
+}
+.letter__flourish::before,
+.letter__flourish::after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,110,.8), transparent);
+}
+.letter__flourish--end { margin: 26px 0 0; }
+.letter__lines p {
+  font-size: clamp(.98rem, 2.4vw, 1.1rem);
+  line-height: 1.65;
+  color: #ece2ee;
+  margin: 0 0 .8em;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.letter__lines p.shown { opacity: 1; transform: translateY(0); }
+.letter__signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  color: #ffd6e8;
+  text-shadow: 0 0 18px rgba(255,107,157,.45);
+  margin-top: 18px;
+  text-align: right;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+.letter__signature.shown { opacity: 1; transform: translateY(0); }
+.letter__ps {
+  margin-top: 14px;
+  font-size: .9rem;
+  color: rgba(236, 226, 238, .55);
+  text-align: center;
+  font-style: italic;
+}
+.replay-button {
+  display: block;
+  margin: 30px auto 0;
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  color: #fff;
+  padding: 12px 30px;
+  font-size: .95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(196,69,105,.4);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.replay-button:hover { transform: scale(1.05); box-shadow: 0 8px 26px rgba(196,69,105,.6); }
+
+/* ── "your letter is below" hint: a little animated scroll mouse ── */
+.scroll-hint {
+  position: fixed;
+  bottom: max(26px, env(safe-area-inset-bottom)); /* ── STEP 1 FIX: respect the iOS home indicator */
+  left: 50%;
+  z-index: 41;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(16px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+body.letter-mode .scroll-hint.hinting { opacity: 1; transform: translateX(-50%) translateY(0); }
+.scroll-hint.bye {
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(20px) scale(.9);
+}
+.scroll-hint__mouse {
+  width: 26px; height: 42px;
+  margin: 0 auto 10px;
+  border: 2px solid rgba(255,255,255,.55);
+  border-radius: 15px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(123,208,252,.28), inset 0 0 10px rgba(255,255,255,.07);
+}
+.scroll-hint__wheel {
+  position: absolute;
+  left: 50%; top: 7px;
+  width: 3px; height: 9px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px #7dd3fc;
+  animation: wheel-drip 1.6s ease-in-out infinite;
+}
+@keyframes wheel-drip {
+  0%   { transform: translateY(0);    opacity: 1; }
+  70%  { transform: translateY(13px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 0; }
+}
+.scroll-hint__text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.9);
+  text-shadow: 0 0 16px rgba(123,208,252,.55);
+  animation: hint-glow 2.4s ease-in-out infinite;
+}
+@keyframes hint-glow { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+
+/* ─── music toggle (appears with the cake) ─── */
+.music-toggle {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));   /* ── STEP 1 FIX */
+  bottom: max(18px, env(safe-area-inset-bottom)); /* ── STEP 1 FIX */
+  z-index: 9998;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background .25s ease, transform .2s ease;
+}
+.music-toggle.show { display: flex; }
+.music-toggle:hover { background: rgba(255,255,255,.22); transform: scale(1.08); }
+.music-toggle.muted { opacity: .55; }
+.music-toggle .music-icon { line-height: 1; }
+.music-toggle .music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin-left: 1px;
+}
+.music-toggle .music-bars i {
+  width: 3px;
+  background: #ffd76e;
+  border-radius: 2px;
+  animation: bar-dance .8s ease-in-out infinite;
+  height: 100%;
+  transform-origin: bottom;
+}
+.music-toggle .music-bars i:nth-child(1) { animation-delay: 0s;   height: 60%; }
+.music-toggle .music-bars i:nth-child(2) { animation-delay: .25s; height: 100%; }
+.music-toggle .music-bars i:nth-child(3) { animation-delay: .5s;  height: 75%; }
+@keyframes bar-dance {
+  0%, 100% { transform: scaleY(.45); }
+  50%      { transform: scaleY(1); }
+}
+
+/* ─── settings: tiny corner button + its menu ─── */
+.settings-wrap {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));    /* ── STEP 1 FIX */
+  bottom: max(16px, env(safe-area-inset-bottom)); /* ── STEP 1 FIX */
+  z-index: 9998;
+}
+.settings-fab {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s ease, transform .25s ease;
+}
+.settings-fab:hover { background: rgba(255,255,255,.22); transform: scale(1.08); }
+.settings-fab.open { transform: rotate(90deg); }
+.settings-menu {
+  position: absolute;
+  left: 0;
+  bottom: 52px;
+  width: 268px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(15, 19, 31, .85);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(10px) scale(.95);
+  transform-origin: left bottom;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.settings-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.settings-menu__title {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  margin: 4px 6px 10px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+}
+button.settings-row {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background .2s ease;
+}
+button.settings-row:hover { background: rgba(255,255,255,.08); }
+.settings-row__text { display: flex; flex-direction: column; min-width: 0; }
+.settings-row__label { font-size: .85rem; font-weight: 600; color: #fff; }
+.settings-row__sub { font-size: .66rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+.settings-row__icon { font-size: 1rem; }
+.settings-switch {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.14);
+  cursor: pointer;
+  position: relative;
+  transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.settings-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  transition: transform .25s cubic-bezier(.2,.9,.3,1.2);
+}
+.settings-switch.on {
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  border-color: rgba(255,107,157,.6);
+  box-shadow: 0 0 14px rgba(255,107,157,.45);
+}
+.settings-switch.on .settings-switch__thumb { transform: translateX(20px); }
+
+/* ═══════════ performance mode — keep the mood, cut the GPU load ═══════════ */
+body.perf-lite .star,
+body.perf-lite .petal,
+body.perf-lite .greetings > span,
+body.perf-lite .flower__light,
+body.perf-lite .letter::before,
+body.perf-lite .letter::after,
+body.perf-lite .letter__wax,
+body.perf-lite .scroll-hint__text,
+body.perf-lite .scroll-hint__wheel { animation: none !important; }
+body.perf-lite .letter::before { filter: none; }
+body.perf-lite .settings-fab,
+body.perf-lite .settings-menu,
+body.perf-lite .music-toggle,
+body.perf-lite .bloom-skip { backdrop-filter: none; }
+body.perf-lite .greetings > span { text-shadow: 0 0 10px rgba(57,198,214,.7); }
+body.perf-lite .shooting-star { display: none; }
+body.perf-lite .petals { display: none; }
+body.perf-lite .balloon { filter: none; transition: none; }
+body.perf-lite .balloon:hover { transform: none; }
+body.perf-lite .candle .flame { animation-duration: .4s; }
+body.perf-lite .birthday-title {
+  animation: rise 1.4s cubic-bezier(.2,.9,.3,1.2) both;
+  background: none;
+  -webkit-text-fill-color: #ffd6e8;
+  color: #ffd6e8;
+  filter: none;
+  text-shadow: 0 0 26px rgba(255,107,157,.4);
+}
+
+/* ═══════════ readable-font mode — no cursive, just clean text ═══════════ */
+body.readable .hint,
+body.readable .bloom-countdown__label,
+body.readable .birthday-subtitle,
+body.readable .cake-title,
+body.readable .letter__title,
+body.readable .letter__signature,
+body.readable .scroll-hint__text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+/* ═══════════ responsive ═══════════ */
+@media screen and (max-width: 574px) {
+  .greetings { font-size: 2.6rem; font-weight: 700; }
+  .description { font-size: 1.05rem; }
+  .gift-button { font-size: .95rem; padding: 14px 26px; }
+  .gift-box { width: 120px; height: 110px; }
+  .gift-box__body { height: 70px; }
+  .gift-box__lid { height: 28px; }
+  .cake { transform: scale(.85); }
+  .cake__plate { width: 270px; }
+  .flowers { transform: scale(.65); }
+}
+
+/* ═══════════ tab-hidden: freeze every animation while she's away ═══════════ */
+html.tab-hidden *,
+html.tab-hidden *::before,
+html.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* ⚡ perf: while hidden, also drop the two always-painted fullscreen layers */
+html.tab-hidden .night,
+html.tab-hidden .stars { display: none !important; }
+
+/* ═══════════ rose stage (merged from Rose/ — active only in .rose-stage mode) ═══════════ */
+
+/* the rose takeover stays fully invisible until body gets .rose-stage —
+   otherwise its layers (vignette, spotlight, petals…) ghost through every scene.
+   ── STEP 1 FIX: .rose-scene and #rose-falling-petals were pulled OUT of this
+   visibility:hidden group and given their own fixed + display:none rule below,
+   so they no longer sit in normal page flow and inflate the layout. */
+.rose-vignette,
+.rose-spotlight,
+.rose-ambient-light,
+.rose-end-text { visibility: hidden; }
+
+body.rose-stage .rose-vignette,
+body.rose-stage .rose-spotlight,
+body.rose-stage .rose-ambient-light,
+body.rose-stage .rose-end-text { visibility: visible; }
+
+body.rose-stage {
+  background: radial-gradient(ellipse at 50% 75%, #120105 0%, #050002 55%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rose-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.9) 100%);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.rose-spotlight {
+  position: fixed;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85vw;
+  height: 85vh;
+  background: radial-gradient(circle, rgba(255, 30, 80, 0.06) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rose-ambient-light {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 30, 60, 0.10) 0%, rgba(255, 20, 50, 0.04) 40%, transparent 65%);
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.rose-ambient-light.visible { opacity: 1; }
+
+/* ── STEP 1 FIX: fixed + display:none — takes the rose fully out of page flow ── */
+.rose-scene {
+  position: fixed;
+  inset: 0;
+  display: none;                       /* only shown in .rose-stage below */
+  perspective: 1200px;
+  perspective-origin: 50% 35%;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6vh;
+  z-index: 20;
+  transform: scale(0.95);
+}
+body.rose-stage .rose-scene { display: flex; }
+
+#rose-falling-petals {
+  position: fixed;
+  inset: 0;
+  display: none;                       /* only shown in .rose-stage below */
+  pointer-events: none;
+  z-index: 50;
+}
+body.rose-stage #rose-falling-petals { display: block; }
+
+.rose-wrapper {
+  transform-style: preserve-3d;
+  position: relative;
+  width: 300px;
+  height: 480px;
+  transform: rotateX(-22deg) rotateY(0deg);
+  will-change: transform;
+}
+
+.rose-wrapper.rotating { animation: rotateRose 28s linear infinite; }
+
+@keyframes rotateRose {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to   { transform: rotateX(-22deg) rotateY(360deg); }
+}
+
+.rose-stem-group {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 250px;
+  transform-style: preserve-3d;
+}
+
+.rose-stem {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to top, #092e12 0%, #114c23 30%, #1a6f35 70%, #114c23 100%);
+  border-radius: 5px;
+  transition: height 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  will-change: height;
+}
+
+.rose-stem.grow { height: 100%; }
+
+.rose-stem-highlight {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 2.5px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(150, 255, 180, 0.15), transparent);
+}
+
+.rose-thorn {
+  position: absolute;
+  width: 11px;
+  height: 6px;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.4s;
+  z-index: 2;
+}
+
+.rose-thorn::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a6f35, #092e12);
+  clip-path: polygon(0% 85%, 100% 50%, 30% 0%);
+}
+
+.rose-thorn-1 { right: -9px; bottom: 65%; transform: scaleX(-1); }
+.rose-thorn-2 { left: -9px;  bottom: 42%; }
+
+.rose-stem-group.grown .rose-thorn { opacity: 0.75; }
+
+.rose-leaf {
+  position: absolute;
+  width: 52px;
+  height: 25px;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 1.1s cubic-bezier(0.34, 1.45, 0.64, 1);
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.rose-leaf::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #2a944e 0%, #1a6f35 40%, #092e12 100%);
+  border-radius: 2px 65% 2px 65%;
+}
+
+.rose-leaf-vein {
+  position: absolute;
+  width: 60%;
+  height: 1px;
+  background: rgba(150, 255, 180, 0.12);
+  top: 48%;
+  left: 20%;
+  z-index: 1;
+}
+
+.rose-leaf--left {
+  left: -52px;
+  bottom: 56%;
+  transform-origin: right center;
+  transform: rotate(35deg) scale(0);
+}
+
+.rose-leaf--left::before { border-radius: 65% 2px 65% 2px; }
+
+.rose-leaf--right {
+  left: 10px;
+  bottom: 38%;
+  transform-origin: left center;
+  transform: rotate(-35deg) scale(0);
+}
+
+.rose-leaf--right::before { border-radius: 2px 65% 2px 65%; }
+
+.rose-leaf.visible { opacity: 1; }
+.rose-leaf--left.visible  { transform: rotate(15deg) scale(1); }
+.rose-leaf--right.visible { transform: rotate(-15deg) scale(1); }
+
+.rose-calyx {
+  position: absolute;
+  bottom: 242px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+
+.rose-sepal {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 14px;
+  height: 32px;
+  transform-origin: 50% 100%;
+  background: linear-gradient(to top, #092e12 0%, #15582b 40%, #299c4c 100%);
+  border-radius: 50% 50% 10% 10% / 80% 80% 20% 20%;
+  clip-path: polygon(10% 100%, 0% 30%, 50% 0%, 100% 30%, 90% 100%);
+  opacity: 0;
+  transform: translateX(-50%) rotateY(var(--sepal-angle, 0deg)) rotateX(60deg) scale(0.5);
+  transition:
+    transform 1.3s cubic-bezier(0.25, 1, 0.5, 1) var(--sepal-delay, 0s),
+    opacity 0.5s ease var(--sepal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.rose-calyx.visible .rose-sepal {
+  opacity: 0.95;
+  transform: translateX(-50%) rotateY(var(--sepal-angle, 0deg)) rotateX(var(--sepal-curl, 22deg)) scale(1);
+}
+
+.rose-head {
+  position: absolute;
+  bottom: 245px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  z-index: 10;
+}
+
+.rose-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160, 5, 30, 0.18) 0%, rgba(100, 0, 20, 0.05) 45%, transparent 65%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 3.5s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.rose-glow-inner {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 40, 60, 0.15) 0%, transparent 65%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 2s ease 0.8s;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.rose-head.blooming .rose-glow { opacity: 1; }
+.rose-head.blooming .rose-glow-inner { opacity: 1; }
+
+.rose-petal {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  border-radius: 50% 50% 35% 35% / 45% 45% 55% 55%;
+  transform:
+    translateX(-50%) rotateY(var(--angle, 0deg)) translateZ(0px) rotateX(90deg) scale(0.1);
+  transition:
+    transform var(--bloom-dur, 2.4s) ease-in-out var(--delay, 0s),
+    opacity 0.7s ease var(--delay, 0s);
+}
+
+.rose-head.blooming .rose-petal {
+  opacity: 1;
+  transform:
+    translateX(-50%) rotateY(var(--angle, 0deg)) translateZ(var(--tz, 0px)) rotateX(var(--curl, 30deg)) scale(var(--scale, 1));
+}
+
+.rose-petal--bud { background: linear-gradient(to bottom, #3d0008 0%, #220003 40%, #100001 75%, #040000 100%); }
+.rose-petal--core { background: linear-gradient(to bottom, #52000c 0%, #350005 40%, #1a0002 75%, #080000 100%); }
+.rose-petal--inner { background: linear-gradient(to bottom, #6d0012 0%, #480008 40%, #250003 75%, #0c0000 100%); }
+.rose-petal--mid-inner { background: linear-gradient(to bottom, #850018 0%, #5c000d 40%, #310004 75%, #120000 100%); }
+.rose-petal--mid { background: linear-gradient(to bottom, #9a001d 0%, #6e0011 40%, #3b0005 75%, #160000 100%); }
+.rose-petal--outer { background: linear-gradient(to bottom, #ad0022 0%, #7e0014 40%, #440007 75%, #1a0001 100%); }
+.rose-petal--blush { background: linear-gradient(to bottom, #bf0028 0%, #8e0018 40%, #4e0008 75%, #1e0001 100%); }
+
+.rose-falling-petal {
+  position: fixed;
+  width: var(--fp-w, 13px);
+  height: var(--fp-h, 17px);
+  background: radial-gradient(ellipse at 40% 30%, var(--fp-c1, #9a001d), var(--fp-c2, #3d0008) 75%);
+  border-radius: 50% 50% 45% 55% / 60% 60% 40% 40%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  animation: roseFallSway var(--f-dur, 7s) linear forwards;
+  animation-delay: var(--f-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes roseFallSway {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(0deg) rotateY(0deg) scale(1);
+  }
+  8% { opacity: 0.85; }
+  25% {
+    transform: translateX(var(--s1, 35px)) translateY(20vh) rotate(70deg) rotateY(40deg) scale(0.95);
+  }
+  50% {
+    transform: translateX(var(--s2, -25px)) translateY(48vh) rotate(160deg) rotateY(90deg) scale(0.88);
+  }
+  75% {
+    transform: translateX(var(--s3, 35px)) translateY(75vh) rotate(270deg) rotateY(150deg) scale(0.78);
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--s4, 10px)) translateY(108vh) rotate(390deg) rotateY(210deg) scale(0.55);
+  }
+}
+
+.rose-end-text {
+  position: fixed;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+  z-index: 60;
+}
+
+.rose-end-text.visible { opacity: 1; }
+
+.rose-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(18px, 5.5vw, 30px);
+  color: rgba(255, 195, 215, 0.95);
+  letter-spacing: 4px;
+  text-transform: lowercase;
+  text-shadow:
+    0 0 25px rgba(255, 80, 130, 0.4),
+    0 0 60px rgba(255, 50, 100, 0.15);
+  margin-bottom: 8px;
+}
+
+.rose-emoji {
+  font-size: 32px;
+  display: block;
+  animation: roseFloatEmoji 3s ease-in-out infinite;
+}
+
+@keyframes roseFloatEmoji {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@media (max-width: 480px) {
+  body.rose-stage .rose-wrapper { transform: scale(0.82); }
+  .rose-tagline { letter-spacing: 2px; }
+}
+
+@media (max-height: 600px) {
+  body.rose-stage .rose-wrapper { transform: scale(0.68); }
+  .rose-end-text { bottom: 3%; }
+}
+
+/* rose stage is a fixed fullscreen takeover — hide the letter below it */
+body.rose-stage .letter-flow,
+body.rose-stage .scroll-hint { display: none; }
+
+/* ── perf: the rose is now the whole show ──
+   Everything animated behind it (night gradient, stars, petals,
+   shooting stars, fireworks & fx canvases, balloons) is hidden —
+   the 3D rose itself keeps 100% of its quality. */
+body.rose-stage .night,
+body.rose-stage .stars,
+body.rose-stage .petals,
+body.rose-stage .shooting-star,
+body.rose-stage .balloons,
+body.rose-stage #fireworks,
+body.rose-stage #fx-layer { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+.scene--bloom:not(.active) .flowers * { animation-play-state: paused !important; }
+</style>
+</head>
+<body class="container">
+
+<noscript>
+  <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+              text-align:center;padding:24px;font-family:system-ui;color:#fff;z-index:99999;
+              background:#090a0f">
+    This little surprise needs JavaScript to come alive. Please enable it and refresh 💗
+  </div>
+</noscript>
+
+<!-- ═══ background layers ═══ -->
+<div class="night"></div>
+<div class="stars" id="stars"></div>
+<div class="shooting-star s1"></div>
+<div class="shooting-star s2"></div>
+<div class="shooting-star s3"></div>
+<canvas id="fireworks"></canvas>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+
+<!-- ═══ scene 1 · landing ═══ -->
+<section class="scene scene--landing active" id="scene-landing">
+  <div class="landing-center" id="landing-center">
+    <div class="greetings" id="greetings"></div>
+    <div class="description"><span id="teaser"></span></div>
+    <button class="gift-button" id="gift-button">
+      <span class="gift-button__emoji">🎁</span>
+      <span id="gift-button-text"></span>
+    </button>
+    <div class="hint">made with 💗 just for you</div>
+  </div>
+
+  <div class="gift-scene" id="gift-scene" aria-hidden="true">
+    <div class="gift-box" id="gift-box">
+      <div class="gift-box__lid">
+        <div class="gift-box__bow"></div>
+        <div class="gift-box__bow gift-box__bow--right"></div>
+        <div class="gift-box__knot"></div>
+      </div>
+      <div class="gift-box__body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ scene 2 · the glowing garden + countdown ═══ -->
+<section class="scene scene--bloom" id="scene-bloom">
+  <!-- Pembuat code: https://codepen.io/mdusmanansari/pen/BamepLe -->
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
+    </div>
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+  </div>
+
+  <div class="bloom-countdown" id="bloom-countdown">
+    <p class="bloom-countdown__label">Someone special is waiting for you…</p>
+    <div class="bloom-countdown__number" id="countdown-number">10</div>
+    <button class="bloom-skip" id="skip-button">Take me now 💝</button>
+  </div>
+</section>
+
+<!-- ═══ scene 3 · greeting ═══ -->
+<section class="scene scene--greeting" id="scene-greeting">
+  <h1 class="birthday-title" id="birthday-title"></h1>
+  <p class="birthday-subtitle" id="birthday-subtitle"></p>
+  <p class="birthday-hint" id="greeting-hint"></p>
+</section>
+
+<!-- ═══ scene 4 · cake ═══ -->
+<section class="scene scene--cake" id="scene-cake">
+  <h2 class="cake-title">Make a wish, my love 🕯️</h2>
+  <div class="cake" id="cake">
+    <div class="candles" id="candles"></div>
+    <div class="cake__top-frosting"></div>
+    <div class="cake__layer cake__layer--top"></div>
+    <div class="cake__layer cake__layer--bottom"></div>
+    <div class="cake__plate"></div>
+  </div>
+  <button class="wish-button" id="blow-button">Blow the candles 🌬️</button>
+  <p class="birthday-hint">tap each flame to blow it out 🌬️</p>
+</section>
+
+<!-- ═══ the letter · in flow, below the first viewport ═══ -->
+<div class="letter-flow" id="letter-flow">
+  <section class="letter">
+    <div class="letter__wax">💌</div>
+    <h2 class="letter__title" id="letter-title"></h2>
+    <div class="letter__flourish" aria-hidden="true">✦</div>
+    <div class="letter__lines" id="letter-lines"></div>
+    <p class="letter__signature" id="letter-signature"></p>
+    <div class="letter__flourish letter__flourish--end" aria-hidden="true">♡</div>
+    <p class="letter__ps">p.s. scroll back up whenever you miss me ✨</p>
+    <button class="replay-button" id="replay-button">Open ur gift 🌹</button>
+  </section>
+</div>
+<div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+  <div class="scroll-hint__mouse"><span class="scroll-hint__wheel"></span></div>
+  <p class="scroll-hint__text">psst… your letter is right below</p>
+</div>
+
+<button class="music-toggle" id="music-toggle" title="Toggle music"></button>
+
+<!-- ═══ scene 5 · the rose (opens from the letter's final button) ═══ -->
+<div class="rose-vignette"></div>
+<div class="rose-spotlight"></div>
+<div class="rose-ambient-light" id="rose-ambient-light"></div>
+
+<div class="rose-scene">
+  <div class="rose-wrapper" id="rose-wrapper">
+    <div class="rose-stem-group" id="rose-stem-group">
+      <div class="rose-stem" id="rose-stem">
+        <div class="rose-stem-highlight"></div>
+      </div>
+      <div class="rose-thorn rose-thorn-1"></div>
+      <div class="rose-thorn rose-thorn-2"></div>
+      <div class="rose-leaf rose-leaf--left" id="rose-leaf-left">
+        <div class="rose-leaf-vein"></div>
+      </div>
+      <div class="rose-leaf rose-leaf--right" id="rose-leaf-right">
+        <div class="rose-leaf-vein"></div>
+      </div>
+    </div>
+    <div class="rose-calyx" id="rose-calyx"></div>
+    <div class="rose-head" id="rose-head">
+      <div class="rose-glow"></div>
+      <div class="rose-glow-inner"></div>
+    </div>
+  </div>
+</div>
+
+<div class="rose-end-text" id="rose-end-text">
+  <p class="rose-tagline">A rose for my lily</p>
+  <span class="rose-emoji">🌹</span>
+</div>
+
+<div id="rose-falling-petals"></div>
+
+<!-- ═══ settings · tiny corner button ═══ -->
+<div class="settings-wrap" id="settings-wrap">
+  <button class="settings-fab" id="settings-fab" title="Settings" aria-haspopup="true" aria-expanded="false">⚙️</button>
+  <div class="settings-menu" id="settings-menu" aria-hidden="true">
+    <p class="settings-menu__title">Settings</p>
+
+    <div class="settings-row">
+      <span class="settings-row__text">
+        <span class="settings-row__label" id="perf-label">Better quality</span>
+        <span class="settings-row__sub">eases the visuals for weaker GPUs</span>
+      </span>
+      <button class="settings-switch" id="perf-switch" role="switch" aria-checked="false" title="Switch between quality and performance">
+        <span class="settings-switch__thumb"></span>
+      </button>
+    </div>
+
+    <div class="settings-row">
+      <span class="settings-row__text">
+        <span class="settings-row__label">Readable font</span>
+        <span class="settings-row__sub">swap cursive for plain readable text</span>
+      </span>
+      <button class="settings-switch" id="font-switch" role="switch" aria-checked="false" title="Turn the fancy font off or on">
+        <span class="settings-switch__thumb"></span>
+      </button>
+    </div>
+
+    <button class="settings-row" id="menu-music" title="Play or stop the background music">
+      <span class="settings-row__text">
+        <span class="settings-row__label" id="menu-music-label">Music: on</span>
+        <span class="settings-row__sub">same switch as the corner ♪ button</span>
+      </span>
+      <span class="settings-row__icon" id="menu-music-icon">🎵</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ✨ PERSONALIZE YOUR GIFT HERE ✨
+   Everything she reads, hears, or waits for lives in this one
+   object. Change a string, save, reload — done.
+   ═══════════════════════════════════════════════════════════ */
+const CONFIG = {
+  /* ─── who ─── */
+  name: "My bby",                 // reserved — drop it into any string below with ${CONFIG.name}
+
+  /* ─── scene 1 · landing ─── */
+  landing: {
+    greeting:   "🥹Hey bbg🥹",                    // the big glowing letters
+    teaser:     "I have smth special for u🥹🧸",  // subtitle under them
+    giftButton: "Tap to open ur gift",            // the pink button
+    hint:       "made with 💗 js for u",      // tiny cursive line below
+  },
+
+  /* ─── scene 2 · the glowing garden + countdown ─── */
+  bloom: {
+    countdownLabel: "Smth special is waiting for u…",
+    countdownFrom:  20,                           // seconds on the dial
+    countdownSkip:  "Take me now 💝",
+    bloomDelayMs:   6500,                         // pause after the flowers finish blooming
+  },
+
+  /* ─── scene 3 · the big greeting ─── */
+  greeting: {
+    title:    "💖Happy Birthday💖",
+    subtitle: "Today the whole universe celebrates u ✨💖🥹🧸",
+    hint:     "tap to continue ♡",
+  },
+
+  /* ─── scene 4 · the cake ─── */
+  cake: {
+    title:      "Make a wish, my love 🕯️",
+    age:        15,                               // number of candles drawn
+    blowButton: "Blow the candles 🌬️",
+    hint:       "tap each flame to blow it out 🌬️",
+  },
+
+  /* ─── scene 5 · the letter ─── */
+  letter: {
+    title: "A letter, js for my bby",
+    lines: [
+      "Happy bday, my favorite person in the whole world.",
+      "Ts moment last year was the first time I made u smth real from my heart and I can't believe it's been a year.",
+      "Ro for ur laugh that fixes my worst days,",
+      "for the way u make everything softer and brighter,",
+      "for the times u fight me like its the end of the world,",
+      "for the way u betrayed me like u r sooooo tufffffff,",
+      "for all the days u gave soul to my boring life,",
+      "and for simply being exactly who u r.",
+      "May ts new year of ur life be as beautiful as u make mine.",
+      "I love u. Today, tmr, and every bday after. 🎂❤️",
+    ],
+    signature:    "— 4ever urs 💘",
+    ps:           "p.s. scroll back up if u want ✨",
+    replayButton: "Open ur gift 🌹",
+    scrollHint:   "Lilo ur letter is right below",
+  },
+
+  /* ─── scene 6 · the rose ─── */
+  rose: {
+    tagline: "A rose for my lily",
+    emoji:   "🌹",
+  },
+
+  /* ─── effects — flip any of these to false to switch it off ─── */
+  effects: {
+    fireworks: true,   // celebration canvas on the greeting
+    balloons:  true,   // rising balloons on the cake scene
+    petals:    true,   // falling petals behind everything
+    stars:     true,   // twinkling star field
+  },
+
+  /* ─── music ─── */
+  music: {
+    startMuted: false, // true = she must tap ♪ before hearing a note
+    volume:     0.5,   // 0 → 1
+  },
+};
+
+/* pushes every CONFIG string into the matching element on load —
+   the HTML keeps its current text as a fallback, so nothing flashes wrong
+   if JS is slow. Safe to call twice. */
+function applyConfig() {
+  const set = (sel, text) => {
+    const el = document.querySelector(sel);
+    if (el != null && text != null) el.textContent = text;
+  };
+
+  /* scene 1 */
+  set(".scene--landing .hint",       CONFIG.landing.hint);
+
+  /* scene 2 */
+  set(".bloom-countdown__label",     CONFIG.bloom.countdownLabel);
+  set("#countdown-number",           CONFIG.bloom.countdownFrom);
+  set("#skip-button",                CONFIG.bloom.countdownSkip);
+
+  /* scene 3 */
+  set("#greeting-hint",              CONFIG.greeting.hint);
+
+  /* scene 4 */
+  set(".cake-title",                 CONFIG.cake.title);
+  set("#blow-button",                CONFIG.cake.blowButton);
+  set(".scene--cake .birthday-hint", CONFIG.cake.hint);
+
+  /* scene 5 */
+  set(".letter__ps",                 CONFIG.letter.ps);
+  set("#replay-button",              CONFIG.letter.replayButton);
+  set(".scroll-hint__text",          CONFIG.letter.scrollHint);
+
+  /* scene 6 */
+  set(".rose-tagline",               CONFIG.rose.tagline);
+  set(".rose-emoji",                 CONFIG.rose.emoji);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MusicBox — Happy Birthday, WebAudio, no files needed.
+
+   · Silent on page load — the loop only starts when the cake
+     scene appears, or when she manually taps the ♪ button.
+   · The mute button silences instantly: it kills every ringing
+     oscillator and snaps master gain to 0. No release tail.
+   ═══════════════════════════════════════════════════════════ */
+const MusicBox = (() => {
+  let ctx = null;
+  let master = null;
+  let loopTimer = null;
+  let playing = false;
+  const MASTER_VOLUME = CONFIG.music.volume;
+  const activeOscillators = new Set();
+
+  /* Happy Birthday in F major — faithful to the real song.
+     [midi, beats]; traditional 3/4 pickup: "hap-py" are eighths. */
+  const B = 0.42;
+  const N = {
+    C3: 48, F3: 53,
+    C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, Bb4: 70,
+    C5: 72, D5: 74, E5: 76, F5: 77, G5: 79, A5: 81,
+  };
+  const MELODY = [
+    [N.C4, .5], [N.C4, .5], [N.D4, 1], [N.C4, 1], [N.F4, 1], [N.E4, 2],
+    [N.C4, .5], [N.C4, .5], [N.D4, 1], [N.C4, 1], [N.G4, 1], [N.F4, 2],
+    [N.C4, .5], [N.C4, .5], [N.C5, 1], [N.A4, 1], [N.F4, 1], [N.G4, 1], [N.F4, 1],
+    [N.Bb4, .5], [N.Bb4, .5], [N.A4, 1], [N.F4, 1], [N.G4, 1], [N.F4, 2],
+  ];
+  const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  function ensureCtx() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = MASTER_VOLUME;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  /* music-box pluck: triangle fundamental + shimmering octave partials */
+  function pluck(freq, t, dur, vel = 1) {
+    const partials = [
+      { ratio: 1, type: "triangle", gain: 0.5 },
+      { ratio: 2, type: "sine",     gain: 0.18 },
+      { ratio: 3, type: "sine",     gain: 0.06 },
+    ];
+    const ring = Math.max(dur * 1.4, 0.9);
+    for (const p of partials) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = p.type;
+      osc.frequency.value = freq * p.ratio;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(p.gain * vel, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + ring);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(t);
+      osc.stop(t + ring + 0.05);
+      activeOscillators.add(osc);
+      osc.addEventListener("ended", () => activeOscillators.delete(osc));
+    }
+  }
+
+  /* one-shot sparkle for little moments (candle out, balloon pop…) */
+  function flourish() {
+    if (isMuted()) return;      // silent — no reason to schedule work
+    ensureCtx();
+    const t0 = ctx.currentTime + 0.02;
+    [N.C5, N.E5, N.G5, 84].forEach((m, i) => pluck(midiToFreq(m), t0 + i * 0.09, 0.4, 0.7));
+  }
+
+  /* hard-kill every scheduled or ringing oscillator */
+  function killAllNotes() {
+    for (const osc of activeOscillators) {
+      try { osc.stop(); } catch (_) {}
+      try { osc.disconnect(); } catch (_) {}
+    }
+    activeOscillators.clear();
+  }
+
+  function silenceMaster() {
+    if (!ctx || !master) return;
+    try {
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(0, ctx.currentTime);
+    } catch (_) {}
+  }
+
+  function restoreMaster() {
+    if (!ctx || !master) return;
+    try {
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(MASTER_VOLUME, ctx.currentTime);
+    } catch (_) {}
+  }
+
+  function playLoop() {
+    ensureCtx();
+    if (playing) return;
+    playing = true;
+    restoreMaster();
+    let start = ctx.currentTime + 0.25;
+    const LOOP_PAUSE = 1.6;
+
+    (function scheduleCycle() {
+      if (!playing) return;
+      let t = start;
+      for (const [midi, beats] of MELODY) {
+        pluck(midiToFreq(midi), t, beats * B, 1);
+        t += beats * B;
+      }
+      // soft bass under each phrase start
+      const bass = { 0: N.F3, 6: N.C3, 12: N.F3, 18: N.F3 };
+      let bt = start, i = 0;
+      for (const [, beats] of MELODY) {
+        if (bass[i] !== undefined) pluck(midiToFreq(bass[i]), bt, beats * B, 0.4);
+        bt += beats * B;
+        i++;
+      }
+      const total = MELODY.reduce((s, n) => s + n[1] * B, 0);
+      start += total + LOOP_PAUSE;
+      loopTimer = setTimeout(scheduleCycle, Math.max(0, (start - ctx.currentTime - 0.1) * 1000));
+    })();
+  }
+
+  function stopLoop() {
+    playing = false;
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+    silenceMaster();  // instant silence — no release tail
+    killAllNotes();   // and free the oscillators right away
+  }
+
+  const isMuted = () => {
+    const saved = localStorage.getItem("musicMuted");
+    return saved === null ? CONFIG.music.startMuted : saved === "1";
+  };
+
+  /* suspend / resume the whole AudioContext — used by the pause manager */
+  function suspend() {
+    if (ctx && ctx.state === "running") ctx.suspend();
+  }
+  function resume() {
+    if (isMuted()) return;                            // don't unmute by accident
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  }
+
+  /* ── the instant mute/play button ── */
+  function attachButton() {
+    const btn = document.getElementById("music-toggle");
+
+    // initial render — reflects saved state, but NEVER autoplays
+    render(isMuted());
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const muted = !isMuted();
+      localStorage.setItem("musicMuted", muted ? "1" : "0");
+      render(muted, /* userInitiated */ true);
+    });
+
+    function render(muted, userInitiated = false) {
+      btn.innerHTML = muted
+        ? '<span class="music-icon">🔇</span>'
+        : '<span class="music-icon">🎵</span><span class="music-bars"><i></i><i></i><i></i></span>';
+      btn.title = muted ? "Play music" : "Mute music";
+      btn.classList.toggle("muted", muted);
+
+      if (muted) {
+        stopLoop();
+      } else if (userInitiated) {
+        // only an actual tap turns music back on
+        playLoop();
+      }
+      document.dispatchEvent(new CustomEvent("musicchange", { detail: { muted } }));
+    }
+  }
+
+  return { ensureCtx, attachButton, playLoop, stopLoop, flourish, isMuted, suspend, resume };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Settings — the tiny ⚙ in the lower-left corner:
+   · quality ⇄ performance switch (performance trims GPU-heavy FX)
+   · readable-font switch (ditches the cursive font)
+   · music on/off — the exact same switch as the corner ♪ button
+   Every choice is remembered for next time.
+   ═══════════════════════════════════════════════════════════ */
+const Settings = (() => {
+  const KEY_PERF = "perfLite";
+  const KEY_FONT = "readableFont";
+
+  const fab = document.getElementById("settings-fab");
+  const menu = document.getElementById("settings-menu");
+  const perfSwitch = document.getElementById("perf-switch");
+  const perfLabel = document.getElementById("perf-label");
+  const fontSwitch = document.getElementById("font-switch");
+  const musicRow = document.getElementById("menu-music");
+  const musicLabel = document.getElementById("menu-music-label");
+  const musicIcon = document.getElementById("menu-music-icon");
+
+  const isOn = (key) => localStorage.getItem(key) === "1";
+
+  function render() {
+    const perf = isOn(KEY_PERF);
+    const font = isOn(KEY_FONT);
+    document.body.classList.toggle("perf-lite", perf);
+    document.body.classList.toggle("readable", font);
+
+    perfSwitch.classList.toggle("on", perf);
+    perfSwitch.setAttribute("aria-checked", String(perf));
+    perfLabel.textContent = perf ? "Better performance" : "Better quality";
+    perfSwitch.title = perf ? "Switch to better quality" : "Switch to better performance";
+
+    fontSwitch.classList.toggle("on", font);
+    fontSwitch.setAttribute("aria-checked", String(font));
+
+    const muted = MusicBox.isMuted();
+    musicLabel.textContent = muted ? "Music: off" : "Music: on";
+    musicIcon.textContent = muted ? "🔇" : "🎵";
+  }
+
+  function toggleMenu(force) {
+    const open = force !== undefined ? force : !menu.classList.contains("open");
+    menu.classList.toggle("open", open);
+    fab.classList.toggle("open", open);
+    fab.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-hidden", String(!open));
+  }
+
+  fab.addEventListener("click", (e) => { e.stopPropagation(); toggleMenu(); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#settings-wrap")) toggleMenu(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
+
+  perfSwitch.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const on = !isOn(KEY_PERF);
+    localStorage.setItem(KEY_PERF, on ? "1" : "0");
+    if (on) { fwRunning = false; FXLayer.clear(); } // stop the heavy FX right away
+    render();
+  });
+
+  fontSwitch.addEventListener("click", (e) => {
+    e.stopPropagation();
+    localStorage.setItem(KEY_FONT, isOn(KEY_FONT) ? "0" : "1");
+    render();
+  });
+
+  musicRow.addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.getElementById("music-toggle").click(); // same code path as the ♪ button
+  });
+
+  document.addEventListener("musicchange", render);
+
+  render();
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   FXLayer — one persistent canvas + one rAF loop = no flicker.
+   Clicks burst hearts; the cursor leaves a smooth sparkle trail.
+   ═══════════════════════════════════════════════════════════ */
+const FXLayer = (() => {
+  let cv, ctx;
+  const parts = [];
+  const HEART_COLORS = ["#ff6b9d", "#ff8fb1", "#ffd76e", "#fff", "#c084fc"];
+  const SPARK_COLORS = ["#ffe9a8", "#fff", "#ffd6e8"];
+  let raf = null;
+  let lastMove = { x: 0, y: 0, t: 0 };
+
+  function init() {
+    cv = document.createElement("canvas");
+    cv.id = "fx-layer";
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
+    document.body.appendChild(cv);
+    ctx = cv.getContext("2d");
+    resize();
+    addEventListener("resize", resize);
+  }
+
+  /* ⚡ perf: the loop only runs while there is something to draw.
+     It stops itself when the tab is hidden and restarts on the next
+     burst/trail — a hidden tab costs literally zero rAF work. */
+  function startLoop() {
+    if (raf == null) raf = requestAnimationFrame(loop);
+  }
+
+  function resize() {
+    if (!cv) return;
+    /* ⚡ perf: cap DPR at 2 — a DPR-3 phone would push 9× the pixels for soft
+       glowing particles that look identical. The transform keeps drawing
+       coordinates in CSS pixels, so nothing else needs to change. */
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr;
+    cv.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function loop() {
+    if (document.hidden) { raf = null; return; }
+    raf = requestAnimationFrame(loop);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += p.gravity;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      if (p.kind === "heart") drawHeart(p); else drawSpark(p);
+    }
+  }
+
+  function drawHeart(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = Math.min(1, p.life);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    const s = p.size / 2;
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(s, -s * 0.55, s * 2.2, s * 0.9, 0, s * 2);
+    ctx.bezierCurveTo(-s * 2.2, s * 0.9, -s, -s * 0.55, 0, s * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSpark(p) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, p.life);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, 7);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function burstHearts(x, y, n = 14, power = 5) {
+    if (document.body.classList.contains("perf-lite")) return;
+    if (document.body.classList.contains("rose-stage")) return; // rose moment: keep the GPU for the flower
+    if (!cv) init();
+    startLoop();
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 1 + Math.random() * power;
+      parts.push({
+        kind: "heart", x, y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2,
+        gravity: 0.11, size: 6 + Math.random() * 9,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.2,
+        color: HEART_COLORS[(Math.random() * HEART_COLORS.length) | 0],
+        life: 1, decay: 0.008 + Math.random() * 0.008,
+      });
+    }
+  }
+
+  /* spawn sparkles evenly between the previous and current cursor
+     position, throttled by distance — smooth, no gaps, no flicker */
+  function trail(x, y) {
+    if (document.body.classList.contains("perf-lite")) return;
+    if (document.body.classList.contains("rose-stage")) return; // rose moment: keep the GPU for the flower
+    if (!cv) init();
+    startLoop();
+    const now = performance.now();
+    if (!lastMove.t) { lastMove = { x, y, t: now }; return; }
+    const dx = x - lastMove.x, dy = y - lastMove.y;
+    const dist = Math.hypot(dx, dy);
+    const STEP = 20;
+    if (dist < STEP) return;
+    const steps = Math.min(4, Math.floor(dist / STEP));
+    for (let i = 1; i <= steps; i++) {
+      const px = lastMove.x + (dx * i) / (steps + 1);
+      const py = lastMove.y + (dy * i) / (steps + 1);
+      parts.push({
+        kind: "spark",
+        x: px + (Math.random() - 0.5) * 6,
+        y: py + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -0.3 - Math.random() * 0.6,
+        gravity: 0.008,
+        size: 2 + Math.random() * 2.2,
+        rot: 0, vr: 0,
+        color: SPARK_COLORS[(Math.random() * SPARK_COLORS.length) | 0],
+        life: 1, decay: 0.025 + Math.random() * 0.015,
+      });
+    }
+    lastMove = { x, y, t: now };
+  }
+
+  function clear() {
+    parts.length = 0;
+    if (ctx && cv) ctx.clearRect(0, 0, cv.width, cv.height);
+  }
+
+  return { burstHearts, trail, clear };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Fireworks
+   ═══════════════════════════════════════════════════════════ */
+const fwCanvas = document.getElementById("fireworks");
+const fwx = fwCanvas.getContext("2d");
+let rockets = [], sparks = [], fwRaf = null, fwRunning = false;
+
+/* ⚡ perf: same DPR cap as FXLayer — crisp enough for glowy sparks, 2.25× cheaper on DPR-3 screens */
+function sizeFw() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fwCanvas.width = innerWidth * dpr;
+  fwCanvas.height = innerHeight * dpr;
+  fwx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeFw();
+addEventListener("resize", sizeFw);
+
+const FW_COLORS = ["#ff6b9d", "#ffd76e", "#7dd3fc", "#c084fc", "#fff", "#ff8fb1"];
+
+function launchRocket() {
+  rockets.push({
+    x: innerWidth * (0.15 + Math.random() * 0.7),
+    y: innerHeight + 10,
+    vx: (Math.random() - 0.5) * 1.4,
+    vy: -(9 + Math.random() * 4),
+    targetY: innerHeight * (0.15 + Math.random() * 0.25),
+    color: FW_COLORS[(Math.random() * FW_COLORS.length) | 0],
+  });
+}
+
+function fwLoop() {
+  if (document.hidden) { fwRaf = null; return; } // ⚡ perf: hidden tab = zero canvas work
+  fwRaf = requestAnimationFrame(fwLoop);
+  fwx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+  if (fwRunning && Math.random() < 0.06) launchRocket();
+
+  rockets = rockets.filter((r) => r.y > r.targetY);
+  for (const r of rockets) {
+    r.x += r.vx; r.y += r.vy; r.vy += 0.06;
+    fwx.fillStyle = "#fff";
+    fwx.beginPath();
+    fwx.arc(r.x, r.y, 2, 0, 7);
+    fwx.fill();
+  }
+
+  sparks = sparks.filter((s) => s.life > 0);
+  for (const s of sparks) {
+    s.x += s.vx; s.y += s.vy;
+    s.vy += 0.045; s.vx *= 0.985; s.vy *= 0.985;
+    s.life -= s.decay;
+    fwx.globalAlpha = Math.max(0, s.life);
+    fwx.fillStyle = s.color;
+    fwx.beginPath();
+    fwx.arc(s.x, s.y, 2.2, 0, 7);
+    fwx.fill();
+  }
+  fwx.globalAlpha = 1;
+
+  if (!fwRunning && rockets.length === 0 && sparks.length === 0) {
+    cancelAnimationFrame(fwRaf);
+    fwRaf = null;
+    fwx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  }
+}
+
+function startFireworks() {
+  if (!CONFIG.effects.fireworks) return;                       // CONFIG: fireworks off
+  if (document.body.classList.contains("perf-lite")) return;   // perf mode: skip the heavy canvas
+  if (document.body.classList.contains("rose-stage")) return;  // rose moment: keep the GPU for the flower
+  fwRunning = true;
+  if (!fwRaf && !document.hidden) fwLoop();
+  for (let i = 0; i < 4; i++) setTimeout(launchRocket, i * 350);
+}
+
+/* ⚡ perf: restart the fireworks loop when the tab becomes visible again
+   (fwLoop exits while hidden; without this the sky would stay empty) */
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && fwRunning && !fwRaf &&
+      !document.body.classList.contains("rose-stage") &&
+      !document.body.classList.contains("perf-lite")) fwLoop();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   Little builders: stars, petals, candles, balloons
+   ═══════════════════════════════════════════════════════════ */
+function buildStars() {
+  if (!CONFIG.effects.stars) return;                     // CONFIG: stars off
+  const holder = document.getElementById("stars");
+  const STAR_COUNT = document.body.classList.contains("perf-lite") ? 45 : 90; // ⚡ perf mode: half the stars
+  for (let i = 0; i < STAR_COUNT; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--tw", 2 + Math.random() * 4 + "s");
+    s.style.animationDelay = Math.random() * 4 + "s";
+    const size = Math.random() < 0.2 ? 3 : 2;
+    s.style.width = s.style.height = size + "px";
+    holder.appendChild(s);
+  }
+}
+
+function startPetals() {
+  if (!CONFIG.effects.petals) return;                    // CONFIG: petals off
+  const holder = document.getElementById("petals");
+  const PETAL_COUNT = document.body.classList.contains("perf-lite") ? 10 : 22; // ⚡ perf mode: half the petals
+  for (let i = 0; i < PETAL_COUNT; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = 7 + Math.random() * 7 + "s";
+    p.style.animationDelay = Math.random() * 10 + "s";
+    const s = 8 + Math.random() * 10;
+    p.style.width = p.style.height = s + "px";
+    p.style.opacity = 0.5 + Math.random() * 0.5;
+    holder.appendChild(p);
+  }
+}
+
+function buildCandles() {
+  const wrap = document.getElementById("candles");
+  const count = Math.max(1, Math.min(24, CONFIG.cake.age || 5));
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement("div");
+    c.className = "candle";
+    c.innerHTML = '<div class="flame"></div>';
+    c.querySelector(".flame").addEventListener("click", (e) => {
+      e.stopPropagation();
+      blowOut(c, e);
+    });
+    wrap.appendChild(c);
+  }
+}
+
+const BALLOON_COLORS = [
+  ["#ff6b9d", "#c44569"], ["#ffd76e", "#d9a520"], ["#7dd3fc", "#2b8ec6"],
+  ["#c084fc", "#7c3aed"], ["#ff8fb1", "#e0517e"], ["#8ef0c7", "#2bab7c"],
+];
+const BALLOON_WORDS = ["♡", "✦", "HBD", "🎉", "💗", "★"];
+let balloonSpawner = null;
+
+function launchBalloons() {
+  if (!CONFIG.effects.balloons) return;                  // CONFIG: balloons off
+  const wrap = document.getElementById("balloons");
+  const make = () => {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    const [c1, c2] = BALLOON_COLORS[(Math.random() * BALLOON_COLORS.length) | 0];
+    b.style.setProperty("--c1", c1);
+    b.style.setProperty("--c2", c2);
+    b.style.left = 4 + Math.random() * 88 + "%";
+    b.style.animationDuration = 11 + Math.random() * 8 + "s";
+    b.style.setProperty("--sway", (Math.random() * 10 - 5) + "vw");
+    b.innerHTML = `<span>${BALLOON_WORDS[(Math.random() * BALLOON_WORDS.length) | 0]}</span>`;
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      FXLayer.burstHearts(e.clientX, e.clientY, 26, 7);
+      MusicBox.flourish();
+      b.classList.add("popped");
+      setTimeout(() => b.remove(), 450);
+    });
+    // removed only when it has fully risen past the top border (or popped)
+    b.addEventListener("animationend", () => b.remove());
+    wrap.appendChild(b);
+  };
+  for (let i = 0; i < 3; i++) setTimeout(make, i * 1200);
+  /* ⚡ perf: stop the spawner entirely while the tab is hidden,
+     and clear the interval for good once rose-stage takes over */
+  balloonSpawner = setInterval(() => {
+    if (document.hidden || document.body.classList.contains("rose-stage")) return;
+    make();
+  }, 3800);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Scenes & stages
+   ═══════════════════════════════════════════════════════════ */
+function showScene(id) {
+  document.querySelectorAll(".scene").forEach((s) => s.classList.toggle("active", s.id === id));
+}
+
+function blowOut(candle, e) {
+  if (candle.classList.contains("out")) return;
+  candle.classList.add("out");
+  if (e) {
+    FXLayer.burstHearts(e.clientX, e.clientY, 8, 3);
+    MusicBox.flourish();
+  }
+  const flames = [...document.querySelectorAll(".candle")];
+  if (flames.every((c) => c.classList.contains("out"))) allOut();
+}
+
+function blowAll() {
+  document.querySelectorAll(".candle:not(.out)").forEach((c, i) => {
+    setTimeout(() => blowOut(c), i * 160);
+  });
+}
+
+function allOut() {
+  document.getElementById("blow-button").disabled = true;
+  setTimeout(() => {
+    startFireworks();               // ← the CONFIG guard now lives inside startFireworks()
+    setTimeout(showLetter, 1400);
+  }, 700);
+}
+
+function showLetter() {
+  showScene("scene-none"); // fade out the cake
+  document.body.classList.add("letter-mode");
+  window.scrollTo(0, 0);
+
+  // the hint greets her for a moment, then leaves exactly when the
+  // letter itself scrolls into view — no blind timers
+  const hint = document.getElementById("scroll-hint");
+  setTimeout(() => {
+    hint.classList.add("hinting");
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        hint.classList.remove("hinting");
+        hint.classList.add("bye");
+        io.disconnect();
+      }
+    }, { threshold: 0.08 });
+    io.observe(document.querySelector(".letter"));
+  }, 1600);
+}
+
+/* each letter line fades in the moment it scrolls into view */
+const letterIo = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    setTimeout(() => entry.target.classList.add("shown"), 250);
+    letterIo.unobserve(entry.target);
+  }
+}, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+function typeLetterInit() {
+  const linesEl = document.getElementById("letter-lines");
+  CONFIG.letter.lines.forEach((text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    linesEl.appendChild(p);
+  });
+  // no more blind staggered timers — each line lights up as she reaches it
+  document.querySelectorAll(".letter__lines p").forEach((p) => letterIo.observe(p));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   The journey
+   ═══════════════════════════════════════════════════════════ */
+onload = () => {
+  /* 1 · push every CONFIG string into the page */
+  applyConfig();
+
+  /* 2 · build the big glowing greeting, letter by letter */
+  const greetingEl = document.getElementById("greetings");
+  [...CONFIG.landing.greeting].forEach((ch, i) => {
+    const span = document.createElement("span");
+    span.textContent = ch === " " ? "\u00A0" : ch;
+    span.style.animationDelay = `${i * 0.15}s`;
+    greetingEl.appendChild(span);
+  });
+
+  /* 3 · the rest — now reads from CONFIG too */
+  document.getElementById("teaser").textContent            = CONFIG.landing.teaser;
+  document.getElementById("gift-button-text").textContent  = CONFIG.landing.giftButton;
+  document.getElementById("birthday-title").textContent    = CONFIG.greeting.title;
+  document.getElementById("birthday-subtitle").textContent = CONFIG.greeting.subtitle;
+  document.getElementById("letter-title").textContent      = CONFIG.letter.title;
+  document.getElementById("letter-signature").textContent  = CONFIG.letter.signature;
+  letterIo.observe(document.getElementById("letter-signature"));
+
+  buildStars();
+  startPetals();
+  buildCandles();
+  typeLetterInit();
+
+  /* music button: present but only clickable from the cake onward */
+  MusicBox.attachButton();
+
+  /* cursor sparkle trail everywhere (smooth, distance-based) */
+  addEventListener("pointermove", (e) => FXLayer.trail(e.clientX, e.clientY));
+
+  /* hearts burst wherever she taps the night sky (buttons handle their own) */
+  addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, .balloon, .flame, .letter, .settings-menu")) return;
+    FXLayer.burstHearts(e.clientX, e.clientY, 12, 4.5);
+  });
+
+  /* ── 1 · landing: open the gift ── */
+  const center = document.getElementById("landing-center");
+  const giftScene = document.getElementById("gift-scene");
+  const giftBox = document.getElementById("gift-box");
+  let opened = false;
+
+  function openGift() {
+    if (opened) return;
+    opened = true;
+    center.classList.add("fly-away");
+    giftScene.classList.add("show");
+    setTimeout(() => giftBox.classList.add("opening"), 350);
+    setTimeout(() => {
+      FXLayer.burstHearts(innerWidth / 2, innerHeight / 2 + 20, 120, 9);
+      MusicBox.flourish();
+    }, 1150);
+    setTimeout(() => {
+      showScene("scene-bloom");
+      document.body.classList.remove("container"); // the garden awakens 🌷
+      giftScene.classList.remove("show");
+      setTimeout(startCountdown, CONFIG.bloom.bloomDelayMs); // countdown after the bloom
+    }, 2300);
+  }
+
+  document.getElementById("gift-button").addEventListener("click", openGift);
+  giftScene.addEventListener("click", openGift);
+
+  /* ── 2 · bloom: countdown to the surprise ── */
+  const countdownEl = document.getElementById("bloom-countdown");
+  const numberEl = document.getElementById("countdown-number");
+  let wentOn = false;
+
+  function startCountdown() {
+    if (wentOn) return;
+    countdownEl.classList.add("show");
+    let n = CONFIG.bloom.countdownFrom;
+    numberEl.textContent = n;
+    const tick = setInterval(() => {
+      if (document.hidden) return;    // ← don't burn down the surprise while she's away
+      n--;
+      if (n <= 0) { clearInterval(tick); goOn(); return; }
+      numberEl.textContent = n;
+      numberEl.classList.remove("pop");
+      void numberEl.offsetWidth;
+      numberEl.classList.add("pop");
+    }, 1000);
+  }
+
+  function goOn() {
+    if (wentOn) return;
+    wentOn = true;
+    countdownEl.classList.add("leaving");
+    setTimeout(() => {
+      showScene("scene-greeting");
+      startFireworks();               // ← CONFIG guard is inside now
+    }, 700);
+  }
+
+  document.getElementById("skip-button").addEventListener("click", goOn);
+
+  /* ── 3 · greeting → cake: music wakes up here ── */
+  document.getElementById("scene-greeting").addEventListener("click", () => {
+    showScene("scene-cake");
+    document.getElementById("music-toggle").classList.add("show");
+    // first user gesture was long ago; the click here is the gesture that
+    // unlocks audio, so start (or stay silent if she muted earlier)
+    if (!MusicBox.isMuted()) MusicBox.playLoop();
+    launchBalloons();
+  });
+
+  document.getElementById("blow-button").addEventListener("click", (e) => {
+    e.stopPropagation();
+    blowAll();
+  });
+
+  document.getElementById("replay-button").addEventListener("click", openRoseGift);
+
+  /* ═══════════════════════════════════════════════════════════
+     4 · the rose stage (merged from the old Rose/ page)
+     ═══════════════════════════════════════════════════════════ */
+  const ROSE_PETAL_LAYERS = [
+    { count: 4,  w: 24,  h: 46,  curl: 78,  delayBase: 0,    tz: 2,  cls: "rose-petal--bud" },
+    { count: 5,  w: 34,  h: 58,  curl: 65,  delayBase: 0.25, tz: 9,  cls: "rose-petal--core" },
+    { count: 6,  w: 46,  h: 72,  curl: 48,  delayBase: 0.55, tz: 18, cls: "rose-petal--inner" },
+    { count: 7,  w: 58,  h: 88,  curl: 22,  delayBase: 0.90, tz: 30, cls: "rose-petal--mid-inner" },
+    { count: 8,  w: 72,  h: 104, curl: -5,  delayBase: 1.30, tz: 44, cls: "rose-petal--mid" },
+    { count: 9,  w: 86,  h: 118, curl: -25, delayBase: 1.75, tz: 60, cls: "rose-petal--outer" },
+    { count: 10, w: 98,  h: 130, curl: -48, delayBase: 2.25, tz: 76, cls: "rose-petal--blush" },
+  ];
+  const ROSE_SEPALS_COUNT = 5;
+  const ROSE_FALLING_COLORS = [
+    ["#9a001d", "#3d0008"],
+    ["#850018", "#2b0005"],
+    ["#ad0022", "#480008"],
+    ["#bf0028", "#52000c"],
+  ];
+
+  const roseStem = document.getElementById("rose-stem");
+  const roseCalyx = document.getElementById("rose-calyx");
+  const roseHead = document.getElementById("rose-head");
+  const roseStemGroup = document.getElementById("rose-stem-group");
+  const roseLeafLeft = document.getElementById("rose-leaf-left");
+  const roseLeafRight = document.getElementById("rose-leaf-right");
+  const roseEndText = document.getElementById("rose-end-text");
+  const roseFallingEl = document.getElementById("rose-falling-petals");
+  const roseAmbient = document.getElementById("rose-ambient-light");
+
+  let roseStarted = false;
+  let rosePetalInterval = null;
+
+  function roseDelay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function buildRoseSepals() {
+    const step = 360 / ROSE_SEPALS_COUNT;
+    for (let i = 0; i < ROSE_SEPALS_COUNT; i++) {
+      const sepal = document.createElement("div");
+      sepal.className = "rose-sepal";
+      const angle = i * step + (Math.random() - 0.5) * 5;
+      const delay = 0.3 + i * 0.06;
+      const curl = 18 + Math.random() * 8;
+      sepal.style.setProperty("--sepal-angle", `${angle}deg`);
+      sepal.style.setProperty("--sepal-curl", `${curl}deg`);
+      sepal.style.setProperty("--sepal-delay", `${delay}s`);
+      roseCalyx.appendChild(sepal);
+    }
+  }
+
+  function buildRosePetals() {
+    /* ⚡ perf: on small screens skip the outermost (largest) petal layer —
+       invisible difference at that size, ~10 fewer 3D-composited elements */
+    const layers = innerWidth < 480 ? ROSE_PETAL_LAYERS.slice(0, -1) : ROSE_PETAL_LAYERS;
+    layers.forEach((layer, li) => {
+      const angleStep = 360 / layer.count;
+      const layerOffset = li * 24 + (Math.random() - 0.5) * 8;
+      for (let i = 0; i < layer.count; i++) {
+        const petal = document.createElement("div");
+        petal.className = `rose-petal ${layer.cls}`;
+        const angle = layerOffset + i * angleStep + (Math.random() - 0.5) * 5;
+        const delay = layer.delayBase + i * 0.05;
+        const curlJitter = (Math.random() - 0.5) * 6;
+        const scaleJitter = 0.94 + Math.random() * 0.12;
+        const bloomDur = 2.1 + Math.random() * 0.4;
+        petal.style.width = `${layer.w}px`;
+        petal.style.height = `${layer.h}px`;
+        petal.style.setProperty("--angle", `${angle}deg`);
+        petal.style.setProperty("--curl", `${layer.curl + curlJitter}deg`);
+        petal.style.setProperty("--scale", scaleJitter);
+        petal.style.setProperty("--delay", `${delay}s`);
+        petal.style.setProperty("--tz", `${layer.tz}px`);
+        petal.style.setProperty("--bloom-dur", `${bloomDur}s`);
+        roseHead.appendChild(petal);
+      }
+    });
+  }
+
+  function growRoseStem() {
+    return new Promise((resolve) => {
+      roseStem.classList.add("grow");
+      roseStemGroup.classList.add("grown"); // thorns fade in with the stem
+      setTimeout(() => roseLeafLeft.classList.add("visible"), 800);
+      setTimeout(() => roseLeafRight.classList.add("visible"), 1100);
+      setTimeout(resolve, 2200);
+    });
+  }
+
+  function bloomRose() {
+    roseCalyx.classList.add("visible");
+    roseAmbient.classList.add("visible");
+    roseHead.classList.add("blooming");
+  }
+
+  function spawnRoseFallingPetal() {
+    if (roseFallingEl.childElementCount > 10) return;
+    const petal = document.createElement("div");
+    petal.className = "rose-falling-petal";
+    const w = 10 + Math.random() * 12;
+    const h = w * (1.25 + Math.random() * 0.15);
+    const x = 20 + Math.random() * 60;
+    const y = 3 + Math.random() * 10;
+    const dur = 5.5 + Math.random() * 3.5;
+    const delay = Math.random() * 0.6;
+    const colors = ROSE_FALLING_COLORS[Math.floor(Math.random() * ROSE_FALLING_COLORS.length)];
+    const sign = () => (Math.random() > 0.5 ? 1 : -1);
+    const s1 = sign() * (15 + Math.random() * 25);
+    const s2 = sign() * (10 + Math.random() * 20);
+    const s3 = sign() * (20 + Math.random() * 30);
+    const s4 = sign() * (10 + Math.random() * 15);
+    petal.style.left = `${x}vw`;
+    petal.style.top = `${y}vh`;
+    petal.style.setProperty("--fp-w", `${w}px`);
+    petal.style.setProperty("--fp-h", `${h}px`);
+    petal.style.setProperty("--fp-c1", colors[0]);
+    petal.style.setProperty("--fp-c2", colors[1]);
+    petal.style.setProperty("--f-dur", `${dur}s`);
+    petal.style.setProperty("--f-delay", `${delay}s`);
+    petal.style.setProperty("--s1", `${s1}px`);
+    petal.style.setProperty("--s2", `${s2}px`);
+    petal.style.setProperty("--s3", `${s3}px`);
+    petal.style.setProperty("--s4", `${s4}px`);
+    roseFallingEl.appendChild(petal);
+    setTimeout(() => { if (petal.parentNode) petal.remove(); }, (dur + delay) * 1000 + 300);
+  }
+
+  function startRoseFallingPetals() {
+    for (let i = 0; i < 3; i++) setTimeout(spawnRoseFallingPetal, i * 300);
+    rosePetalInterval = setInterval(spawnRoseFallingPetal, 2200);
+  }
+
+  async function openRoseGift() {
+    if (roseStarted) return;
+    roseStarted = true;
+
+    /* free every background effect — the rose is the whole show now */
+    document.body.classList.add("rose-stage");
+    FXLayer.clear();
+    fwRunning = false; // stops the fireworks rAF loop for good
+    if (balloonSpawner) { clearInterval(balloonSpawner); balloonSpawner = null; }
+    document.querySelectorAll(".balloon").forEach((b) => b.remove());
+
+    buildRoseSepals();
+    buildRosePetals();
+
+    window.scrollTo(0, 0);
+
+    MusicBox.playLoop();
+
+    await roseDelay(600); // let the stage fade in smoothly
+    await growRoseStem();
+    await roseDelay(100);
+    bloomRose();
+
+    setTimeout(() => document.getElementById("rose-wrapper").classList.add("rotating"), 2600);
+    setTimeout(startRoseFallingPetals, 3400);
+    setTimeout(() => roseEndText.classList.add("visible"), 4600);
+  }
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The One And Only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #8a2be2;
+        --primary-light: #9d4edd;
+        --secondary: #ff6b9d;
+        --accent: #ffd166;
+        --dark: #0f0a1e;
+        --dark-light: #1a142d;
+        --gray: #2d2442;
+        --light: #f5f0ff;
+        --shadow: rgba(138, 43, 226, 0.2);
+
+        /* Theme variables - default purple theme */
+        --theme-primary: #8a2be2;
+        --theme-primary-light: #9d4edd;
+        --theme-secondary: #ff6b9d;
+        --theme-accent: #ffd166;
+        --theme-dark: #0f0a1e;
+        --theme-dark-light: #1a142d;
+        --theme-gray: #2d2442;
+        --theme-light: #f5f0ff;
+        --theme-shadow: rgba(138, 43, 226, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--theme-dark);
+        color: var(--theme-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 0;
+        background-color: rgba(15, 10, 30, 0.9);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        transition: background-color 0.5s ease;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: "Dancing Script", cursive;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--theme-primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+
+      .logo i {
+        color: var(--theme-secondary);
+        margin-right: 8px;
+        transition: color 0.5s ease;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        color: var(--theme-light);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--theme-secondary);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--theme-secondary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* Theme Toggle Button */
+      .theme-toggle {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-secondary)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 15px var(--theme-shadow);
+        z-index: 999;
+        transition: all 0.3s ease;
+        border: none;
+        color: white;
+        font-size: 24px;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 8px 25px var(--theme-shadow);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 30% 20%,
+            var(--theme-primary) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            var(--theme-secondary) 0%,
+            transparent 50%
+          );
+        opacity: 0.2;
+        z-index: -1;
+      }
+
+      .hero-content {
+        text-align: center;
+        max-width: 800px;
+        padding: 40px;
+        background: rgba(26, 20, 45, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--theme-gray);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .hero-content::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 107, 157, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        z-index: -1;
+        animation: shine 8s infinite linear;
+      }
+
+      @keyframes shine {
+        0% {
+          transform: rotate(45deg) translateX(-100%);
+        }
+        100% {
+          transform: rotate(45deg) translateX(100%);
+        }
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-secondary)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+      }
+
+      .hero h1 span {
+        font-family: "Dancing Script", cursive;
+        color: var(--theme-accent);
+        -webkit-text-fill-color: var(--theme-accent);
+      }
+
+      .hero p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        color: #d0c5e8;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .highlight-btn {
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-secondary)
+        );
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px var(--theme-shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .highlight-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px var(--theme-shadow);
+      }
+
+      .highlight-btn:active {
+        transform: translateY(0);
+      }
+
+      .highlight-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.7s ease;
+      }
+
+      .highlight-btn:hover::after {
+        left: 100%;
+      }
+
+      /* Inside Jokes Section */
+      .jokes-section {
+        padding: 100px 0;
+        background-color: var(--theme-dark-light);
+        transition: background-color 0.5s ease;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+        color: var(--theme-light);
+      }
+
+      .section-title p {
+        color: #b8a9d9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .jokes-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .joke-card {
+        background-color: var(--theme-gray);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+      }
+
+      .joke-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--theme-primary);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .joke-icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+        color: var(--theme-accent);
+      }
+
+      .joke-card h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: var(--theme-secondary);
+      }
+
+      .joke-card p {
+        color: #d0c5e8;
+      }
+
+      /* Friendship Level Up Game Section */
+      .game-section {
+        padding: 100px 0;
+        background-color: var(--theme-dark-light);
+        transition: background-color 0.5s ease;
+      }
+
+      /* XP Progress Bar */
+      .xp-container {
+        background-color: var(--theme-gray);
+        border-radius: 15px;
+        padding: 40px;
+        margin-bottom: 60px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--theme-primary-light);
+        position: relative;
+      }
+
+      .xp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .xp-header h3 {
+        font-size: 24px;
+        color: var(--theme-accent);
+      }
+
+      .xp-stats {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .current-xp {
+        color: var(--theme-secondary);
+      }
+
+      .max-xp {
+        color: #b8a9d9;
+      }
+
+      .progress-container {
+        width: 100%;
+        height: 30px;
+        background-color: var(--theme-dark);
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-secondary)
+        );
+        border-radius: 15px;
+        width: 67.32%; /* 673,202 / 1,000,000 = 67.32% */
+        position: relative;
+        overflow: hidden;
+        transition: width 1.5s ease-in-out;
+      }
+
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        animation: progressShine 2s infinite linear;
+      }
+
+      @keyframes progressShine {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .progress-text {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--theme-light);
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+      }
+
+      /* XP Boost Button */
+      .xp-boost-container {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .xp-boost-btn {
+        background: linear-gradient(90deg, var(--theme-accent), #ff9e6d);
+        color: var(--theme-dark);
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 209, 102, 0.3);
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .xp-boost-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 209, 102, 0.4);
+      }
+
+      .xp-boost-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+
+      .xp-boost-count {
+        font-size: 14px;
+        color: var(--theme-dark);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 2px 10px;
+        border-radius: 20px;
+        margin-left: 10px;
+      }
+
+      /* XP Boost Effect */
+      .xp-boost-effect {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--theme-accent);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 100;
+        animation: xpBoost 1s ease-out forwards;
+      }
+
+      @keyframes xpBoost {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--tx), var(--ty)) scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* Achievements Grid */
+      .achievements-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+      }
+
+      .badge {
+        background-color: var(--theme-gray);
+        border-radius: 15px;
+        padding: 20px 15px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+        filter: blur(5px);
+        opacity: 0.8;
+        cursor: default;
+      }
+
+      .badge.faded {
+        filter: blur(0);
+        opacity: 1;
+        cursor: grab;
+      }
+
+      .badge.achieved.faded {
+        border-color: var(--theme-accent);
+        box-shadow: 0 5px 15px rgba(255, 209, 102, 0.2);
+      }
+
+      .badge.locked {
+        opacity: 0.7;
+        filter: grayscale(0.7) blur(5px);
+      }
+
+      .badge.locked.faded {
+        filter: grayscale(0.7) blur(0);
+      }
+
+      .badge:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .badge.achieved.faded:hover {
+        box-shadow: 0 10px 20px rgba(255, 209, 102, 0.4);
+      }
+
+      .badge.dragging {
+        cursor: grabbing !important;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6) !important;
+        z-index: 9999 !important;
+        transform: scale(1.02) !important;
+      }
+
+      .badge-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .badge.achieved.faded .badge-icon {
+        color: var(--theme-accent);
+      }
+
+      .badge.locked .badge-icon {
+        color: #8a7aa9;
+      }
+
+      .badge-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--theme-light);
+        line-height: 1.3;
+      }
+
+      .badge.achieved.faded .badge-title {
+        color: var(--theme-accent);
+      }
+
+      .badge-status {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 20px;
+        display: inline-block;
+      }
+
+      .achieved.faded .badge-status {
+        background-color: rgba(76, 175, 80, 0.2);
+        color: #4caf50;
+      }
+
+      .locked .badge-status {
+        background-color: rgba(158, 158, 158, 0.2);
+        color: #9e9e9e;
+      }
+
+      .lock-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 10, 30, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: var(--theme-secondary);
+        border-radius: 15px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .badge.locked:hover .lock-overlay {
+        opacity: 1;
+      }
+
+      /* Future Message Section */
+      .future-message-section {
+        padding: 80px 0;
+        background-color: var(--theme-dark);
+        text-align: center;
+        transition: background-color 0.5s ease;
+      }
+
+      .future-message {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        background: var(--theme-gray);
+        border-radius: 20px;
+        border: 2px dashed var(--theme-primary);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .future-message.locked {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .future-message.unlocked {
+        filter: blur(0);
+        opacity: 1;
+        border: 2px solid var(--theme-accent);
+        animation: unlockPulse 2s ease-in-out;
+      }
+
+      @keyframes unlockPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(255, 209, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 209, 102, 0);
+        }
+      }
+
+      .future-message h3 {
+        font-size: 28px;
+        color: var(--theme-secondary);
+        margin-bottom: 20px;
+      }
+
+      .future-message p {
+        font-size: 20px;
+        color: var(--theme-light);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      .lock-icon {
+        font-size: 50px;
+        color: var(--theme-accent);
+        margin-bottom: 20px;
+        animation: lockShake 2s infinite;
+      }
+
+      @keyframes lockShake {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: rotate(-5deg);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: rotate(5deg);
+        }
+      }
+
+      .unlock-date {
+        font-size: 14px;
+        color: #8a7aa9;
+        margin-top: 15px;
+        font-style: italic;
+      }
+
+      /* Memories Timeline */
+      .timeline-section {
+        padding: 100px 0;
+        background-color: var(--theme-dark-light);
+        transition: background-color 0.5s ease;
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background-color: var(--theme-primary);
+        border-radius: 10px;
+      }
+
+      .timeline-item {
+        margin-bottom: 50px;
+        position: relative;
+        width: 50%;
+        padding-right: 40px;
+      }
+
+      .timeline-item:nth-child(even) {
+        margin-left: 50%;
+        padding-right: 0;
+        padding-left: 40px;
+      }
+
+      .timeline-content {
+        background-color: var(--theme-gray);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        position: relative;
+        cursor: grab;
+        user-select: none;
+      }
+
+      .timeline-content:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .timeline-content.future-card {
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--theme-primary-light),
+          var(--theme-dark-light)
+        );
+        border: 2px dashed var(--theme-accent);
+        cursor: not-allowed;
+      }
+
+      .timeline-content.dragging {
+        cursor: grabbing !important;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6) !important;
+        z-index: 9999 !important;
+        transform: scale(1.02) !important;
+      }
+
+      .timeline-content::after {
+        content: "";
+        position: absolute;
+        top: 30px;
+        right: -10px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid var(--theme-gray);
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content::after {
+        right: auto;
+        left: -10px;
+        border-left: 0;
+        border-right: 10px solid var(--theme-gray);
+      }
+
+      .timeline-dot {
+        position: absolute;
+        top: 30px;
+        right: -12px;
+        width: 20px;
+        height: 20px;
+        background-color: var(--theme-secondary);
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .timeline-item:nth-child(even) .timeline-dot {
+        right: auto;
+        left: -12px;
+      }
+
+      .timeline-date {
+        font-weight: 600;
+        color: var(--theme-accent);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .version-tag {
+        font-size: 12px;
+        background: rgba(138, 43, 226, 0.2);
+        color: var(--theme-primary-light);
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-family: monospace;
+      }
+
+      .timeline-content h3 {
+        color: var(--theme-light);
+        margin-bottom: 10px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 60px 0 30px;
+        text-align: center;
+        background-color: var(--theme-dark);
+        transition: background-color 0.5s ease;
+      }
+
+      .footer-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .footer-logo {
+        font-family: "Dancing Script", cursive;
+        font-size: 36px;
+        color: var(--theme-primary);
+        margin-bottom: 20px;
+      }
+
+      .footer-text {
+        color: #b8a9d9;
+        margin-bottom: 30px;
+      }
+
+      .heart {
+        color: var(--theme-secondary);
+        animation: heartbeat 1.5s infinite;
+        display: inline-block;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        5% {
+          transform: scale(1.2);
+        }
+        10% {
+          transform: scale(1.1);
+        }
+        15% {
+          transform: scale(1.3);
+        }
+        50% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .copyright {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid var(--theme-gray);
+        color: #8a7aa9;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+
+      .copyright:hover {
+        color: var(--theme-secondary);
+        transform: scale(1.02);
+      }
+
+      /* Mobile Warning Modal */
+      .mobile-warning-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          #0f0a1e 0%,
+          #1a142d 50%,
+          #2d2442 100%
+        );
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow: auto;
+      }
+
+      .mobile-warning-modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: rgba(26, 20, 45, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+        border: 2px solid var(--theme-primary);
+        position: absolute;
+        top: 0px;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .modal-content::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 107, 157, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shine 8s infinite linear;
+        z-index: -1;
+      }
+
+      .modal-title {
+        font-size: 28px;
+        color: var(--theme-primary);
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+      }
+
+      .modal-message {
+        color: #d0c5e8;
+        margin-bottom: 30px;
+        font-size: 18px;
+        line-height: 1.6;
+        font-style: italic;
+      }
+
+      .modal-cyberpunk {
+        font-family: "Poppins", monospace;
+        color: #00ff88;
+        text-shadow: 0 0 10px #00ff88;
+        margin: 15px 0;
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+
+      .music-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin: 25px 0;
+        color: #d0c5e9;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #2d2442;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: var(--theme-primary);
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--theme-primary-light);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+        background-color: var(--theme-accent);
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+
+      .modal-btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex: 1;
+        max-width: 200px;
+      }
+
+      .modal-btn.idgaf {
+        background: linear-gradient(90deg, #ff6b9d, #ff9e6d);
+        color: white;
+      }
+
+      .modal-btn.ok {
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-primary-light)
+        );
+        color: white;
+      }
+
+      .modal-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-btn.foff {
+        background: linear-gradient(90deg, #ff0000, #ff6b6b);
+        color: white;
+      }
+
+      /* Error Toast */
+      .error-toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(90deg, #ff6b6b, #ff0000);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        z-index: 10000;
+        transform: translateX(150%);
+        transition: transform 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 300px;
+      }
+
+      .error-toast.show {
+        transform: translateX(0);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 40px;
+        }
+
+        .timeline::before {
+          left: 30px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-right: 0;
+          padding-left: 70px;
+        }
+
+        .timeline-item:nth-child(even) {
+          margin-left: 0;
+          padding-left: 70px;
+        }
+
+        .timeline-dot {
+          left: 20px;
+          right: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+          left: 20px;
+        }
+
+        .timeline-content::after {
+          display: none;
+        }
+
+        .achievements-container {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background-color: var(--theme-dark-light);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          transform: translateY(-100%);
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links.active {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .nav-links li {
+          margin: 15px 0;
+        }
+
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .section-title h2 {
+          font-size: 28px;
+        }
+
+        .xp-container {
+          padding: 25px;
+        }
+
+        .achievements-container {
+          grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        }
+      }
+
+      @media (max-width: 480px) {
+        .achievements-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .xp-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .modal-content {
+          padding: 30px 20px;
+        }
+
+        .modal-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .modal-btn {
+          max-width: 100%;
+          width: 100%;
+        }
+      }
+
+      /* Optimizations */
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Performance: Reduce repaints on fixed elements */
+      header,
+      .hero-content {
+        will-change: transform;
+      }
+
+      /* Music Toggle Button */
+      .music-toggle-btn {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          90deg,
+          var(--theme-primary),
+          var(--theme-primary-light)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 15px var(--theme-shadow);
+        z-index: 999;
+        transition: all 0.3s ease;
+        border: none;
+        color: white;
+        font-size: 24px;
+      }
+
+      .music-toggle-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px var(--theme-shadow);
+      }
+
+      .music-toggle-btn.playing {
+        background: linear-gradient(
+          90deg,
+          var(--theme-accent),
+          var(--theme-secondary)
+        );
+      }
+
+      .music-toggle-btn.muted {
+        background: linear-gradient(90deg, var(--theme-gray), #8a7aa9);
+        opacity: 0.7;
+      }
+
+      /* Add a subtle pulse animation to indicate draggability */
+      @keyframes pulseHint {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.01);
+        }
+      }
+
+      .timeline-content:not(.future-card) {
+        animation: pulseHint 2s ease-in-out infinite;
+        animation-delay: 2s;
+      }
+
+      .badge.achieved.faded {
+        animation: pulseHint 2s ease-in-out infinite;
+        animation-delay: 3s;
+      }
+
+      .timeline-content.dragging,
+      .badge.dragging {
+        animation: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Mobile Warning Modal -->
+    <div class="mobile-warning-modal" id="mobileWarningModal">
+      <div class="modal-content">
+        <h2 class="modal-title">SYSTEM NOTIFICATION</h2>
+        <p class="modal-message">
+          In the neon-lit corridors of the digital realm, where pixels breathe
+          and code whispers secrets... This experience yearns for the vast
+          canvas of larger screens.
+        </p>
+        <div class="modal-cyberpunk">
+          [01010011 01000011 01010010 01000101 01000101 01001110 00100000
+          01010111 01001001 01000100 01010100 01001000 00100000 01001001
+          01001110 01010011 01010101 01000110 01000110 01001001 01000011
+          01001001 01000101 01001110 01010100]
+        </div>
+        <p class="modal-message">
+          The symphony of our connection deserves the grand stage of desktop
+          vistas, where every detail can dance in high resolution.
+        </p>
+
+        <div class="music-toggle">
+          <span>Background Music:</span>
+          <label class="switch">
+            <input type="checkbox" id="musicToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="modal-buttons">
+          <button class="modal-btn idgaf" id="idgafBtn">idgaf</button>
+          <button class="modal-btn ok" id="okBtn">Ok daddy imma use pc</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo" id="logo">
+            <i class="fas fa-heart"></i> BBG
+          </a>
+
+          <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#jokes">Shits</a></li>
+            <li><a href="#game">Level Up</a></li>
+            <li><a href="#memories">Memories</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>1 Year of <span>Friendship</span></h1>
+          <p>
+            To my FACKBPT (Fun Amazing Cute Kid BBG Precious Tight) tWIN, who's
+            been with me through all the lampoooo moments. This past year has
+            been absolutely UBA level amazing!
+          </p>
+          <button class="highlight-btn" id="surprise-btn">
+            Click for a Surprise!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside Jokes Section -->
+    <section class="jokes-section" id="jokes">
+      <div class="container">
+        <div class="section-title">
+          <h2>Shits Sections</h2>
+          <p>The only shits i could't forget</p>
+        </div>
+
+        <div class="jokes-container">
+          <div class="joke-card">
+            <div class="joke-icon">
+              <i class="fas fa-laugh-squint"></i>
+            </div>
+            <h3>Lampoooo</h3>
+            <p>Smts it deserves extra O's.</p>
+          </div>
+
+          <div class="joke-card">
+            <div class="joke-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>FACKBPT</h3>
+            <p>
+              Fun Amazing Cute Kid BBG Precious Tight - The ultimate compliment
+              for my awesome tWIN!
+            </p>
+          </div>
+
+          <div class="joke-card">
+            <div class="joke-icon">
+              <i class="fas fa-face-meh"></i>
+            </div>
+            <h3>Btuh</h3>
+            <p>😐</p>
+          </div>
+
+          <div class="joke-card">
+            <div class="joke-icon">
+              <i class="fas fa-crown"></i>
+            </div>
+            <h3>UBA</h3>
+            <p>United Babies of Asia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friendship Level Up Game Section -->
+    <section class="game-section" id="game">
+      <div class="container">
+        <div class="section-title">
+          <h2>Friendship Level Up</h2>
+          <p>Emotional Damage Survived</p>
+        </div>
+
+        <!-- XP Progress Section -->
+        <div class="xp-container">
+          <div class="xp-header">
+            <h3>Friendship XP</h3>
+            <div class="xp-stats">
+              <span class="current-xp" id="currentXP">673,202</span> /
+              <span class="max-xp">1,000,000 XP</span>
+            </div>
+          </div>
+          <div class="progress-container">
+            <div class="progress-fill" id="xp-progress">
+              <div class="progress-text">67.32%</div>
+            </div>
+          </div>
+
+          <!-- XP Boost Button -->
+          <div class="xp-boost-container">
+            <button class="xp-boost-btn" id="xpBoostBtn">
+              <i class="fas fa-bolt"></i>
+              Boost XP
+              <span class="xp-boost-count" id="xpBoostCount">0</span>
+            </button>
+            <p style="margin-top: 10px; color: #b8a9d9; font-size: 14px">
+              <i class="fas fa-info-circle" style="margin-right: 5px"></i>
+              Each boost adds 1 XP. Every 5 boosts remove blur from one
+              achievement!
+            </p>
+          </div>
+
+          <p style="text-align: center; margin-top: 15px; color: #b8a9d9">
+            <i
+              class="fas fa-fire"
+              style="color: var(--theme-secondary); margin-right: 5px"
+            ></i>
+            We're on fire! Only 326,798 XP to reach maximum friendship level!
+          </p>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="section-title" style="margin-bottom: 40px">
+          <h3>Achievements Unlocked</h3>
+          <p>Moments That Somehow Turned Into History</p>
+        </div>
+
+        <div class="achievements-container" id="achievements-grid">
+          <!-- Achievements will be generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Message Section -->
+    <section class="future-message-section">
+      <div class="container">
+        <div class="future-message locked" id="futureMessage">
+          <div class="lock-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3>Future Message Locked</h3>
+          <p>This message will unlock on 2027-05-14</p>
+          <div class="unlock-date">
+            Available in <span id="unlockCountdown">...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories Timeline -->
+    <section class="timeline-section" id="memories">
+      <div class="container">
+        <div class="section-title">
+          <h2>Timeline</h2>
+          <p>A year of amazing memories with my FACKBPT tWIN</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">
+                One Year Ago
+                <span class="version-tag">v1.0 – The Beginning</span>
+              </div>
+              <h3>The Beginning</h3>
+              <p>"It all began with chitchat. Thank ur god🤏🏼 ╰(*°▽°*)╯"</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">
+                A few months later
+                <span class="version-tag">v1.1 – Lampo Era</span>
+              </div>
+              <h3>Lampo is Born</h3>
+              <p>
+                One of the most iconic inventions I've ever made in my whole
+                life.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">
+                7 Months Ago - 2025/10/24
+                <span class="version-tag">v1.2 – FACKBPT Era</span>
+              </div>
+              <h3>FACKBPT Era</h3>
+              <p>
+                You became my official FACKBPT tWIN - Fun, Amazing, Cute, Kid,
+                BBG, Precious, and Tight all wrapped in one!
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">
+                6 Months Ago - 2025/11/03
+                <span class="version-tag">v1.3 – UBA Formation</span>
+              </div>
+              <h3>UBA Formation</h3>
+              <p>
+                The creation of United Babies of Asia, cementing our iconic
+                friendship!
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">
+                <span>Today</span>
+                <span class="version-tag">v2.0 – Stable but Unhinged</span>
+              </div>
+              <h3>1 Year Anniversary</h3>
+              <p>
+                Celebrating 365 days of laughter, fights, sticker spams, and
+                unforgettable memories. Here's to many more!
+              </p>
+            </div>
+          </div>
+
+          <!-- Future Timeline Cards -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content future-card">
+              <div class="timeline-date">
+                Future
+                <span class="version-tag">v3.0 – Beyond</span>
+              </div>
+              <h3>2 Years Anniversary</h3>
+              <!-- No description - just the centered title -->
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content future-card">
+              <div class="timeline-date">
+                Distant Future
+                <span class="version-tag">v10.0 – Legacy</span>
+              </div>
+              <h3>50 Years Anniversary</h3>
+              <!-- No description - just the centered title -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">BBG Forever</div>
+          <p class="footer-text">
+            To my FACKBPT BBG, thank you for a year of lampoooo moments, and
+            being the best part of my UBA squad. Here's to many more years of
+            friendship!
+          </p>
+          <p class="footer-text">
+            Made with <span class="heart">❤</span> for the coolest BBG ever
+          </p>
+          <div class="copyright" id="copyright">
+            &copy; 2026-2027 United Babies of Asia. All loves reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-palette"></i>
+    </button>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle-btn playing" id="musicToggleBtn">
+      <i class="fas fa-music"></i>
+    </button>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="errorToast">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span id="errorMessage"
+        >Cannot boost more! All achievements are already clear!</span
+      >
+    </div>
+
+    <!-- Background Music (hidden audio element) -->
+    <audio id="backgroundMusic" loop autoplay>
+      <source src="./back.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <script>
+      let isMusicPlaying = true;
+      // ==================== MUSIC TOGGLE ====================
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const modalMusicToggle = document.getElementById("musicToggle");
+
+      // Function to toggle music
+      function toggleMusic() {
+        if (isMusicPlaying) {
+          backgroundMusic.pause();
+          musicToggleBtn.classList.remove("playing");
+          musicToggleBtn.classList.add("muted");
+          musicToggleBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          if (modalMusicToggle) modalMusicToggle.checked = false;
+        } else {
+          backgroundMusic.play().catch((e) => {
+            console.log(
+              "Auto-play prevented, will play on user interaction:",
+              e
+            );
+            // If autoplay is blocked, we'll try again on user interaction
+            document.addEventListener(
+              "click",
+              function playMusicOnInteraction() {
+                backgroundMusic.play();
+                document.removeEventListener("click", playMusicOnInteraction);
+              },
+              { once: true }
+            );
+          });
+          musicToggleBtn.classList.remove("muted");
+          musicToggleBtn.classList.add("playing");
+          musicToggleBtn.innerHTML = '<i class="fas fa-music"></i>';
+          if (modalMusicToggle) modalMusicToggle.checked = true;
+        }
+        isMusicPlaying = !isMusicPlaying;
+      }
+
+      // Set initial state
+      window.addEventListener("load", function () {
+        // Try to autoplay music
+        backgroundMusic.play().catch((e) => {
+          console.log("Autoplay blocked initially:", e);
+          // Change button to show music is muted
+          musicToggleBtn.classList.remove("playing");
+          musicToggleBtn.classList.add("muted");
+          musicToggleBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          isMusicPlaying = false;
+          if (modalMusicToggle) modalMusicToggle.checked = false;
+        });
+      });
+
+      // Music toggle button click
+      musicToggleBtn.addEventListener("click", function (e) {
+        e.stopPropagation(); // Prevent event from bubbling up
+        toggleMusic();
+      });
+
+      // Modal music toggle synchronization
+      if (modalMusicToggle) {
+        modalMusicToggle.addEventListener("change", function () {
+          if (this.checked !== isMusicPlaying) {
+            toggleMusic();
+          }
+        });
+      }
+      // ==================== MOBILE WARNING MODAL ====================
+      const mobileWarningModal = document.getElementById("mobileWarningModal");
+      const musicToggle = document.getElementById("musicToggle");
+      const idgafBtn = document.getElementById("idgafBtn");
+      const okBtn = document.getElementById("okBtn");
+      const backgroundMusic = document.getElementById("backgroundMusic");
+
+      // Show modal only on mobile
+      if (window.innerWidth <= 768) {
+        mobileWarningModal.classList.add("active");
+        // Sync modal toggle with current music state
+        if (modalMusicToggle) {
+          modalMusicToggle.checked = isMusicPlaying;
+        }
+      }
+
+      // Music toggle
+      musicToggle.addEventListener("change", function () {
+        if (this.checked) {
+          backgroundMusic
+            .play()
+            .catch((e) => console.log("Auto-play prevented:", e));
+        } else {
+          backgroundMusic.pause();
+          backgroundMusic.currentTime = 0;
+        }
+      });
+
+      // IDGAF button behavior
+      let idgafClicked = false;
+      idgafBtn.addEventListener("click", function () {
+        if (idgafClicked) {
+          // Close modal and let user view page
+          mobileWarningModal.classList.remove("active");
+        } else {
+          document.querySelector(".modal-message").textContent = "Peach";
+          this.textContent = "F Off";
+          this.classList.remove("idgaf");
+          this.classList.add("foff");
+          idgafClicked = true;
+        }
+      });
+
+      // OK button - try to close browser (not possible in modern browsers)
+      okBtn.addEventListener("click", function () {
+        // Try to close window (won't work without user interaction)
+        window.open("", "_self").close();
+      });
+
+      // ==================== GLOBAL VARIABLES ====================
+      let logoClickCount = 0;
+      let xpBoostCount = 0;
+      let totalXP = 673202;
+      let maxXP = 1000000;
+      let currentTheme = 0; // 0: purple (default), 1: blue, 2: green, 3: black, 4: red
+      const themes = [
+        {
+          name: "Purple",
+          primary: "#8a2be2",
+          primaryLight: "#9d4edd",
+          secondary: "#ff6b9d",
+          accent: "#ffd166",
+          dark: "#0f0a1e",
+          darkLight: "#1a142d",
+          gray: "#2d2442",
+          light: "#f5f0ff",
+          shadow: "rgba(138, 43, 226, 0.2)",
+        },
+        {
+          name: "Blue",
+          primary: "#2b6be2",
+          primaryLight: "#4d8eed",
+          secondary: "#6bc5ff",
+          accent: "#66fffa",
+          dark: "#0a0f1e",
+          darkLight: "#14203d",
+          gray: "#243250",
+          light: "#f0f5ff",
+          shadow: "rgba(43, 107, 226, 0.2)",
+        },
+        {
+          name: "Green",
+          primary: "#2be26b",
+          primaryLight: "#4ded8a",
+          secondary: "#6bff9d",
+          accent: "#d1ff66",
+          dark: "#0a1e0f",
+          darkLight: "#143d20",
+          gray: "#245032",
+          light: "#f0fff5",
+          shadow: "rgba(43, 226, 107, 0.2)",
+        },
+        {
+          name: "Black",
+          primary: "#333333",
+          primaryLight: "#555555",
+          secondary: "#888888",
+          accent: "#cccccc",
+          dark: "#000000",
+          darkLight: "#111111",
+          gray: "#222222",
+          light: "#eeeeee",
+          shadow: "rgba(51, 51, 51, 0.2)",
+        },
+        {
+          name: "Red",
+          primary: "#e22b2b",
+          primaryLight: "#ed4d4d",
+          secondary: "#ff6b6b",
+          accent: "#ff6666",
+          dark: "#1e0a0a",
+          darkLight: "#3d1414",
+          gray: "#502424",
+          light: "#fff0f0",
+          shadow: "rgba(226, 43, 43, 0.2)",
+        },
+      ];
+
+      // ==================== FUTURE MESSAGE COUNTDOWN ====================
+      function updateFutureMessageCountdown() {
+        const futureMessage = document.getElementById("futureMessage");
+        const unlockDate = new Date("2027-05-14");
+        const now = new Date();
+
+        if (now >= unlockDate) {
+          futureMessage.classList.remove("locked");
+          futureMessage.classList.add("unlocked");
+          futureMessage.innerHTML = `
+                    <h3>Future Message Unlocked!</h3>
+                    <p>Imma do my best to kidnap u n torture u till ur last breath😐🔪</p>
+                    <div class="unlock-date">Unlocked on ${unlockDate.toDateString()}</div>
+                `;
+          return;
+        }
+
+        const diff = unlockDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById(
+          "unlockCountdown"
+        ).textContent = `${days} days, ${hours} hours, ${minutes} minutes`;
+      }
+
+      // Update countdown every minute
+      updateFutureMessageCountdown();
+      setInterval(updateFutureMessageCountdown, 60000);
+
+      // ==================== THEME TOGGLE ====================
+      const themeToggle = document.getElementById("themeToggle");
+
+      themeToggle.addEventListener("click", function () {
+        currentTheme = (currentTheme + 1) % themes.length;
+        applyTheme(themes[currentTheme]);
+
+        // Add rotation effect
+        this.style.transform = `scale(1.1) rotate(${currentTheme * 90}deg)`;
+
+        // Change icon based on theme
+        const icons = [
+          "fa-palette",
+          "fa-droplet",
+          "fa-leaf",
+          "fa-moon",
+          "fa-fire",
+        ];
+        this.innerHTML = `<i class="fas ${icons[currentTheme]}"></i>`;
+      });
+
+      function applyTheme(theme) {
+        // Update CSS custom properties
+        document.documentElement.style.setProperty(
+          "--theme-primary",
+          theme.primary
+        );
+        document.documentElement.style.setProperty(
+          "--theme-primary-light",
+          theme.primaryLight
+        );
+        document.documentElement.style.setProperty(
+          "--theme-secondary",
+          theme.secondary
+        );
+        document.documentElement.style.setProperty(
+          "--theme-accent",
+          theme.accent
+        );
+        document.documentElement.style.setProperty("--theme-dark", theme.dark);
+        document.documentElement.style.setProperty(
+          "--theme-dark-light",
+          theme.darkLight
+        );
+        document.documentElement.style.setProperty("--theme-gray", theme.gray);
+        document.documentElement.style.setProperty(
+          "--theme-light",
+          theme.light
+        );
+        document.documentElement.style.setProperty(
+          "--theme-shadow",
+          theme.shadow
+        );
+
+        // Update theme toggle button
+        themeToggle.style.background = `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`;
+      }
+
+      // ==================== LOGO CLICK COUNTER ====================
+      const logo = document.getElementById("logo");
+
+      logo.addEventListener("click", function (e) {
+        e.preventDefault();
+        logoClickCount++;
+
+        // Add click effect
+        this.style.transform = "scale(0.9)";
+        setTimeout(() => {
+          this.style.transform = "scale(1)";
+        }, 200);
+
+        // Change text based on click count
+        let logoText = "BBG";
+        if (logoClickCount >= 7 && logoClickCount < 20) {
+          logoText = "Bruh";
+        } else if (logoClickCount >= 20 && logoClickCount < 30) {
+          logoText = "ENAF";
+        } else if (logoClickCount >= 30) {
+          logoText = "😘";
+          // Reset counter after reaching max
+          logoClickCount = 0;
+        }
+
+        // Update logo text (keep the heart icon)
+        this.innerHTML = `<i class="fas fa-heart"></i> ${logoText}`;
+
+        // Show notification for milestone clicks
+        if (
+          logoClickCount === 7 ||
+          logoClickCount === 20 ||
+          logoClickCount === 30
+        ) {
+          showNotification(`Logo changed to "${logoText}"!`);
+        }
+      });
+
+      // ==================== COPYRIGHT CLICK ====================
+      const copyright = document.getElementById("copyright");
+      let copyrightClicked = false;
+
+      copyright.addEventListener("click", function () {
+        if (!copyrightClicked) {
+          this.innerHTML = "Y? Y did u click on ts shi ??? 🤏🏼";
+          copyrightClicked = true;
+
+          // Add animation
+          this.style.animation = "none";
+          setTimeout(() => {
+            this.style.animation = "heartbeat 1.5s infinite";
+          }, 10);
+        }
+      });
+
+      // ==================== ACHIEVEMENTS & XP BOOST ====================
+      const achievements = [
+        { id: 1, title: "First Message", icon: "fa-comment", achieved: true },
+        { id: 2, title: "First Heart Emoji", icon: "fa-heart", achieved: true },
+        { id: 3, title: "NUM", icon: "fa-square-phone", achieved: true },
+        { id: 4, title: "Share Pictures", icon: "fa-images", achieved: true },
+        { id: 5, title: "Voice Call", icon: "fa-phone", achieved: true },
+        { id: 6, title: "Video Call", icon: "fa-video", achieved: true },
+        { id: 7, title: "Freaky", icon: "fa-grin-tongue-wink", achieved: true },
+        { id: 8, title: "Strong Bond", icon: "fa-link", achieved: true },
+        { id: 9, title: "Interlink", icon: "fa-infinity", achieved: true },
+        { id: 10, title: "+1 Hour Texting", icon: "fa-clock", achieved: true },
+        {
+          id: 11,
+          title: "Thighs Pic",
+          icon: "fa-face-sad-cry",
+          achieved: true,
+        },
+        {
+          id: 12,
+          title: "Anniversary",
+          icon: "fa-calendar-alt",
+          achieved: true,
+        },
+        { id: 13, title: "Birthday", icon: "fa-birthday-cake", achieved: true },
+        {
+          id: 14,
+          title: "Shared Secrets",
+          icon: "fa-user-secret",
+          achieved: true,
+        },
+        { id: 15, title: "Mummy", icon: "fa-face-grin-tongue", achieved: true },
+        { id: 16, title: "+1 Year", icon: "fa-calendar-days", achieved: true },
+        {
+          id: 17,
+          title: "+50 Years",
+          icon: "fa-calendar-days",
+          achieved: false,
+        },
+        { id: 18, title: "Kidnap", icon: "fa-face-meh", achieved: false },
+        {
+          id: 19,
+          title: "***ing ***",
+          icon: "fa-face-grin-tongue-squint",
+          achieved: false,
+        },
+        {
+          id: 20,
+          title: "****ing",
+          icon: "fa-kiss-wink-heart",
+          achieved: false,
+        },
+        { id: 21, title: "Hidden Badge #1", icon: "fa-eye", achieved: false },
+        {
+          id: 22,
+          title: "Hidden Badge #2",
+          icon: "fa-utensils",
+          achieved: false,
+        },
+        {
+          id: 23,
+          title: "Hidden Badge #3",
+          icon: "fa-heartbeat",
+          achieved: false,
+        },
+        { id: 24, title: "Hidden Badge #4", icon: "fa-baby", achieved: false },
+        { id: 25, title: "Hidden Badge #5", icon: "fa-baby", achieved: false },
+      ];
+
+      // Generate achievements grid
+      const achievementsGrid = document.getElementById("achievements-grid");
+
+      achievements.forEach((achievement) => {
+        const badge = document.createElement("div");
+        badge.className = `badge ${
+          achievement.achieved ? "achieved" : "locked"
+        }`;
+        badge.dataset.id = achievement.id;
+
+        badge.innerHTML = `
+                <div class="badge-icon">
+                    <i class="fas ${achievement.icon}"></i>
+                </div>
+                <div class="badge-title">${achievement.title}</div>
+                <div class="badge-status">${
+                  achievement.achieved ? "ACHIEVED" : "LOCKED"
+                }</div>
+                ${
+                  !achievement.achieved
+                    ? '<div class="lock-overlay"><i class="fas fa-lock"></i></div>'
+                    : ""
+                }
+            `;
+
+        achievementsGrid.appendChild(badge);
+      });
+
+      // XP Boost functionality
+      const xpBoostBtn = document.getElementById("xpBoostBtn");
+      const xpBoostCountEl = document.getElementById("xpBoostCount");
+      const currentXPEl = document.getElementById("currentXP");
+      const errorToast = document.getElementById("errorToast");
+      const errorMessage = document.getElementById("errorMessage");
+
+      xpBoostBtn.addEventListener("click", function () {
+        // Check if all badges are already faded
+        const badges = document.querySelectorAll(".badge");
+        const fadedBadges = document.querySelectorAll(".badge.faded");
+
+        if (fadedBadges.length > badges.length) {
+          // Show error toast
+          errorMessage.textContent =
+            "Cannot boost more! All achievements are already clear!";
+          errorToast.classList.add("show");
+
+          setTimeout(() => {
+            errorToast.classList.remove("show");
+          }, 3000);
+          return;
+        }
+
+        // Increment counters
+        xpBoostCount++;
+        totalXP++;
+        xpBoostCountEl.textContent = xpBoostCount;
+
+        // Update XP display with formatting
+        currentXPEl.textContent = totalXP.toLocaleString();
+
+        // Update progress bar
+        const progressPercent = (totalXP / maxXP) * 100;
+        const progressFill = document.getElementById("xp-progress");
+        progressFill.style.width = `${progressPercent}%`;
+        progressFill.querySelector(
+          ".progress-text"
+        ).textContent = `${progressPercent.toFixed(2)}%`;
+
+        // Create boost effect
+        createXpBoostEffect();
+
+        // Every 5 boosts, fade one badge
+        if (xpBoostCount % 5 === 0) {
+          const badgeIndex = Math.floor(xpBoostCount / 5) - 1;
+          if (badgeIndex < badges.length) {
+            badges[badgeIndex].classList.add("faded");
+            
+            // Initialize dragging for the newly unlocked achievement
+            initDraggableAchievements();
+
+            // Show notification for every 5th badge
+            if ((badgeIndex + 1) % 5 === 0) {
+              showNotification(
+                `Achievement ${badgeIndex + 1} cleared! ${Math.floor(
+                  ((badgeIndex + 1) / badges.length) * 100
+                )}% complete!`
+              );
+            }
+          }
+        }
+
+        // Disable button if all badges are faded
+        if (fadedBadges.length >= badges.length) {
+          this.disabled = true;
+          this.innerHTML = '<i class="fas fa-check-circle"></i> All Clear!';
+        }
+      });
+
+      function createXpBoostEffect() {
+        const effect = document.createElement("div");
+        effect.className = "xp-boost-effect";
+
+        // Random position around the button
+        const x = (Math.random() - 0.5) * 100;
+        const y = (Math.random() - 0.5) * 100;
+        effect.style.setProperty("--tx", `${x}px`);
+        effect.style.setProperty("--ty", `${y}px`);
+
+        // Position at button center
+        const btnRect = xpBoostBtn.getBoundingClientRect();
+        effect.style.left = `${btnRect.left + btnRect.width / 2}px`;
+        effect.style.top = `${btnRect.top + btnRect.height / 2}px`;
+
+        document.body.appendChild(effect);
+
+        // Remove after animation
+        setTimeout(() => {
+          document.body.removeChild(effect);
+        }, 1000);
+      }
+
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.textContent = message;
+        notification.style.position = "fixed";
+        notification.style.bottom = "80px";
+        notification.style.right = "30px";
+        notification.style.backgroundColor = "var(--theme-primary)";
+        notification.style.color = "white";
+        notification.style.padding = "10px 20px";
+        notification.style.borderRadius = "10px";
+        notification.style.fontWeight = "600";
+        notification.style.zIndex = "10000";
+        notification.style.boxShadow = "0 5px 15px rgba(0,0,0,0.3)";
+        notification.style.animation = "fadeInOut 3s forwards";
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 3000);
+      }
+
+      // ==================== ORIGINAL FUNCTIONALITY ====================
+      // Mobile menu toggle
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        menuToggle.innerHTML = navLinks.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+
+      // Surprise button functionality
+      const surpriseBtn = document.getElementById("surprise-btn");
+      surpriseBtn.addEventListener("click", () => {
+        // Create confetti effect
+        createConfetti();
+
+        // Show surprise message
+        const messages = [
+          "You're my FACKBPT BBG😘",
+          "🤏🏼🤏🏼🤏🏼",
+          "Damn, A whole year!",
+          "BBG forever!",
+          "Mommy😝",
+          "😝😝Senorita😝😝",
+          "😭😭🫵🏼🫵🏼🤏🏼🤏🏼",
+        ];
+
+        const randomMessage =
+          messages[Math.floor(Math.random() * messages.length)];
+
+        // Create a floating message
+        const messageEl = document.createElement("div");
+        messageEl.textContent = randomMessage;
+        messageEl.style.position = "fixed";
+        messageEl.style.top = "50%";
+        messageEl.style.left = "50%";
+        messageEl.style.transform = "translate(-50%, -50%)";
+        messageEl.style.backgroundColor = "var(--theme-primary)";
+        messageEl.style.color = "white";
+        messageEl.style.padding = "20px 30px";
+        messageEl.style.borderRadius = "50px";
+        messageEl.style.fontWeight = "bold";
+        messageEl.style.fontSize = "20px";
+        messageEl.style.zIndex = "10000";
+        messageEl.style.boxShadow = "0 10px 30px rgba(0,0,0,0.5)";
+        messageEl.style.animation = "floatUp 2s forwards";
+
+        // Add CSS for animation
+        const style = document.createElement("style");
+        style.textContent = `
+                @keyframes floatUp {
+                    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+                    20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+                    80% { opacity: 1; transform: translate(-50%, -150%) scale(1); }
+                    100% { opacity: 0; transform: translate(-50%, -200%) scale(0.8); }
+                }
+            `;
+        document.head.appendChild(style);
+
+        document.body.appendChild(messageEl);
+
+        // Remove message after animation
+        setTimeout(() => {
+          document.body.removeChild(messageEl);
+        }, 2000);
+      });
+
+      // Confetti effect function
+      function createConfetti() {
+        const colors = [
+          "var(--theme-primary)",
+          "var(--theme-secondary)",
+          "var(--theme-accent)",
+          "var(--theme-primary-light)",
+        ];
+
+        for (let i = 0; i < 150; i++) {
+          const confetti = document.createElement("div");
+          confetti.style.position = "fixed";
+          confetti.style.width = "10px";
+          confetti.style.height = "10px";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = "50%";
+          confetti.style.top = "0";
+          confetti.style.left = Math.random() * 100 + "vw";
+          confetti.style.zIndex = "9999";
+          confetti.style.pointerEvents = "none";
+
+          document.body.appendChild(confetti);
+
+          // Animation
+          const animation = confetti.animate(
+            [
+              { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translateY(${window.innerHeight}px) rotate(${
+                  Math.random() * 360
+                }deg)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: Math.random() * 2000 + 1000,
+              easing: "cubic-bezier(0.215, 0.610, 0.355, 1)",
+            }
+          );
+
+          // Remove confetti after animation
+          animation.onfinish = () => {
+            document.body.removeChild(confetti);
+          };
+        }
+      }
+
+      // Animate XP progress bar on scroll into view
+      const xpProgress = document.getElementById("xp-progress");
+      let xpAnimated = false;
+
+      function animateXPProgress() {
+        if (!xpAnimated && isElementInViewport(xpProgress)) {
+          xpProgress.style.width = "67.32%";
+          xpAnimated = true;
+
+          // Add XP counting animation
+          const xpStats = document.querySelector(".xp-stats");
+          const currentXP = 673202;
+          const maxXP = 1000000;
+          let count = 0;
+          const duration = 2000; // 2 seconds
+          const increment = currentXP / (duration / 16); // 60fps
+
+          const counter = setInterval(() => {
+            count += increment;
+            if (count >= currentXP) {
+              count = currentXP;
+              clearInterval(counter);
+            }
+            document.querySelector(".current-xp").textContent =
+              Math.floor(count).toLocaleString();
+          }, 16);
+        }
+      }
+
+      function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.top <=
+            (window.innerHeight || document.documentElement.clientHeight) *
+              0.8 && rect.bottom >= 0
+        );
+      }
+
+      // Check on scroll
+      window.addEventListener("scroll", () => {
+        animateXPProgress();
+      });
+
+      // Check on load
+      window.addEventListener("load", () => {
+        animateXPProgress();
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Add parallax effect to hero background
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const heroBg = document.querySelector(".hero-bg");
+        if (heroBg) {
+          heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+      });
+
+      // Optimize performance by reducing scroll events
+      let scrollTimeout;
+      window.addEventListener("scroll", () => {
+        if (!scrollTimeout) {
+          scrollTimeout = setTimeout(() => {
+            scrollTimeout = null;
+            // Update active nav link based on scroll position
+            updateActiveNavLink();
+          }, 100);
+        }
+      });
+
+      function updateActiveNavLink() {
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        let currentSection = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.clientHeight;
+          if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight
+          ) {
+            currentSection = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${currentSection}`) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      // Initialize
+      updateActiveNavLink();
+
+      // Add CSS for notifications
+      const notificationStyle = document.createElement("style");
+      notificationStyle.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; transform: translateY(20px); }
+                20% { opacity: 1; transform: translateY(0); }
+                80% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+      document.head.appendChild(notificationStyle);
+
+      // Handle page visibility changes (tab switching)
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && isMusicPlaying) {
+          // When tab becomes visible again, try to resume music
+          backgroundMusic
+            .play()
+            .catch((e) => console.log("Could not resume music:", e));
+        }
+      });
+
+      // Try to resume music when user interacts with page
+      let userInteracted = false;
+      const interactionEvents = ["click", "touchstart", "keydown", "scroll"];
+
+      interactionEvents.forEach((event) => {
+        document.addEventListener(
+          event,
+          function resumeMusicOnInteraction() {
+            if (!userInteracted && isMusicPlaying) {
+              backgroundMusic
+                .play()
+                .catch((e) =>
+                  console.log("Could not resume on interaction:", e)
+                );
+              userInteracted = true;
+            }
+          },
+          { once: true }
+        );
+      });
+
+      // ==================== DRAGGABLE FUNCTIONALITY ====================
+      // Function to make elements draggable
+      function makeDraggable(element) {
+        let isDragging = false;
+        let startX, startY, initialX, initialY;
+        
+        element.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return; // Only left click
+          
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          
+          // Get current position
+          const style = getComputedStyle(element);
+          if (style.position !== 'relative' && style.position !== 'absolute' && style.position !== 'fixed') {
+            element.style.position = 'relative';
+          }
+          
+          initialX = element.offsetLeft;
+          initialY = element.offsetTop;
+          
+          element.style.zIndex = '9999';
+          element.style.cursor = 'grabbing';
+          element.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.5)';
+          element.classList.add('dragging');
+          
+          e.preventDefault();
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          
+          const deltaX = e.clientX - startX;
+          const deltaY = e.clientY - startY;
+          
+          element.style.left = `${deltaX}px`;
+          element.style.top = `${deltaY}px`;
+        });
+        
+        document.addEventListener('mouseup', () => {
+          if (!isDragging) return;
+          
+          isDragging = false;
+          element.style.cursor = 'grab';
+          element.style.boxShadow = '';
+          element.classList.remove('dragging');
+          
+          // Animate back to original position
+          element.style.transition = 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          element.style.left = '0';
+          element.style.top = '0';
+          
+          setTimeout(() => {
+            element.style.transition = '';
+            element.style.position = '';
+            element.style.zIndex = '';
+          }, 400);
+        });
+        
+        // Hover effect
+        element.addEventListener('mouseenter', () => {
+          if (!isDragging) {
+            element.style.cursor = 'grab';
+          }
+        });
+        
+        element.addEventListener('mouseleave', () => {
+          if (!isDragging) {
+            element.style.cursor = '';
+          }
+        });
+      }
+
+      // Initialize draggable timeline cards
+      function initDraggableTimelineCards() {
+        const timelineCards = document.querySelectorAll('.timeline-content:not(.future-card)');
+        
+        timelineCards.forEach(card => {
+          // Only add if not already draggable
+          if (!card.hasAttribute('data-draggable')) {
+            makeDraggable(card);
+            card.setAttribute('data-draggable', 'true');
+          }
+        });
+      }
+
+      // Initialize draggable achievements
+      function initDraggableAchievements() {
+        const unlockedAchievements = document.querySelectorAll('.badge.achieved.faded');
+        
+        unlockedAchievements.forEach(badge => {
+          // Only add if not already draggable
+          if (!badge.hasAttribute('data-draggable')) {
+            makeDraggable(badge);
+            badge.setAttribute('data-draggable', 'true');
+          }
+        });
+      }
+
+      // Initialize draggable elements when page loads
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          initDraggableTimelineCards();
+          initDraggableAchievements();
+        }, 1000);
+      });
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          setTimeout(() => {
+            initDraggableTimelineCards();
+            initDraggableAchievements();
+          }, 300);
+        });
+      }
+
+      // Re-initialize on window resize
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          initDraggableTimelineCards();
+          initDraggableAchievements();
+        }, 250);
+      });
+    </script>
+  </body>
+</html>

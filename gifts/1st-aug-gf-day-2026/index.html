@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>❤️ I Love You</title>
+    <style>
+        /* ── Reset & Base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0b0b12;
+            color: #e8e8f0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background 0.5s ease;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14141e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f0ff;
+            border-radius: 8px;
+        }
+
+        /* ── Fixed Header ── */
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(11, 11, 18, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            min-height: 60px;
+        }
+        #header.hidden-header {
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+            border-bottom-color: transparent;
+        }
+        .header-square {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 1px;
+            color: transparent;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.92);
+            opacity: 0.3;
+        }
+        .header-square.revealed {
+            opacity: 1;
+            transform: scale(1);
+            color: #00f0ff;
+            background: rgba(0, 240, 255, 0.10);
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        }
+
+        /* ── Main Container ── */
+        .app-container {
+            flex: 1;
+            padding: 80px 20px 40px;
+            max-width: 720px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* ── Sections ── */
+        .section {
+            display: none;
+            width: 100%;
+            animation: fadeSlideUp 0.5s ease;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 12px 0 30px;
+        }
+        .section.active {
+            display: flex;
+        }
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Typography & Glow ── */
+        .glow-text {
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.4;
+            background: linear-gradient(135deg, #00f0ff, #7b2ffc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .neon-label {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            letter-spacing: 0.5px;
+        }
+        .neon-label b {
+            color: #00f0ff;
+            font-weight: 600;
+        }
+
+        /* ── Cards ── */
+        .card {
+            width: 100%;
+            max-width: 540px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s;
+        }
+        .card:hover {
+            border-color: rgba(0, 240, 255, 0.18);
+        }
+        .card-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* ── Inputs & Selects ── */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            color: #f0f0f8;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        select {
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300f0ff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 44px;
+        }
+        select option {
+            background: #141422;
+            color: #f0f0f8;
+        }
+        .input-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            color: #8892a8;
+            font-weight: 500;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 14px 36px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: linear-gradient(135deg, #00f0ff, #7b2ffc);
+            color: #0b0b12;
+            box-shadow: 0 4px 24px rgba(0, 240, 255, 0.20);
+            letter-spacing: 0.3px;
+            min-width: 140px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+        .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 32px rgba(0, 240, 255, 0.35);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #00f0ff;
+            border: 1.5px solid rgba(0, 240, 255, 0.35);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: rgba(0, 240, 255, 0.08);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+        }
+        .btn-small {
+            padding: 10px 22px;
+            font-size: 0.85rem;
+            min-width: auto;
+        }
+
+        /* ── Bot Challenges ── */
+        .bot-method {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        .bot-method.disabled-step {
+            opacity: 0.3;
+            pointer-events: none;
+            filter: grayscale(0.8);
+        }
+        .bot-method.active-step {
+            opacity: 1;
+            pointer-events: auto;
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.08);
+        }
+        .bot-method.completed {
+            border-color: rgba(0, 240, 255, 0.5);
+            background: rgba(0, 240, 255, 0.05);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .bot-method .method-label {
+            font-size: 0.9rem;
+            color: #aab4c8;
+            font-weight: 500;
+        }
+        .code-display {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #00f0ff;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            font-family: monospace;
+        }
+
+        /* ── Image Section ── */
+        .image-preview {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            background: #000;
+        }
+        .image-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ── MCQ Questions ── */
+        .mcq-question {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .mcq-question .q-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            color: #d8dce8;
+        }
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mcq-option {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.95rem;
+        }
+        .mcq-option:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .mcq-option.correct {
+            border-color: #00f0ff !important;
+            background: rgba(0, 240, 255, 0.15) !important;
+            color: #00f0ff !important;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.15);
+            cursor: default;
+        }
+        .mcq-option.wrong {
+            border-color: #ff2d55 !important;
+            background: rgba(255, 45, 85, 0.15) !important;
+            color: #ff2d55 !important;
+            box-shadow: 0 0 16px rgba(255, 45, 85, 0.15);
+        }
+
+        /* ── Jigaram Lockbox ── */
+        .jigaram-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 0;
+        }
+        .jigaram-box {
+            width: 44px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.25s;
+            color: #e8e8f0;
+            font-family: monospace;
+            text-align: center;
+            padding: 0;
+        }
+        .jigaram-box:focus {
+            outline: none;
+            border-color: #00f0ff;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+        }
+        .jigaram-box.correct {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.15);
+            color: #00f0ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+        .jigaram-box.wrong {
+            border-color: #ff2d55;
+            background: rgba(255, 45, 85, 0.15);
+            color: #ff2d55;
+            box-shadow: 0 0 20px rgba(255, 45, 85, 0.2);
+        }
+
+        /* ── Messenger ── */
+        .messenger {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 420px;
+            overflow-y: auto;
+            min-height: 260px;
+        }
+        .msg {
+            padding: 10px 16px;
+            border-radius: 16px;
+            max-width: 82%;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            animation: msgIn 0.3s ease;
+            word-break: break-word;
+        }
+        .msg.user {
+            align-self: flex-end;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: #d0ecff;
+            border-bottom-right-radius: 4px;
+        }
+        .msg.other {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e0e4f0;
+            border-bottom-left-radius: 4px;
+        }
+        @keyframes msgIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ── Sad / Dark Theme ── */
+        body.sad-theme {
+            background: #060507;
+        }
+        body.sad-theme .card {
+            border-color: rgba(255, 45, 85, 0.15);
+            background: rgba(255, 255, 255, 0.01);
+        }
+        body.sad-theme .glow-text {
+            background: linear-gradient(135deg, #ff2d55, #880022);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body.sad-theme #header {
+            border-bottom-color: rgba(255, 45, 85, 0.15);
+            background: rgba(6, 5, 7, 0.92);
+        }
+        body.sad-theme .btn {
+            background: linear-gradient(135deg, #ff2d55, #990022);
+            box-shadow: 0 4px 24px rgba(255, 45, 85, 0.25);
+            color: #ffffff;
+        }
+
+        /* ── Revealed Full Banner ── */
+        .reveal-banner {
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f0ff, #7b2ffc, #ff6b9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* ── Clear Progress ── */
+        .clear-link {
+            margin-top: 24px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: color 0.3s;
+            text-align: center;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+        .clear-link:hover {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .app-container { padding: 70px 14px 24px; }
+            .card { padding: 22px 18px; }
+            .jigaram-box { width: 36px; height: 46px; font-size: 1.1rem; }
+            .header-square { width: 28px; height: 28px; font-size: 14px; }
+            .reveal-banner { font-size: 2rem; letter-spacing: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <header id="header">
+        <div class="header-square" data-index="0">I</div>
+        <div class="header-square" data-index="1">L</div>
+        <div class="header-square" data-index="2">O</div>
+        <div class="header-square" data-index="3">V</div>
+        <div class="header-square" data-index="4">E</div>
+        <div class="header-square" data-index="5">Y</div>
+        <div class="header-square" data-index="6">O</div>
+        <div class="header-square" data-index="7">U</div>
+    </header>
+
+    <!-- ═══ APP CONTAINER ═══ -->
+    <div class="app-container" id="app">
+
+        <!-- ─── SECTION 0: LOGIN ─── -->
+        <div class="section active" id="sec-login">
+            <div class="card card-center">
+                <h2 class="glow-text" style="font-size:1.6rem;">✦ welcome ✦</h2>
+                <p class="neon-label">please enter the <b>password</b></p>
+                <input type="password" id="loginPass" placeholder="••••••••" autocomplete="off" />
+                <button class="btn" id="loginBtn">unlock</button>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 1: BOT VERIFICATION ─── -->
+        <div class="section" id="sec-bot">
+            <div class="card card-center" style="gap:12px;">
+                <h3 class="glow-text" style="font-size:1.3rem;">🔐 are you a bot?</h3>
+                <p style="color:#8892a8;font-size:0.85rem;">complete all 5 challenges step by step</p>
+                <div id="botContainer" style="width:100%;display:flex;flex-direction:column;gap:14px;"></div>
+                <p style="font-size:0.85rem;color:#6a7a8e;">progress: <span id="botCount" style="color:#00f0ff;font-weight:600;">0</span> / 5</p>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 2: IMAGE DECODE ─── -->
+        <div class="section" id="sec-image">
+            <div class="card card-center">
+                <h3 class="glow-text" style="font-size:1.3rem;">🖼️ hidden message</h3>
+                <p style="color:#8892a8;font-size:0.85rem;text-align:center;">
+                    the image contains a secret message encoded with <b style="color:#00f0ff;">PixelSteg</b> (LSB method). decode it.
+                </p>
+                <div class="image-preview">
+                    <img src="./stego.png" alt="Secret Image" loading="lazy" />
+                </div>
+                <a href="./stego.png" download="stego.png" class="btn btn-small btn-outline">download image 📥</a>
+                
+                <div class="input-group" style="max-width:400px;margin-top:10px;">
+                    <label>paste the decoded message</label>
+                    <input type="text" id="decodeInput" placeholder="type the hidden message…" autocomplete="off" />
+                </div>
+                <button class="btn" id="decodeBtn">submit</button>
+                <p id="decodeError" style="font-size:0.85rem;color:#ff2d55;min-height:20px;"></p>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 3: PC SPECS ─── -->
+        <div class="section" id="sec-pcparts">
+            <div class="card card-center">
+                <h3 class="glow-text" style="font-size:1.3rem;">💻 tell me my pc parts</h3>
+                <p style="color:#8892a8;font-size:0.85rem;">select the correct parts of my pc</p>
+                <div style="width:100%;display:flex;flex-direction:column;gap:12px;max-width:420px;">
+                    <div class="input-group"><label>cores</label><select id="pc-cores"><option value="">— select —</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select></div>
+                    <div class="input-group"><label>threads</label><select id="pc-threads"><option value="">— select —</option><option value="8">8</option><option value="12">12</option><option value="16">16</option><option value="20">20</option></select></div>
+                    <div class="input-group"><label>ram</label><select id="pc-ram"><option value="">— select —</option><option value="8gb">8gb</option><option value="16gb">16gb</option><option value="32gb">32gb</option><option value="64gb">64gb</option></select></div>
+                    <div class="input-group"><label>model</label><select id="pc-model"><option value="">— select —</option><option value="Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz">i5-10400F</option><option value="Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz">i7-10700K</option><option value="Intel(R) Core(TM) i5-11400F CPU @ 2.60GHz">i5-11400F</option><option value="Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz">i9-10900K</option></select></div>
+                    <div class="input-group"><label>gpu</label><select id="pc-gpu"><option value="">— select —</option><option value="nvidia gforce gt610">GT 610</option><option value="nvidia gtx 1050">GTX 1050</option><option value="nvidia gtx 1650">GTX 1650</option><option value="amd rx 580">RX 580</option></select></div>
+                    <div class="input-group"><label>windows</label><select id="pc-win"><option value="">— select —</option><option value="10">10</option><option value="11">11</option><option value="8.1">8.1</option><option value="7">7</option></select></div>
+                    <div class="input-group"><label>linux</label><select id="pc-linux"><option value="">— select —</option><option value="ubuntu 22">ubuntu 22</option><option value="ubuntu 24">ubuntu 24</option><option value="debian 12">debian 12</option><option value="fedora 39">fedora 39</option></select></div>
+                </div>
+                <button class="btn" id="pcBtn" disabled>submit</button>
+                <p id="pcError" style="font-size:0.85rem;color:#ff2d55;min-height:20px;"></p>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 4: MCQ QUIZ ─── -->
+        <div class="section" id="sec-mcq">
+            <div class="card card-center" style="gap:14px;">
+                <h3 class="glow-text" style="font-size:1.3rem;">📝 quiz time</h3>
+                <p style="color:#8892a8;font-size:0.85rem;" id="mcqProgress">question <span id="mcqQnum">1</span> / 10</p>
+                <div id="mcqContainer" style="width:100%;"></div>
+                <button class="btn" id="mcqNextBtn" disabled>next →</button>
+                <div id="mcqDone" style="text-align:center;width:100%;display:none;">
+                    <p style="font-size:1.2rem;color:#00f0ff;">✨🥹 My bby 🥹✨</p>
+                    <p style="color:#8892a8;font-size:0.85rem;margin-top:4px;">the smartest lilo in the world 🥹❤️</p>
+                    <button class="btn" id="mcqGoBtn" style="margin-top:14px;">continue ➜</button>
+                </div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 5: "NOTHING" ─── -->
+        <div class="section" id="sec-nothing">
+            <div class="card card-center" style="min-height:220px;justify-content:center;">
+                <!-- Strictly NO labels, hints, or placeholders -->
+                <input type="text" id="nothingInput" style="max-width:280px;text-align:center;font-size:1.1rem;" autocomplete="off" />
+                <div id="nothingMsg" style="display:none;text-align:center;margin-top:12px;">
+                    <p style="font-size:1.1rem;color:#00f0ff;">🌟 perfect. u r incredible my bby🥹.</p>
+                    <p style="font-size:0.85rem;color:#aab4c8;margin-top:8px;" id="redirectNotice">
+                        7s redirecting to next section… <a id="redirectManual" style="color:#00f0ff;cursor:pointer;text-decoration:underline;">click here</a>
+                    </p>
+                </div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 6: JIGARAM LOCKBOX ─── -->
+        <div class="section" id="sec-jigaram">
+            <div class="card card-center">
+                <h3 class="glow-text" style="font-size:1.3rem;">🔐 lockbox</h3>
+                <p style="color:#8892a8;font-size:0.85rem;">whats the og meaning of <b style="color:#00f0ff;">jigaram</b> in english?</p>
+                <div class="jigaram-container" id="jigaramBoxes"></div>
+                <div id="jigaramResult" style="display:none;text-align:center;width:100%;margin-top:10px;">
+                    <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+                        <span style="font-size:1.8rem;">❤️</span>
+                        <span style="font-size:2rem;font-weight:700;color:#00f0ff;" id="jigaramName">Saiyuri</span>
+                        <span style="font-size:1.8rem;">❤️</span>
+                    </div>
+                    <p style="color:#8892a8;font-size:0.85rem;margin:12px 0;">🥹🥹🥹🥹🤏🤏🤏🤏</p>
+                    <button class="btn" id="jigaramNextBtn">continue ➜</button>
+                </div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 7: LOVE CONFIRM ─── -->
+        <div class="section" id="sec-loveconfirm">
+            <div class="card card-center">
+                <h2 class="glow-text" style="font-size:1.7rem;">I love u soooooooooo muchhhhh ❤️</h2>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+                    <button class="btn btn-outline love-confirm-btn">love me more</button>
+                    <button class="btn btn-outline love-confirm-btn">as u should</button>
+                </div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 8: LOVE TWIST ─── -->
+        <div class="section" id="sec-lovetwist">
+            <div class="card card-center">
+                <h2 class="glow-text" id="twistMainText" style="font-size:1.7rem;">Do u love meee? 🥺</h2>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+                    <button class="btn btn-outline twist-btn" id="twistBtn1">I love uuu</button>
+                    <button class="btn btn-outline twist-btn" id="twistBtn2">ofc my bbyyy</button>
+                </div>
+                <div id="twistAfter" style="display:none;margin-top:16px;">
+                    <button class="btn" id="twistNextBtn">continue ➜</button>
+                </div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 9: MESSENGER ─── -->
+        <div class="section" id="sec-messenger">
+            <div class="card card-center" style="gap:12px;">
+                <h3 class="glow-text" style="font-size:1.2rem;">💬 messenger</h3>
+                <div class="messenger" id="messengerContainer"></div>
+                <div id="messengerBtns" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;"></div>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 10: REVEAL ─── -->
+        <div class="section" id="sec-reveal">
+            <div class="card card-center">
+                <div class="reveal-banner">I LOVE YOU</div>
+                <p style="color:#aab4c8;font-size:0.9rem;text-align:center;max-width:420px;line-height:1.6;">
+                    I'll IGNORE and FORGET the last time we texted. IDC if u don't love me anymore or lost interest — I love u anyways. always. NICE PRANK THOOO CRYYYYYYYYYYYYYY
+                </p>
+                <button class="btn" id="revealEndBtn" style="margin-top:10px;">the ending ➜</button>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+        <!-- ─── SECTION 11: FINAL ─── -->
+        <div class="section" id="sec-final">
+            <div class="card card-center" style="gap:16px;">
+                <div style="font-size:3rem;animation:pulse 1.8s infinite;">❤️</div>
+                <h2 class="glow-text" style="font-size:1.8rem;">National Girlfriends Day</h2>
+                <p style="color:#00f0ff;font-size:0.85rem;text-align:center;margin-top:-10px;">august 1st — but every day is urs.</p>
+                
+                <div style="font-size:0.98rem;line-height:1.8;color:#c8d0e0;text-align:center;max-width:480px;" id="finalParagraph">
+                    my dearest love,<br /><br />
+                    from the moment u came into my life, everything changed. u brought color to my world, warmth to my heart, and purpose to my days. I am endlessly grateful for ur laugh, ur kindness, and the way u look at me.<br /><br />
+                    u r my safe place, my fav distraction, and my greatest motivation. I love u not cuz I have to, but cuz i <span style="color:#00f0ff;font-weight:600;">choose to</span> — every single day.<br /><br />
+                    Ro for being u. woof woof.
+                </div>
+
+                <div style="width:100%;max-width:400px;margin-top:6px;">
+                    <!-- Replaced input with textarea -->
+                    <textarea id="finalMessageInput" rows="4" placeholder="write something sweet…"></textarea>
+                    <button class="btn" id="finalSaveBtn" style="margin-top:10px;width:100%;">save &amp; cherish ❤️</button>
+                </div>
+                <p style="color:#6a7a8e;font-size:0.75rem;margin-top:10px;">© 2026 — made with infinite love</p>
+            </div>
+            <button class="clear-link" onclick="clearProgress()">Clear ur progress</button>
+        </div>
+
+    </div>
+
+    <!-- ═══ SCRIPT ═══ -->
+    <script>
+        const TARGET_DECODE_MSG = "This is line _ I'm fine u r mine *wink*";
+        const OVERRIDE_FINAL_TEXT = "I don't even like u mahan stfu don't even talk to me I've a bf get tf outta my loif imma go to my ash";
+
+        const CORRECT_PARTS = {
+            cores: '6',
+            threads: '12',
+            ram: '16gb',
+            model: 'Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz',
+            gpu: 'nvidia gforce gt610',
+            win: '11',
+            linux: 'ubuntu 24'
+        };
+
+        const MCQ_QUESTIONS = [
+            { q: 'Who is my bby?', opts: ['Heather', 'Negar', 'Me', 'No one'], ans: 2 },
+            { q: 'Who is my love?', opts: ['PS4', 'PS5', 'Me', 'PS6'], ans: 2 },
+            { q: 'Who is the best girl in the world?', opts: ['Lucia in GTA6', 'Lucy', 'Manha', 'Me'], ans: 3 },
+            { q: 'Who is smarter?', opts: ['Shakespeare', 'Me', 'Hemingway', 'Mahan'], ans: 1 },
+            { q: 'What is the best chemical symbol?', opts: ['US', 'CO2', 'NaCl', 'HCl'], ans: 0 },
+            { q: 'Which is the smallest?', opts: ['Atom', 'Me', 'Ur dih', 'Antarctica'], ans: 1 },
+            { q: 'How many legs do u have?', opts: ['6', '2', '7', '69'], ans: 1 },
+            { q: 'What is the speed of our love approximately?', opts: ['3×10⁸ m/s', '3×10⁶ m/s', '3×10¹⁰ m/s', '3×10⁴ m/s'], ans: 2 },
+            { q: 'Which element is needed for production?', opts: ['Nitrogen', 'Me', 'Hydrogen', 'Carbon'], ans: 1 },
+            { q: 'What is the hardest natural substance?', opts: ['Gold', 'Iron', 'Ur dih', 'Platinum'], ans: 2 }
+        ];
+
+        let state = loadState();
+
+        function defaultState() {
+            return {
+                section: 0,
+                revealed: 0,
+                botStep: 0,
+                botDone: false,
+                imageDone: false,
+                pcDone: false,
+                mcqDone: false,
+                nothingDone: false,
+                jigaramDone: false,
+                loveConfirmDone: false,
+                loveTwistDone: false,
+                messengerDone: false,
+                revealDone: false,
+                finalDone: false,
+                finalMessage: ''
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('iloveu_progress');
+                if (!raw) return defaultState();
+                return Object.assign(defaultState(), JSON.parse(raw));
+            } catch (e) {
+                return defaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('iloveu_progress', JSON.stringify(state));
+            } catch (e) {
+                console.error("Failed to save to localStorage:", e);
+            }
+        }
+
+        function clearProgress() {
+            try {
+                localStorage.removeItem('iloveu_progress');
+            } catch (e) {}
+            location.reload();
+        }
+
+        function updateHeader() {
+            const squares = document.querySelectorAll('.header-square');
+            squares.forEach((el, i) => {
+                el.classList.toggle('revealed', i < state.revealed);
+            });
+            const header = document.getElementById('header');
+            if (state.section >= 10) {
+                header.classList.add('hidden-header');
+            } else {
+                header.classList.remove('hidden-header');
+            }
+        }
+
+        function goToSection(idx) {
+            if (typeof idx !== 'number' || idx < 0 || idx > 11) idx = 0;
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            const secIds = ['login','bot','image','pcparts','mcq','nothing','jigaram','loveconfirm','lovetwist','messenger','reveal','final'];
+            const targetSec = document.getElementById(`sec-${secIds[idx]}`);
+            if (targetSec) targetSec.classList.add('active');
+            
+            state.section = idx;
+            saveState();
+            updateHeader();
+
+            if (idx === 1 && !state.botDone) initBot();
+            if (idx === 2) initImage();
+            if (idx === 3 && !state.pcDone) initPcParts();
+            if (idx === 4) initMcq();
+            if (idx === 5) initNothing();
+            if (idx === 6) initJigaram();
+            if (idx === 7) initLoveConfirm();
+            if (idx === 8) initLoveTwist();
+            if (idx === 9) initMessenger();
+            if (idx === 10) initReveal();
+            if (idx === 11) initFinal();
+
+            document.body.classList.toggle('sad-theme', idx === 8 || idx === 9);
+        }
+
+        function revealNextLetter() {
+            if (state.revealed < 8) {
+                state.revealed++;
+                saveState();
+                updateHeader();
+            }
+        }
+
+        /* ── SECTION 0: LOGIN ── */
+        document.getElementById('loginBtn').onclick = () => {
+            const pass = document.getElementById('loginPass').value.trim();
+            if (pass === 'password') {
+                goToSection(1);
+            } else {
+                const input = document.getElementById('loginPass');
+                input.style.borderColor = '#ff2d55';
+                setTimeout(() => input.style.borderColor = '', 800);
+            }
+        };
+        document.getElementById('loginPass').addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('loginBtn').click();
+        });
+
+        /* ── SECTION 1: BOT VERIFICATION ── */
+        function initBot() {
+            const container = document.getElementById('botContainer');
+            if (state.botDone) {
+                container.innerHTML = '<div style="color:#00f0ff;text-align:center;font-weight:600;padding:16px;">✅ Verified Human!</div>';
+                document.getElementById('botCount').textContent = '5';
+                return;
+            }
+
+            container.innerHTML = '';
+            let currentStep = state.botStep || 0;
+
+            function updateStepStates() {
+                const steps = container.querySelectorAll('.bot-method');
+                steps.forEach((stepEl, idx) => {
+                    const inputs = stepEl.querySelectorAll('input, button');
+                    if (idx < currentStep) {
+                        stepEl.className = 'bot-method completed';
+                        stepEl.style.pointerEvents = 'none';
+                        inputs.forEach(i => { i.disabled = true; i.readOnly = true; });
+                    } else if (idx === currentStep) {
+                        stepEl.className = 'bot-method active-step';
+                        stepEl.style.pointerEvents = 'auto';
+                        inputs.forEach(i => { i.disabled = false; i.readOnly = false; });
+                    } else {
+                        stepEl.className = 'bot-method disabled-step';
+                        stepEl.style.pointerEvents = 'none';
+                        inputs.forEach(i => { i.disabled = true; i.readOnly = true; });
+                    }
+                });
+                document.getElementById('botCount').textContent = currentStep;
+            }
+
+            function advanceStep() {
+                currentStep++;
+                state.botStep = currentStep;
+                saveState();
+                updateStepStates();
+                if (currentStep >= 5) {
+                    state.botDone = true;
+                    saveState();
+                    revealNextLetter();
+                    setTimeout(() => goToSection(2), 600);
+                }
+            }
+
+            // Challenge 1: Checkbox
+            const m1 = document.createElement('div');
+            m1.className = 'bot-method';
+            m1.innerHTML = `
+                <span class="method-label">1. Check the box</span>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;background:rgba(255,255,255,0.03);padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+                    <input type="checkbox" id="bot-cb" style="width:20px;height:20px;accent-color:#00f0ff;cursor:pointer;" />
+                    <span style="font-size:0.95rem;color:#d8dce8;">I am human</span>
+                </label>`;
+            m1.querySelector('#bot-cb').addEventListener('change', (e) => {
+                if (e.target.checked) advanceStep();
+            });
+
+            // Challenge 2: Emojis
+            const m2 = document.createElement('div');
+            m2.className = 'bot-method';
+            m2.innerHTML = `
+                <span class="method-label">2. Click all cats 🐱</span>
+                <div style="display:flex;gap:12px;font-size:1.6rem;">
+                    <button type="button" class="cat-btn" data-cat="true" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:8px 16px;cursor:pointer;transition:all 0.2s;">🐱</button>
+                    <button type="button" class="cat-btn" data-cat="false" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:8px 16px;cursor:pointer;transition:all 0.2s;">🐶</button>
+                    <button type="button" class="cat-btn" data-cat="true" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:8px 16px;cursor:pointer;transition:all 0.2s;">🐱</button>
+                </div>`;
+            let catsClicked = 0;
+            m2.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.dataset.cat === 'true' && !btn.dataset.done) {
+                        btn.dataset.done = 'true';
+                        btn.style.borderColor = '#00f0ff';
+                        btn.style.background = 'rgba(0, 240, 255, 0.2)';
+                        catsClicked++;
+                        if (catsClicked === 2) advanceStep();
+                    } else if (btn.dataset.cat === 'false') {
+                        btn.style.borderColor = '#ff2d55';
+                        btn.style.background = 'rgba(255, 45, 85, 0.2)';
+                        setTimeout(() => {
+                            btn.style.borderColor = 'rgba(255,255,255,0.1)';
+                            btn.style.background = 'rgba(255,255,255,0.04)';
+                        }, 800);
+                    }
+                });
+            });
+
+            // Challenge 3: Math
+            const m3 = document.createElement('div');
+            m3.className = 'bot-method';
+            m3.innerHTML = `
+                <span class="method-label">3. Solve: 3 + 4 = ?</span>
+                <input type="number" id="bot-math" style="width:100px;text-align:center;font-size:1.1rem;" placeholder="?" autocomplete="off" />`;
+            m3.querySelector('#bot-math').addEventListener('input', (e) => {
+                if (e.target.value.trim() === '7') advanceStep();
+            });
+
+            // Challenge 4: Slider (Explicit Padding requirement)
+            const m4 = document.createElement('div');
+            m4.className = 'bot-method';
+            m4.style.padding = '14px 0px';
+            m4.innerHTML = `
+                <span class="method-label">4. Drag slider to full</span>
+                <input type="range" id="bot-slider" min="0" max="100" value="0" style="width:80%;max-width:240px;accent-color:#00f0ff;cursor:pointer;padding:14px 0px;" />`;
+            m4.querySelector('#bot-slider').addEventListener('input', (e) => {
+                if (parseInt(e.target.value, 10) >= 98) advanceStep();
+            });
+
+            // Challenge 5: Code match
+            const codeVal = "LOVE";
+            const m5 = document.createElement('div');
+            m5.className = 'bot-method';
+            m5.innerHTML = `
+                <span class="method-label">5. Enter code</span>
+                <div class="code-display" style="user-select:none;">${codeVal}</div>
+                <input type="text" id="bot-code" style="width:140px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:700;" placeholder="CODE" autocomplete="off" />`;
+            m5.querySelector('#bot-code').addEventListener('input', (e) => {
+                if (e.target.value.trim().toUpperCase() === codeVal) advanceStep();
+            });
+
+            container.append(m1, m2, m3, m4, m5);
+            updateStepStates();
+        }
+
+        /* ── SECTION 2: IMAGE DECODE ── */
+        function initImage() {
+            const btn = document.getElementById('decodeBtn');
+            const input = document.getElementById('decodeInput');
+            const err = document.getElementById('decodeError');
+
+            if (state.imageDone) {
+                input.value = TARGET_DECODE_MSG;
+                input.disabled = true;
+                btn.disabled = true;
+                err.textContent = '✅ decoded!';
+                err.style.color = '#00f0ff';
+                return;
+            }
+
+            btn.onclick = () => {
+                const val = input.value.trim();
+                if (val.toLowerCase() === TARGET_DECODE_MSG.toLowerCase() ||
+                   (val.toLowerCase().includes("i'm fine") && val.toLowerCase().includes("u r mine"))) {
+                    state.imageDone = true;
+                    revealNextLetter();
+                    err.textContent = '✅ decoded correctly!';
+                    err.style.color = '#00f0ff';
+                    btn.disabled = true;
+                    input.disabled = true;
+                    setTimeout(() => goToSection(3), 600);
+                } else {
+                    err.textContent = '❌ incorrect hidden message, try again';
+                    err.style.color = '#ff2d55';
+                }
+            };
+        }
+
+        /* ── SECTION 3: PC SPECS ── */
+        function initPcParts() {
+            const selects = ['cores', 'threads', 'ram', 'model', 'gpu', 'win', 'linux'];
+            const btn = document.getElementById('pcBtn');
+            const err = document.getElementById('pcError');
+
+            function check() {
+                let valid = true;
+                selects.forEach(k => {
+                    const el = document.getElementById('pc-' + k);
+                    if (!el || el.value !== CORRECT_PARTS[k]) valid = false;
+                });
+                btn.disabled = !valid;
+                return valid;
+            }
+
+            selects.forEach(k => {
+                const el = document.getElementById('pc-' + k);
+                if (el) el.onchange = check;
+            });
+
+            btn.onclick = () => {
+                if (check()) {
+                    state.pcDone = true;
+                    revealNextLetter();
+                    setTimeout(() => goToSection(4), 500);
+                } else {
+                    err.textContent = '❌ incorrect specs selected';
+                }
+            };
+        }
+
+        /* ── SECTION 4: MCQ QUIZ ── */
+        let mcqIdx = 0;
+        function initMcq() {
+            if (state.mcqDone) {
+                document.getElementById('mcqContainer').innerHTML = '<p style="color:#00f0ff;text-align:center;padding:10px;">✅ Quiz completed!</p>';
+                document.getElementById('mcqNextBtn').style.display = 'none';
+                document.getElementById('mcqDone').style.display = 'block';
+                return;
+            }
+            mcqIdx = 0;
+            renderMcq();
+        }
+
+        function renderMcq() {
+            const container = document.getElementById('mcqContainer');
+            const nextBtn = document.getElementById('mcqNextBtn');
+            const doneDiv = document.getElementById('mcqDone');
+            const qNum = document.getElementById('mcqQnum');
+
+            if (mcqIdx >= MCQ_QUESTIONS.length) {
+                state.mcqDone = true;
+                saveState();
+                revealNextLetter();
+                container.innerHTML = '';
+                nextBtn.style.display = 'none';
+                doneDiv.style.display = 'block';
+                document.getElementById('mcqProgress').textContent = 'completed!';
+                return;
+            }
+
+            const item = MCQ_QUESTIONS[mcqIdx];
+            qNum.textContent = mcqIdx + 1;
+            nextBtn.disabled = true;
+
+            let html = `<div class="mcq-question"><div class="q-text">${mcqIdx + 1}. ${item.q}</div><div class="mcq-options">`;
+            item.opts.forEach((opt, i) => {
+                html += `<div class="mcq-option" data-idx="${i}">${opt}</div>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML = html;
+
+            const opts = container.querySelectorAll('.mcq-option');
+            let answered = false;
+
+            opts.forEach(optEl => {
+                optEl.onclick = () => {
+                    if (answered) return;
+                    const selected = parseInt(optEl.dataset.idx, 10);
+
+                    if (selected === item.ans) {
+                        answered = true;
+                        optEl.classList.remove('wrong');
+                        optEl.classList.add('correct');
+                        nextBtn.disabled = false;
+
+                        opts.forEach(o => {
+                            o.style.pointerEvents = 'none';
+                            if (o !== optEl) {
+                                o.style.opacity = '0.4';
+                            }
+                        });
+                    } else {
+                        optEl.classList.add('wrong');
+                        optEl.style.pointerEvents = 'none';
+                        setTimeout(() => {
+                            if (!answered) {
+                                optEl.classList.remove('wrong');
+                                optEl.style.pointerEvents = 'auto';
+                            }
+                        }, 500);
+                    }
+                };
+            });
+
+            nextBtn.onclick = () => {
+                mcqIdx++;
+                renderMcq();
+            };
+        }
+
+        document.getElementById('mcqGoBtn').onclick = () => goToSection(5);
+
+        /* ── SECTION 5: "NOTHING" ── */
+        function initNothing() {
+            const input = document.getElementById('nothingInput');
+            const msg = document.getElementById('nothingMsg');
+            if (state.nothingDone) {
+                input.value = 'nothing';
+                input.readOnly = true;
+                msg.style.display = 'block';
+                return;
+            }
+
+            input.oninput = function() {
+                if (this.value.trim().toLowerCase() === 'nothing') {
+                    this.readOnly = true;
+                    state.nothingDone = true;
+                    revealNextLetter();
+                    msg.style.display = 'block';
+
+                    let count = 7;
+                    const notice = document.getElementById('redirectNotice');
+                    const timer = setInterval(() => {
+                        count--;
+                        if (count <= 0) {
+                            clearInterval(timer);
+                            goToSection(6);
+                        } else {
+                            notice.innerHTML = `${count}s redirecting to next section… <a id="redirectManual" style="color:#00f0ff;cursor:pointer;text-decoration:underline;">click here</a>`;
+                            const manualBtn = document.getElementById('redirectManual');
+                            if (manualBtn) manualBtn.onclick = () => { clearInterval(timer); goToSection(6); };
+                        }
+                    }, 1000);
+
+                    const manualBtn = document.getElementById('redirectManual');
+                    if (manualBtn) manualBtn.onclick = () => { clearInterval(timer); goToSection(6); };
+                }
+            };
+        }
+
+        /* ── SECTION 6: JIGARAM LOCKBOX ── */
+        const JIGARAM_ANS = 'uyisrai';
+        function initJigaram() {
+            const container = document.getElementById('jigaramBoxes');
+            const resultDiv = document.getElementById('jigaramResult');
+            if (state.jigaramDone) {
+                container.innerHTML = '';
+                resultDiv.style.display = 'block';
+                document.getElementById('jigaramNextBtn').onclick = () => goToSection(7);
+                return;
+            }
+
+            container.innerHTML = '';
+            const inputs = [];
+
+            for (let i = 0; i < 7; i++) {
+                const box = document.createElement('input');
+                box.className = 'jigaram-box';
+                box.maxLength = 1;
+                box.dataset.idx = i;
+                box.autocomplete = "off";
+
+                box.oninput = () => {
+                    const val = box.value.toLowerCase();
+                    box.value = val;
+                    if (val === JIGARAM_ANS[i]) {
+                        box.className = 'jigaram-box correct';
+                    } else if (val) {
+                        box.className = 'jigaram-box wrong';
+                    } else {
+                        box.className = 'jigaram-box';
+                    }
+
+                    if (val && i < 6) inputs[i + 1].focus();
+                    checkJigaram();
+                };
+
+                box.onkeydown = (e) => {
+                    if (e.key === 'Backspace' && !box.value && i > 0) {
+                        inputs[i - 1].focus();
+                    }
+                };
+
+                container.appendChild(box);
+                inputs.push(box);
+            }
+
+            function checkJigaram() {
+                const current = inputs.map(b => b.value.toLowerCase()).join('');
+                if (current === JIGARAM_ANS) {
+                    state.jigaramDone = true;
+                    revealNextLetter();
+                    inputs.forEach(b => b.disabled = true);
+                    resultDiv.style.display = 'block';
+                    document.getElementById('jigaramNextBtn').onclick = () => goToSection(7);
+                }
+            }
+        }
+
+        /* ── SECTION 7: LOVE CONFIRM ── */
+        function initLoveConfirm() {
+            document.querySelectorAll('.love-confirm-btn').forEach(btn => {
+                btn.onclick = () => {
+                    if (!state.loveConfirmDone) {
+                        state.loveConfirmDone = true;
+                        revealNextLetter();
+                    }
+                    goToSection(8);
+                };
+            });
+        }
+
+        /* ── SECTION 8: LOVE TWIST ── */
+        function initLoveTwist() {
+            const b1 = document.getElementById('twistBtn1');
+            const b2 = document.getElementById('twistBtn2');
+            const mainText = document.getElementById('twistMainText');
+            const after = document.getElementById('twistAfter');
+
+            function triggerTwist(clickedBtn) {
+                state.loveTwistDone = true;
+                revealNextLetter();
+
+                document.body.classList.add('sad-theme');
+                mainText.textContent = 'Oh ok 😢💔';
+                b1.textContent = 'No fuck off';
+                b2.textContent = 'Hell nah';
+
+                b1.style.opacity = '0.5';
+                b2.style.opacity = '0.5';
+                clickedBtn.style.opacity = '1';
+                clickedBtn.style.borderColor = '#ff2d55';
+
+                after.style.display = 'block';
+                document.getElementById('twistNextBtn').onclick = () => goToSection(9);
+            }
+
+            b1.onclick = () => triggerTwist(b1);
+            b2.onclick = () => triggerTwist(b2);
+        }
+
+        /* ── SECTION 9: MESSENGER ── */
+        function initMessenger() {
+            document.body.classList.add('sad-theme');
+            const container = document.getElementById('messengerContainer');
+            const btnsDiv = document.getElementById('messengerBtns');
+            container.innerHTML = '';
+            btnsDiv.innerHTML = '';
+
+            addMsg('other', 'Oh ok 😢💔');
+            showMessengerStep(0);
+        }
+
+        function addMsg(type, text) {
+            const container = document.getElementById('messengerContainer');
+            const div = document.createElement('div');
+            div.className = `msg ${type}`;
+            div.innerHTML = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showMessengerStep(step) {
+            const btnsDiv = document.getElementById('messengerBtns');
+            btnsDiv.innerHTML = '';
+
+            if (step === 0) {
+                createMsgBtn('NOOO I LOVE UUU', () => handleMsgStep(1, 'Mb I\'m rly losing my interest'));
+                createMsgBtn('MY BBY I SAID ILY', () => handleMsgStep(1, 'U r so ugly n annoying Im literally losing my interest'));
+            } else if (step === 1) {
+                createMsgBtn('IM NOT SRS MY LOVE', () => handleMsgStep(2, 'I wish u can find someone who rly loves u'));
+                createMsgBtn('BBY I NEVER LOSE interest', () => handleMsgStep(2, 'I wish my ash was here'));
+            } else if (step === 2) {
+                createMsgBtn('MAHAN', () => handleMsgStep(3, 'Bye 4ever'));
+                createMsgBtn('BABA', () => handleMsgStep(3, 'F Off'));
+            } else if (step === 3) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'btn';
+                nextBtn.textContent = 'continue ➜';
+                nextBtn.onclick = () => {
+                    state.messengerDone = true;
+                    saveState();
+                    goToSection(10);
+                };
+                btnsDiv.appendChild(nextBtn);
+            }
+        }
+
+        function createMsgBtn(label, callback) {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-small btn-outline';
+            btn.textContent = label;
+            btn.onclick = callback;
+            document.getElementById('messengerBtns').appendChild(btn);
+        }
+
+        function handleMsgStep(step, replyText) {
+            document.getElementById('messengerBtns').innerHTML = '';
+            setTimeout(() => {
+                if (step === 1) {
+                    addMsg('user', replyText);
+                    setTimeout(() => {
+                        addMsg('other', "R u srs? 😢");
+                        showMessengerStep(1);
+                    }, 600);
+                } else if (step === 2) {
+                    addMsg('user', replyText);
+                    setTimeout(() => {
+                        addMsg('other', "I wish we could be <b>us</b>. Pls dont leave me. I rly want u 😢💔");
+                        showMessengerStep(2);
+                    }, 600);
+                } else if (step === 3) {
+                    addMsg('user', replyText);
+                    setTimeout(() => {
+                        addMsg('other', "Sighs 😔");
+                        showMessengerStep(3);
+                    }, 600);
+                }
+            }, 300);
+        }
+
+        /* ── SECTION 10: REVEAL ── */
+        function initReveal() {
+            document.body.classList.remove('sad-theme');
+            document.getElementById('revealEndBtn').onclick = () => {
+                state.revealDone = true;
+                saveState();
+                goToSection(11);
+            };
+        }
+
+        /* ── SECTION 11: FINAL ── */
+        function initFinal() {
+            const input = document.getElementById('finalMessageInput');
+            const btn = document.getElementById('finalSaveBtn');
+
+            if (state.finalDone) {
+                input.value = OVERRIDE_FINAL_TEXT;
+                input.disabled = true;
+                btn.disabled = true;
+                btn.textContent = '❤️ saved & cherished ❤️';
+                return;
+            }
+
+            btn.onclick = () => {
+                input.value = OVERRIDE_FINAL_TEXT;
+                state.finalMessage = OVERRIDE_FINAL_TEXT;
+                state.finalDone = true;
+                saveState();
+                input.disabled = true;
+                btn.disabled = true;
+                btn.textContent = '❤️ saved & cherished ❤️';
+            };
+        }
+
+        /* ── INIT ── */
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeader();
+            goToSection(state.section || 0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SSC Study Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="data.js" defer></script>
+    <style>
+        /* ===== DARK BLUE DASHBOARD THEME ===== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary-color: #0d9488;
+            --accent-color: #dc2626;
+            --light-color: #0f172a;
+            --dark-color: #f8fafc;
+            --gray-light: #1e293b;
+            --gray-medium: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.4);
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: #0f172a;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .login-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--gray-medium);
+        }
+
+        /* ===== DASHBOARD HEADER ===== */
+        header {
+            background: var(--light-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--gray-medium);
+            margin: 0;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ===== DASHBOARD LAYOUT ===== */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .dashboard-sidebar {
+            width: 250px;
+            background: var(--light-color);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: fixed;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h3 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--gray-light);
+            border-left-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* ===== DASHBOARD CARDS ===== */
+        .dashboard-card {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            background: var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-content h3 {
+            font-size: 2rem;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .stat-content p {
+            color: var(--gray-medium);
+            margin: 0;
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: var(--gray-light);
+            color: var(--dark-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ===== TABLES ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--gray-light);
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .table tr:hover {
+            background: var(--gray-light);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gray-medium), var(--border-color));
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-color), #ef4444);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: var(--light-color);
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-medium);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* ===== SETTINGS TABS ===== */
+        .settings-tabs {
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-medium);
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .color-picker-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-picker {
+            height: 50px;
+            padding: 0.5rem;
+        }
+
+        /* ===== BACKUP & RESTORE ===== */
+        .backup-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .action-card {
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .action-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .action-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: var(--gray-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .file-upload {
+            margin-top: 1rem;
+        }
+
+        .file-upload input {
+            width: 100%;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: var(--light-color);
+            border: 1px solid var(--border-color);
+            color: var(--dark-color);
+            border-radius: var(--border-radius-sm);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .backup-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-sidebar {
+                width: 70px;
+            }
+            
+            .dashboard-content {
+                margin-left: 70px;
+            }
+            
+            .sidebar-header h3,
+            .sidebar-menu a span:last-child {
+                display: none;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--light-color);
+            border-left: 4px solid var(--success-color);
+            border-radius: var(--border-radius-sm);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-heavy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            color: var(--dark-color);
+        }
+
+        .notification-error {
+            border-left-color: var(--accent-color);
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--gray-medium);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-medium);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Admin Login</h2>
+                    <p>Enter your credentials to access the dashboard</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Sign In</button>
+                </form>
+                <div id="loginError" style="color: var(--accent-color); margin-top: 1rem; display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div id="dashboardContent" style="display: none;">
+        <header>
+            <div class="container header-container">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Admin Dashboard</h1>
+                        <p>SSC Study Portal Management</p>
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button id="logoutBtn" class="btn btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-header">
+                    <h3>Dashboard</h3>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" data-section="dashboard" class="active">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </a></li>
+                    <li><a href="#" data-section="subjects">
+                        <i class="fas fa-book"></i>
+                        <span>Manage Subjects</span>
+                    </a></li>
+                    <li><a href="#" data-section="chapters">
+                        <i class="fas fa-list-ol"></i>
+                        <span>Manage Chapters</span>
+                    </a></li>
+                    <li><a href="#" data-section="resources">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Manage Resources</span>
+                    </a></li>
+                    <li><a href="#" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a></li>
+                    <li><a href="#" data-section="backup">
+                        <i class="fas fa-database"></i>
+                        <span>Backup & Restore</span>
+                    </a></li>
+                </ul>
+            </aside>
+
+            <main class="dashboard-content">
+                <!-- Dashboard Overview -->
+                <section id="dashboardSection" class="dashboard-section active">
+                    <div class="dashboard-card">
+                        <h2>Welcome to Admin Dashboard</h2>
+                        <p>Manage all content for the SSC Study Portal from here.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="subjectCount">0</h3>
+                                <p>Subjects</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-list-ol"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="chapterCount">0</h3>
+                                <p>Chapters</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="resourceCount">0</h3>
+                                <p>Resources</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Admin</h3>
+                                <p>Active</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn" id="addSubjectQuick">
+                                <i class="fas fa-plus"></i> Add New Subject
+                            </button>
+                            <button class="btn" id="addChapterQuick">
+                                <i class="fas fa-plus"></i> Add New Chapter
+                            </button>
+                            <button class="btn" id="backupQuick">
+                                <i class="fas fa-download"></i> Backup Data
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manage Subjects -->
+                <section id="subjectsSection" class="dashboard-section">
+                    <div class="dashboard-card">
+                        <div class="section-header">
+                            <h2>Manage Subjects</h2>
+                            <button class="btn" id="addSubjectBtn">
+                                <i class="fas fa-plus"></i> Add Subject
+                            </button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Subject Name</th>
+                                        <th>Icon</th>
+                                        <th>Description</th>
+                                        <th>Chapters</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subjectsTableBody">
+                                    <!-- Subjects will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manage Chapters -->
+                <section id="chaptersSection" class="dashboard-section">
+                    <div class="dashboard-card">
+                        <div class="section-header">
+                            <h2>Manage Chapters</h2>
+                            <div class="form-group" style="max-width: 300px;">
+                                <select id="subjectFilter" class="form-control">
+                                    <option value="">All Subjects</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Chapter ID</th>
+                                        <th>Chapter Title</th>
+                                        <th>Resources</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chaptersTableBody">
+                                    <!-- Chapters will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manage Resources -->
+                <section id="resourcesSection" class="dashboard-section">
+                    <div class="dashboard-card">
+                        <div class="section-header">
+                            <h2>Manage Resources</h2>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <select id="resourceSubjectFilter" class="form-control" style="min-width: 200px;">
+                                    <option value="">Select Subject</option>
+                                </select>
+                                <select id="resourceChapterFilter" class="form-control" style="min-width: 200px;">
+                                    <option value="">Select Chapter</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="resourceEditor">
+                            <div class="empty-placeholder" style="text-align: center; padding: 3rem; color: var(--gray-medium);">
+                                <i class="fas fa-file-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <h3>No Chapter Selected</h3>
+                                <p>Select a subject and chapter to manage resources</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settingsSection" class="dashboard-section">
+                    <div class="dashboard-card">
+                        <h2>Settings</h2>
+                        
+                        <div class="settings-tabs">
+                            <div class="tab-buttons">
+                                <button class="tab-btn active" data-tab="admin">Admin Settings</button>
+                                <button class="tab-btn" data-tab="site">Site Settings</button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="adminTab">
+                                    <form id="adminSettingsForm">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="adminUsername">Username</label>
+                                                <input type="text" id="adminUsername" class="form-control" value="admin">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="adminPassword">New Password</label>
+                                                <input type="password" id="adminPassword" class="form-control" placeholder="Leave blank to keep current">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="confirmPassword">Confirm Password</label>
+                                                <input type="password" id="confirmPassword" class="form-control">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="adminEmail">Admin Email</label>
+                                                <input type="email" id="adminEmail" class="form-control" placeholder="admin@example.com">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn">Save Changes</button>
+                                    </form>
+                                </div>
+                                
+                                <div class="tab-pane" id="siteTab">
+                                    <form id="siteSettingsForm">
+                                        <div class="form-group">
+                                            <label for="siteTitle">Site Title</label>
+                                            <input type="text" id="siteTitle" class="form-control" value="SSC Science Study Portal">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="siteDescription">Site Description</label>
+                                            <textarea id="siteDescription" class="form-control" rows="3">Bangladesh Secondary School Certificate (Science Group)</textarea>
+                                        </div>
+                                        <button type="submit" class="btn">Save Settings</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Backup & Restore -->
+                <section id="backupSection" class="dashboard-section">
+                    <div class="dashboard-card">
+                        <h2>Backup & Restore</h2>
+                        
+                        <div class="backup-actions">
+                            <div class="action-card">
+                                <i class="fas fa-download"></i>
+                                <h4>Backup Data</h4>
+                                <p>Download all data as JSON file</p>
+                                <button id="backupBtn" class="btn">
+                                    <i class="fas fa-download"></i> Backup Now
+                                </button>
+                            </div>
+                            
+                            <div class="action-card">
+                                <i class="fas fa-upload"></i>
+                                <h4>Restore Data</h4>
+                                <p>Upload JSON file to restore data</p>
+                                <div class="file-upload">
+                                    <input type="file" id="restoreFile" accept=".json">
+                                    <button id="restoreBtn" class="btn btn-secondary" disabled>
+                                        <i class="fas fa-upload"></i> Restore
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="action-card">
+                                <i class="fas fa-trash-alt"></i>
+                                <h4>Reset Data</h4>
+                                <p>Reset all data to default</p>
+                                <button id="resetBtn" class="btn btn-danger">
+                                    <i class="fas fa-trash-alt"></i> Reset All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Subject</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="subjectForm">
+                    <input type="hidden" id="subjectId">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name *</label>
+                        <input type="text" id="subjectName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectIcon">Icon Class *</label>
+                        <input type="text" id="subjectIcon" class="form-control" value="fas fa-book" required>
+                        <small style="color: var(--gray-medium);">Use Font Awesome class names (e.g., fas fa-book, fas fa-atom)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectDescription">Description</label>
+                        <textarea id="subjectDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn">Save Subject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="chapterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Chapter</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="chapterForm">
+                    <input type="hidden" id="chapterSubjectId">
+                    <input type="hidden" id="chapterKey">
+                    <div class="form-group">
+                        <label for="chapterSubject">Subject *</label>
+                        <select id="chapterSubject" class="form-control" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="chapterTitle">Chapter Title *</label>
+                        <input type="text" id="chapterTitle" class="form-control" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn">Save Chapter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="resourceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Resource</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="resourceForm">
+                    <input type="hidden" id="resourceSubjectId">
+                    <input type="hidden" id="resourceChapterId">
+                    <input type="hidden" id="resourceType">
+                    <div class="form-group">
+                        <label for="resourceTitle">Resource Title *</label>
+                        <input type="text" id="resourceTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resourceUrl">URL/Link *</label>
+                        <input type="text" id="resourceUrl" class="form-control" required placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="resourceDescription">Description</label>
+                        <textarea id="resourceDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn">Add Resource</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                <button type="button" id="confirmAction" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ADMIN CREDENTIALS =====
+        const ADMIN_CREDENTIALS = {
+            username: "admin",
+            password: "admin123"
+        };
+
+        // ===== GLOBAL STATE =====
+        let currentAdmin = null;
+        let editingSubject = null;
+        let editingChapter = null;
+        let editingResource = null;
+        
+        const resourceCategories = {
+            youtube: { name: "YouTube Videos", icon: "fab fa-youtube" },
+            notes: { name: "Notes", icon: "fas fa-sticky-note" },
+            pdfs: { name: "PDFs", icon: "fas fa-file-pdf" },
+            qa: { name: "Q&A", icon: "fas fa-question-circle" },
+            mcq: { name: "MCQs", icon: "fas fa-list-ol" },
+            explanation: { name: "Explanations", icon: "fas fa-lightbulb" }
+        };
+
+        // ===== INITIALIZE DASHBOARD =====
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            setupEventListeners();
+        });
+
+        // ===== LOGIN MANAGEMENT =====
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+            const savedUser = localStorage.getItem('adminUsername');
+            
+            if (isLoggedIn && savedUser === ADMIN_CREDENTIALS.username) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboardContent').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            currentAdmin = ADMIN_CREDENTIALS.username;
+            loadStatistics();
+            loadSubjectsTable();
+            loadSubjectFilters();
+        }
+
+        // ===== DATA MANAGEMENT =====
+        function saveToDatabase() {
+            return sscDatabase.saveToLocalStorage();
+        }
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            
+            // Navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', handleNavigation);
+            });
+            
+            // Quick actions
+            document.getElementById('addSubjectQuick').addEventListener('click', () => showSubjectModal());
+            document.getElementById('addChapterQuick').addEventListener('click', () => showChapterModal());
+            document.getElementById('backupQuick').addEventListener('click', backupData);
+            
+            // Subject management
+            document.getElementById('addSubjectBtn').addEventListener('click', () => showSubjectModal());
+            document.getElementById('subjectForm').addEventListener('submit', handleSubjectForm);
+            
+            // Chapter management
+            document.getElementById('subjectFilter').addEventListener('change', filterChaptersTable);
+            document.getElementById('chapterForm').addEventListener('submit', handleChapterForm);
+            
+            // Resource management
+            document.getElementById('resourceSubjectFilter').addEventListener('change', updateChapterFilter);
+            document.getElementById('resourceChapterFilter').addEventListener('change', loadResourceEditor);
+            document.getElementById('resourceForm').addEventListener('submit', handleResourceForm);
+            
+            // Settings
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', handleTabClick);
+            });
+            document.getElementById('adminSettingsForm').addEventListener('submit', handleAdminSettings);
+            document.getElementById('siteSettingsForm').addEventListener('submit', handleSiteSettings);
+            
+            // Backup & Restore
+            document.getElementById('backupBtn').addEventListener('click', backupData);
+            document.getElementById('restoreFile').addEventListener('change', handleRestoreFile);
+            document.getElementById('restoreBtn').addEventListener('click', restoreData);
+            document.getElementById('resetBtn').addEventListener('click', confirmResetData);
+            
+            // Modal controls
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+            
+            // Confirm modal
+            document.getElementById('confirmAction').addEventListener('click', executeConfirmAction);
+        }
+
+        // ===== LOGIN/LOGOUT =====
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('adminUsername', username);
+                showDashboard();
+                document.getElementById('loginError').style.display = 'none';
+            } else {
+                document.getElementById('loginError').textContent = 'Invalid username or password';
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminUsername');
+            showLogin();
+        }
+
+        // ===== NAVIGATION =====
+        function handleNavigation(e) {
+            e.preventDefault();
+            const section = this.getAttribute('data-section');
+            
+            // Update active nav item
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Show selected section
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(section + 'Section').classList.add('active');
+            
+            // Load section data
+            switch(section) {
+                case 'subjects':
+                    loadSubjectsTable();
+                    break;
+                case 'chapters':
+                    loadChaptersTable();
+                    break;
+                case 'resources':
+                    loadResourceEditor();
+                    break;
+            }
+        }
+
+        // ===== STATISTICS =====
+        function loadStatistics() {
+            const stats = sscDatabase.getStats();
+            
+            document.getElementById('subjectCount').textContent = stats.subjects;
+            document.getElementById('chapterCount').textContent = stats.chapters;
+            document.getElementById('resourceCount').textContent = stats.resources;
+        }
+
+        // ===== SUBJECT MANAGEMENT =====
+        function loadSubjectsTable() {
+            const tbody = document.getElementById('subjectsTableBody');
+            tbody.innerHTML = '';
+            
+            for (const [id, subject] of Object.entries(sscDatabase.subjects)) {
+                const chapterCount = Object.keys(subject.chapters).length;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><code>${id}</code></td>
+                    <td><i class="${subject.icon}"></i> <strong>${subject.name}</strong></td>
+                    <td><code>${subject.icon}</code></td>
+                    <td>${subject.description || 'No description'}</td>
+                    <td><span style="background: var(--primary-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">${chapterCount} chapters</span></td>
+                    <td>
+                        <button class="btn btn-sm" onclick="editSubject('${id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSubject('${id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function showSubjectModal(editId = null) {
+            editingSubject = editId;
+            const form = document.getElementById('subjectForm');
+            form.reset();
+            
+            if (editId) {
+                const subject = sscDatabase.subjects[editId];
+                document.getElementById('subjectId').value = editId;
+                document.getElementById('subjectName').value = subject.name;
+                document.getElementById('subjectIcon').value = subject.icon;
+                document.getElementById('subjectDescription').value = subject.description || '';
+                document.querySelector('#subjectModal h3').textContent = 'Edit Subject';
+            } else {
+                document.getElementById('subjectId').value = '';
+                document.querySelector('#subjectModal h3').textContent = 'Add New Subject';
+            }
+            
+            document.getElementById('subjectModal').style.display = 'flex';
+        }
+
+        function editSubject(id) {
+            showSubjectModal(id);
+        }
+
+        function deleteSubject(id) {
+            showConfirmModal(`Delete "${sscDatabase.subjects[id]?.name}"? This will also delete all chapters and resources.`, () => {
+                delete sscDatabase.subjects[id];
+                saveToDatabase();
+                loadStatistics();
+                loadSubjectsTable();
+                loadSubjectFilters();
+                showNotification('Subject deleted successfully');
+            });
+        }
+
+        function handleSubjectForm(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('subjectId').value || generateId(document.getElementById('subjectName').value);
+            const name = document.getElementById('subjectName').value;
+            const icon = document.getElementById('subjectIcon').value;
+            const description = document.getElementById('subjectDescription').value;
+            
+            if (editingSubject) {
+                sscDatabase.subjects[editingSubject].name = name;
+                sscDatabase.subjects[editingSubject].icon = icon;
+                sscDatabase.subjects[editingSubject].description = description;
+            } else {
+                sscDatabase.subjects[id] = {
+                    name,
+                    icon,
+                    description,
+                    chapters: {}
+                };
+            }
+            
+            saveToDatabase();
+            loadStatistics();
+            loadSubjectsTable();
+            loadSubjectFilters();
+            closeAllModals();
+            showNotification(editingSubject ? 'Subject updated successfully' : 'Subject added successfully');
+        }
+
+        // ===== CHAPTER MANAGEMENT =====
+        function loadSubjectFilters() {
+            const subjectFilter = document.getElementById('subjectFilter');
+            const resourceSubjectFilter = document.getElementById('resourceSubjectFilter');
+            
+            // Clear existing options except first
+            while (subjectFilter.options.length > 1) subjectFilter.remove(1);
+            while (resourceSubjectFilter.options.length > 1) resourceSubjectFilter.remove(1);
+            
+            for (const [id, subject] of Object.entries(sscDatabase.subjects)) {
+                const option1 = document.createElement('option');
+                option1.value = id;
+                option1.textContent = subject.name;
+                subjectFilter.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = id;
+                option2.textContent = subject.name;
+                resourceSubjectFilter.appendChild(option2);
+            }
+        }
+
+        function loadChaptersTable() {
+            const tbody = document.getElementById('chaptersTableBody');
+            tbody.innerHTML = '';
+            
+            for (const [subjectId, subject] of Object.entries(sscDatabase.subjects)) {
+                for (const [chapterId, chapter] of Object.entries(subject.chapters)) {
+                    const resourceCount = Object.values(chapter.resources).reduce((sum, arr) => sum + arr.length, 0);
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><i class="${subject.icon}"></i> ${subject.name}</td>
+                        <td><code>${chapterId}</code></td>
+                        <td>${chapter.title}</td>
+                        <td><span style="background: var(--primary-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">${resourceCount} resources</span></td>
+                        <td>
+                            <button class="btn btn-sm" onclick="editChapter('${subjectId}', '${chapterId}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteChapter('${subjectId}', '${chapterId}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            }
+        }
+
+        function filterChaptersTable() {
+            const subjectId = document.getElementById('subjectFilter').value;
+            const rows = document.querySelectorAll('#chaptersTableBody tr');
+            
+            rows.forEach(row => {
+                if (!subjectId || row.cells[0].textContent.includes(sscDatabase.subjects[subjectId]?.name)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function showChapterModal(subjectId = null, chapterId = null) {
+            editingChapter = chapterId ? { subjectId, chapterId } : null;
+            const form = document.getElementById('chapterForm');
+            form.reset();
+            
+            // Populate subject select
+            const subjectSelect = document.getElementById('chapterSubject');
+            subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+            for (const [id, subject] of Object.entries(sscDatabase.subjects)) {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = subject.name;
+                if (id === subjectId) option.selected = true;
+                subjectSelect.appendChild(option);
+            }
+            
+            if (chapterId) {
+                const chapter = sscDatabase.subjects[subjectId].chapters[chapterId];
+                document.getElementById('chapterSubjectId').value = subjectId;
+                document.getElementById('chapterKey').value = chapterId;
+                document.getElementById('chapterTitle').value = chapter.title;
+                document.querySelector('#chapterModal h3').textContent = 'Edit Chapter';
+            } else {
+                document.getElementById('chapterSubjectId').value = '';
+                document.getElementById('chapterKey').value = '';
+                document.querySelector('#chapterModal h3').textContent = 'Add New Chapter';
+            }
+            
+            document.getElementById('chapterModal').style.display = 'flex';
+        }
+
+        function editChapter(subjectId, chapterId) {
+            showChapterModal(subjectId, chapterId);
+        }
+
+        function deleteChapter(subjectId, chapterId) {
+            const chapterTitle = sscDatabase.subjects[subjectId]?.chapters[chapterId]?.title;
+            showConfirmModal(`Delete chapter "${chapterTitle}"? This will also delete all resources.`, () => {
+                delete sscDatabase.subjects[subjectId].chapters[chapterId];
+                saveToDatabase();
+                loadStatistics();
+                loadChaptersTable();
+                showNotification('Chapter deleted successfully');
+            });
+        }
+
+        function handleChapterForm(e) {
+            e.preventDefault();
+            
+            const subjectId = document.getElementById('chapterSubject').value;
+            const chapterKey = document.getElementById('chapterKey').value || `chapter${Object.keys(sscDatabase.subjects[subjectId].chapters).length + 1}`;
+            const chapterTitle = document.getElementById('chapterTitle').value;
+            
+            if (!sscDatabase.subjects[subjectId]) {
+                showNotification('Please select a valid subject', 'error');
+                return;
+            }
+            
+            if (editingChapter) {
+                sscDatabase.subjects[editingChapter.subjectId].chapters[editingChapter.chapterId].title = chapterTitle;
+            } else {
+                sscDatabase.subjects[subjectId].chapters[chapterKey] = {
+                    title: chapterTitle,
+                    resources: {
+                        youtube: [], notes: [], pdfs: [], qa: [], mcq: [], explanation: []
+                    }
+                };
+            }
+            
+            saveToDatabase();
+            loadStatistics();
+            loadChaptersTable();
+            closeAllModals();
+            showNotification(editingChapter ? 'Chapter updated successfully' : 'Chapter added successfully');
+        }
+
+        // ===== RESOURCE MANAGEMENT =====
+        function updateChapterFilter() {
+            const subjectId = document.getElementById('resourceSubjectFilter').value;
+            const chapterFilter = document.getElementById('resourceChapterFilter');
+            
+            chapterFilter.innerHTML = '<option value="">Select Chapter</option>';
+            
+            if (subjectId && sscDatabase.subjects[subjectId]) {
+                for (const [id, chapter] of Object.entries(sscDatabase.subjects[subjectId].chapters)) {
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = chapter.title;
+                    chapterFilter.appendChild(option);
+                }
+            }
+        }
+
+        function loadResourceEditor() {
+            const subjectId = document.getElementById('resourceSubjectFilter').value;
+            const chapterId = document.getElementById('resourceChapterFilter').value;
+            const editor = document.getElementById('resourceEditor');
+            
+            if (!subjectId || !chapterId) {
+                editor.innerHTML = `
+                    <div class="empty-placeholder" style="text-align: center; padding: 3rem; color: var(--gray-medium);">
+                        <i class="fas fa-file-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>No Chapter Selected</h3>
+                        <p>Select a subject and chapter to manage resources</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const subject = sscDatabase.subjects[subjectId];
+            const chapter = subject.chapters[chapterId];
+            
+            let html = `
+                <div style="margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                    <h4>${subject.name} - ${chapter.title}</h4>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                        ${Object.entries(resourceCategories).map(([type, info]) => `
+                            <span style="background: var(--gray-light); padding: 0.5rem 1rem; border-radius: var(--border-radius-sm); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="${info.icon}"></i>
+                                ${chapter.resources[type]?.length || 0} ${info.name}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Create tabs for each resource type
+            html += '<div style="display: flex; flex-direction: column; gap: 1.5rem;">';
+            for (const [type, info] of Object.entries(resourceCategories)) {
+                const resources = chapter.resources[type] || [];
+                
+                html += `
+                    <div style="background: var(--gray-light); border-radius: var(--border-radius); overflow: hidden;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--light-color);">
+                            <h5 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="${info.icon}"></i> ${info.name}
+                            </h5>
+                            <button class="btn btn-sm" onclick="addResource('${subjectId}', '${chapterId}', '${type}')">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            ${resources.length > 0 ? resources.map((resource, index) => `
+                                <div style="background: var(--light-color); padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <strong>${resource.title || 'Resource ' + (index + 1)}</strong>
+                                        ${resource.description ? `<p style="margin: 0.5rem 0 0; color: var(--gray-medium); font-size: 0.9rem;">${resource.description}</p>` : ''}
+                                        ${resource.url ? `<a href="${resource.url}" target="_blank" style="color: var(--primary-color); font-size: 0.9rem;">${resource.url}</a>` : ''}
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-sm" onclick="editResource('${subjectId}', '${chapterId}', '${type}', ${index})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="deleteResource('${subjectId}', '${chapterId}', '${type}', ${index})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('') : `
+                                <div style="text-align: center; padding: 2rem; color: var(--gray-medium);">
+                                    <i class="${info.icon}" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                                    <p>No ${info.name.toLowerCase()} added yet</p>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }
+            html += '</div>';
+            
+            editor.innerHTML = html;
+        }
+
+        function addResource(subjectId, chapterId, type) {
+            editingResource = null;
+            const form = document.getElementById('resourceForm');
+            form.reset();
+            
+            document.getElementById('resourceSubjectId').value = subjectId;
+            document.getElementById('resourceChapterId').value = chapterId;
+            document.getElementById('resourceType').value = type;
+            
+            const typeName = resourceCategories[type]?.name || type;
+            document.querySelector('#resourceModal h3').textContent = `Add ${typeName}`;
+            document.getElementById('resourceModal').style.display = 'flex';
+        }
+
+        function editResource(subjectId, chapterId, type, index) {
+            editingResource = { subjectId, chapterId, type, index };
+            const resources = sscDatabase.subjects[subjectId].chapters[chapterId].resources[type];
+            const resource = resources[index];
+            
+            const form = document.getElementById('resourceForm');
+            form.reset();
+            
+            document.getElementById('resourceSubjectId').value = subjectId;
+            document.getElementById('resourceChapterId').value = chapterId;
+            document.getElementById('resourceType').value = type;
+            document.getElementById('resourceTitle').value = resource.title || '';
+            document.getElementById('resourceUrl').value = resource.url || '';
+            document.getElementById('resourceDescription').value = resource.description || '';
+            
+            const typeName = resourceCategories[type]?.name || type;
+            document.querySelector('#resourceModal h3').textContent = `Edit ${typeName}`;
+            document.getElementById('resourceModal').style.display = 'flex';
+        }
+
+        function deleteResource(subjectId, chapterId, type, index) {
+            showConfirmModal('Delete this resource?', () => {
+                sscDatabase.subjects[subjectId].chapters[chapterId].resources[type].splice(index, 1);
+                saveToDatabase();
+                loadResourceEditor();
+                loadStatistics();
+                showNotification('Resource deleted successfully');
+            });
+        }
+
+        function handleResourceForm(e) {
+            e.preventDefault();
+            
+            const subjectId = document.getElementById('resourceSubjectId').value;
+            const chapterId = document.getElementById('resourceChapterId').value;
+            const type = document.getElementById('resourceType').value;
+            const title = document.getElementById('resourceTitle').value;
+            const url = document.getElementById('resourceUrl').value;
+            const description = document.getElementById('resourceDescription').value;
+            
+            const resource = {
+                title,
+                url,
+                description,
+                added: new Date().toISOString(),
+                addedBy: currentAdmin
+            };
+            
+            if (editingResource) {
+                sscDatabase.subjects[editingResource.subjectId].chapters[editingResource.chapterId].resources[editingResource.type][editingResource.index] = resource;
+            } else {
+                sscDatabase.subjects[subjectId].chapters[chapterId].resources[type].push(resource);
+            }
+            
+            saveToDatabase();
+            loadResourceEditor();
+            loadStatistics();
+            closeAllModals();
+            showNotification(editingResource ? 'Resource updated successfully' : 'Resource added successfully');
+        }
+
+        // ===== SETTINGS =====
+        function handleTabClick(e) {
+            const tab = this.getAttribute('data-tab');
+            
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Show selected tab content
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function handleAdminSettings(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password && password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (username !== ADMIN_CREDENTIALS.username) {
+                ADMIN_CREDENTIALS.username = username;
+            }
+            
+            if (password) {
+                ADMIN_CREDENTIALS.password = password;
+            }
+            
+            showNotification('Admin settings updated successfully');
+        }
+
+        function handleSiteSettings(e) {
+            e.preventDefault();
+            const siteTitle = document.getElementById('siteTitle').value;
+            const siteDescription = document.getElementById('siteDescription').value;
+            
+            sscDatabase.config.siteTitle = siteTitle;
+            sscDatabase.config.siteDescription = siteDescription;
+            saveToDatabase();
+            
+            showNotification('Site settings updated successfully');
+        }
+
+        // ===== BACKUP & RESTORE =====
+        function backupData() {
+            const data = {
+                subjects: sscDatabase.subjects,
+                config: sscDatabase.config,
+                backupDate: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ssc-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Backup created successfully');
+        }
+
+        function handleRestoreFile() {
+            const file = this.files[0];
+            document.getElementById('restoreBtn').disabled = !file;
+        }
+
+        function restoreData() {
+            const file = document.getElementById('restoreFile').files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.subjects) {
+                        throw new Error('Invalid backup file');
+                    }
+                    
+                    showConfirmModal('This will replace all current data. Continue?', () => {
+                        sscDatabase.subjects = data.subjects;
+                        sscDatabase.config = data.config || sscDatabase.config;
+                        saveToDatabase();
+                        loadStatistics();
+                        loadSubjectsTable();
+                        loadSubjectFilters();
+                        document.getElementById('restoreFile').value = '';
+                        document.getElementById('restoreBtn').disabled = true;
+                        showNotification('Data restored successfully');
+                    });
+                } catch (error) {
+                    showNotification('Error: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmResetData() {
+            showConfirmModal('Reset ALL data to default? This cannot be undone.', resetData);
+        }
+
+        function resetData() {
+            sscDatabase.subjects = {
+                physics: {
+                    name: "Physics",
+                    icon: "fas fa-atom",
+                    description: "Laws of motion, energy, electricity, and modern physics",
+                    chapters: {
+                        chapter1: { 
+                            title: "ভৌত রাশি এবং পরিমাপ", 
+                            resources: {
+                                youtube: [],
+                                notes: [],
+                                pdfs: [],
+                                qa: [],
+                                mcq: [],
+                                explanation: []
+                            }
+                        }
+                    }
+                }
+            };
+            saveToDatabase();
+            loadStatistics();
+            loadSubjectsTable();
+            loadSubjectFilters();
+            showNotification('All data reset to default');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function generateId(name) {
+            return name.toLowerCase().replace(/[^a-z0-9]/g, '-');
+        }
+
+        // ===== MODAL MANAGEMENT =====
+        let confirmCallback = null;
+
+        function showConfirmModal(message, callback) {
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = callback;
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function executeConfirmAction() {
+            if (confirmCallback) {
+                confirmCallback();
+                closeAllModals();
+            }
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            editingSubject = null;
+            editingChapter = null;
+            editingResource = null;
+            confirmCallback = null;
+        }
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'error' ? 'notification-error' : ''}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Close button
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // ===== MAKE FUNCTIONS GLOBAL =====
+        window.editSubject = editSubject;
+        window.deleteSubject = deleteSubject;
+        window.editChapter = editChapter;
+        window.deleteChapter = deleteChapter;
+        window.addResource = addResource;
+        window.editResource = editResource;
+        window.deleteResource = deleteResource;
+    </script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Neon Love Linker</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <style>
+            /* ---------------- BASIC RESET ---------------- */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /* ---------------- GLOBAL THEME ---------------- */
+            body {
+                font-family: "Poppins", sans-serif;
+                background: #050505;
+                color: white;
+                overflow-x: hidden;
+            }
+
+            /* Neon Glow Template */
+            .neonTextPink {
+                color: #ff00c8;
+                text-shadow:
+                    0 0 10px #ff00c8,
+                    0 0 20px #ff00c8,
+                    0 0 40px #ff00c8;
+            }
+
+            .neonTextBlue {
+                color: #00ccff;
+                text-shadow:
+                    0 0 10px #00ccff,
+                    0 0 20px #00ccff,
+                    0 0 40px #00ccff;
+            }
+
+            /* ---------------- PARTICLE BACKGROUND ---------------- */
+            #particles {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            /* ---------------- PAGE STYLES ---------------- */
+            .page {
+                width: 100%;
+                height: 100vh;
+                display: none;
+                text-align: center;
+                padding-top: 120px;
+                animation: fadeIn 0.8s ease forwards;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .active {
+                display: block;
+            }
+
+            /* ---------------- BUTTONS ---------------- */
+            .btn {
+                margin: 20px;
+                padding: 14px 32px;
+                border-radius: 8px;
+                cursor: pointer;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                background: rgba(255, 255, 255, 0.05);
+                color: white;
+                font-size: 18px;
+                backdrop-filter: blur(4px);
+                transition: 0.3s;
+                box-shadow: 0 0 10px #00d9ff55;
+            }
+
+            .btn:hover {
+                box-shadow: 0 0 20px #00eaff;
+                transform: translateY(-4px);
+            }
+
+            /* ---------------- NAME BUTTON GRID ---------------- */
+            #nameGrid {
+                margin-top: 50px;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                max-width: 700px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            /* ---------------- HEART TITLE ---------------- */
+            #heartTitle {
+                font-size: 48px;
+                margin-bottom: 40px;
+            }
+
+            /* ---------------- ERROR MESSAGE ---------------- */
+            #errorMsg {
+                color: #ff0055;
+                text-shadow: 0 0 10px #ff0055;
+                font-size: 18px;
+                height: 28px;
+                margin-top: 10px;
+            }
+
+            /* ---------------- CERTIFICATE PAGE ---------------- */
+            #certBox {
+                margin-top: 80px;
+                padding: 40px;
+                border-radius: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(6px);
+                width: 70%;
+                margin-left: auto;
+                margin-right: auto;
+                box-shadow: 0 0 20px #ff00c8;
+                animation: popIn 0.8s ease;
+            }
+
+            @keyframes popIn {
+                from {
+                    transform: scale(0.7);
+                    opacity: 0;
+                }
+                to {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+
+            /* ---------------- AUDIO ---------------- */
+            #audioToggle {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 14px 20px;
+                z-index: 999;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="particles"></canvas>
+
+        <!-- AUDIO -->
+        <audio id="bgMusic" loop>
+            <source src="#" type="audio/mpeg" />
+        </audio>
+        <button id="audioToggle" class="btn">🔊 Music</button>
+
+        <!---------------- PAGE 1 ---------------->
+        <div id="page1" class="page active">
+            <h1 class="neonTextPink" style="font-size: 64px">
+                Neon Love Linker
+            </h1>
+            <button id="startBtn" class="btn neonTextBlue">Let's Go</button>
+        </div>
+
+        <!---------------- PAGE 2 ---------------->
+        <div id="page2" class="page">
+            <h1 id="heartTitle" class="neonTextPink">____ 💖 ____</h1>
+
+            <div id="errorMsg"></div>
+
+            <div id="nameGrid"></div>
+
+            <button id="undoBtn" class="btn neonTextBlue">Undo</button>
+            <button id="surpriseBtn" class="btn neonTextPink">
+                Surprise me ✨
+            </button>
+            <button id="saveBtn" class="btn neonTextBlue">Save Pair</button>
+            <button id="makeCertBtn" class="btn neonTextPink">
+                Generate Certificate
+            </button>
+        </div>
+
+        <!---------------- PAGE 3 (CERTIFICATE) ---------------->
+        <div id="page3" class="page">
+            <h1 class="neonTextPink">💖 Neon Bond Certificate 💖</h1>
+
+            <div id="certBox" class="neonTextBlue"></div>
+
+            <button onclick="showPage(2)" class="btn neonTextPink">Back</button>
+        </div>
+
+        <script>
+            /* -----------------------------------------------------------
+   PAGE SWITCHER
+------------------------------------------------------------ */
+            function showPage(n) {
+                const savedPair = localStorage.getItem("savedPair");
+                const leftSave = localStorage.getItem("leftSlot");
+                const rightSave = localStorage.getItem("rightSlot");
+                if (savedPair) {
+                    document.getElementById("heartTitle").innerText = savedPair;
+                    leftSlot.value = leftSave;
+                    rightSlot.value = rightSave;
+                    history.push("left");
+                    history.push("right");
+                }
+                document
+                    .querySelectorAll(".page")
+                    .forEach((p) => p.classList.remove("active"));
+                document.getElementById("page" + n).classList.add("active");
+            }
+
+            /* -----------------------------------------------------------
+   AUDIO CONTROL
+------------------------------------------------------------ */
+            const music = document.getElementById("bgMusic");
+            let playing = false;
+            document.getElementById("audioToggle").onclick = () => {
+                if (!playing) {
+                    music.volume = 0.4;
+                    music.play();
+                } else {
+                    music.pause();
+                }
+                playing = !playing;
+            };
+
+            /* -----------------------------------------------------------
+   PARTICLES BACKGROUND (simple neon dots)
+------------------------------------------------------------ */
+            const canvas = document.getElementById("particles");
+            const ctx = canvas.getContext("2d");
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+
+            let particlesArray = [];
+            for (let i = 0; i < 120; i++) {
+                particlesArray.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2,
+                    dx: (Math.random() - 0.5) * 0.4,
+                    dy: (Math.random() - 0.5) * 0.4,
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#ff00c8";
+                particlesArray.forEach((p) => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            /* -----------------------------------------------------------
+   NAME SELECTION SYSTEM
+------------------------------------------------------------ */
+            const leftSlot = { value: null };
+            const rightSlot = { value: null };
+            const names = [
+                "Mahan",
+                "Saiyuri",
+                "Luna",
+                "Luci",
+                "Mehvish",
+                "Chatgpt",
+                "Fadma",
+                "Heather",
+                "Eli",
+                "Sara",
+            ];
+
+            const nameGrid = document.getElementById("nameGrid");
+            names.forEach((n) => {
+                let b = document.createElement("button");
+                b.className = "btn";
+                b.innerHTML = n;
+                b.onclick = () => pickName(n);
+                nameGrid.appendChild(b);
+            });
+
+            /* Update heart title */
+            function updateHeart() {
+                const left = leftSlot.value || "____";
+                const right = rightSlot.value || "____";
+
+                document.getElementById("heartTitle").innerHTML =
+                    left + " 💖 " + right;
+            }
+
+            /* Error message */
+            function showError(msg) {
+                const e = document.getElementById("errorMsg");
+                e.innerHTML = msg;
+                setTimeout(() => (e.innerHTML = ""), 2000);
+            }
+
+            /* Special rule: Mahan matches ONLY Saiyuri */
+            function isValidMatch(l, r) {
+                if (l === "Mahan" && r && r !== "Saiyuri") return false;
+                if (r === "Mahan" && l && l !== "Saiyuri") return false;
+                if (l === "Saiyuri" && r && r !== "Mahan") return false;
+                if (r === "Saiyuri" && l && l !== "Mahan") return false;
+                return true;
+            }
+
+            /* Pick name */
+            let history = [];
+            function pickName(n) {
+                if (!leftSlot.value) {
+                    if (!isValidMatch(n, rightSlot.value)) {
+                        showError("Mahan’s soulmate is only Saiyuri 💖");
+                        return;
+                    }
+                    leftSlot.value = n;
+                    history.push("left");
+                } else if (!rightSlot.value) {
+                    if (!isValidMatch(leftSlot.value, n)) {
+                        if (leftSlot.value == "Mahan") {
+                            showError("Mahan’s soulmate is only Saiyuri 💖");
+                        } else if (leftSlot.value == "Saiyuri") {
+                            showError("Saiyuri’s soulmate is only Mahan💖");
+                        }
+                        return;
+                    }
+                    rightSlot.value = n;
+                    history.push("right");
+                } else {
+                    showError("Both sides filled. Undo or Save.");
+                    return;
+                }
+
+                updateHeart();
+            }
+
+            /* Undo */
+            document.getElementById("undoBtn").onclick = () => {
+                if (history.length === 0) return;
+                let last = history.pop();
+                if (last === "left") leftSlot.value = null;
+                else rightSlot.value = null;
+                updateHeart();
+            };
+
+            /* Surprise me */
+            document.getElementById("surpriseBtn").onclick = () => {
+                let l, r;
+
+                // Prioritize Mahan-Saiyuri pairing
+                if (Math.random() < 0.3) {
+                    l = "Mahan";
+                    r = "Saiyuri";
+                } else {
+                    l = names[Math.floor(Math.random() * names.length)];
+                    r = names[Math.floor(Math.random() * names.length)];
+                    if (!isValidMatch(l, r)) {
+                        l = "Mahan";
+                        r = "Saiyuri";
+                    }
+                }
+
+                leftSlot.value = l;
+                rightSlot.value = r;
+                history.push("left", "right");
+                updateHeart();
+            };
+
+            /* Save to LocalStorage */
+            document.getElementById("saveBtn").onclick = () => {
+                if (!leftSlot.value || !rightSlot.value) {
+                    showError("Complete the pair first.");
+                    return;
+                }
+                localStorage.setItem("savedPair", leftSlot.value + " 💖 " + rightSlot.value);
+                localStorage.setItem("leftSlot", leftSlot.value);
+                localStorage.setItem("rightSlot", rightSlot.value);
+                showError("Saved!");
+            };
+
+            /* -----------------------------------------------------------
+   CERTIFICATE
+------------------------------------------------------------ */
+            document.getElementById("makeCertBtn").onclick = () => {
+                if (!leftSlot.value || !rightSlot.value) {
+                    showError("Complete the pair first.");
+                    return;
+                }
+
+                const certBox = document.getElementById("certBox");
+                certBox.innerHTML = `
+        <h2>${leftSlot.value} 💖 ${rightSlot.value}</h2>
+        <p style="margin-top:20px;font-size:20px;">
+            Forever linked in neon light ✨
+        </p>
+        <p style="margin-top:20px;">
+            Date: ${new Date().toLocaleString()}
+        </p>
+    `;
+                showPage(3);
+            };
+
+            /* -----------------------------------------------------------
+   START BUTTON
+------------------------------------------------------------ */
+            document.getElementById("startBtn").onclick = () => showPage(2);
+        </script>
+    </body>
+</html>
