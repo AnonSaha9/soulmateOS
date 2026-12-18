@@ -28,7 +28,7 @@
       "folder": "will-u-be-my-frnd",
       "icon": "🤝",
       "date": "",
-      "tags": ["interactive", "YesNo"]
+      "tags": ["interactive", "yesno"]
     },
     {
       "id": "matcher",
@@ -127,7 +127,8 @@
       "path": "gifts/anniversary2026-v2/index.html",
       "icon": "⏳",
       "date": "",
-      "tags": ["anniversary", "countdown"]
+      "tags": ["anniversary", "countdown"],
+      "requires": "PHP"
     },
     {
       "id": "anniversary2026-v1",
@@ -175,10 +176,10 @@
       "tags": ["birthday"]
     },
     {
-      "id": "bday2026_mahan",
+      "id": "bday2026-mahan",
       "title": "Birthday 2026 Mahan",
-      "description": "The nicest gift I've ever receive🥹🥹🥹",
-      "folder": "bday2026_Mahan",
+      "description": "The nicest gift I've ever received🥹🥹🥹",
+      "folder": "bday2026-mahan",
       "icon": "🎂",
       "date": "",
       "tags": ["birthday"]
