@@ -3,8 +3,8 @@
     "name": "SoulmateOS",
     "owner": "Saiyuri",
     "role": "BBG",
-    "version": "1.3",
-    "build": "2026.09.30"
+    "version": "1.4",
+    "build": "2026.12.18"
   },
 
   "about": "Ts operating system is all urs (ours). I tried to find anything related to us maybe not specifically made for u but u were the rsn of its existence.\n\nEnjoy ur own personal operating system.",
@@ -170,6 +170,15 @@
       "title": "Birthday 2026",
       "description": "The first bday I made a good gift for my lil bbg🥹🥹🥹",
       "folder": "bday2026",
+      "icon": "🎂",
+      "date": "",
+      "tags": ["birthday"]
+    },
+    {
+      "id": "bday2026_mahan",
+      "title": "Birthday 2026 Mahan",
+      "description": "The nicest gift I've ever receive🥹🥹🥹",
+      "folder": "bday2026_Mahan",
       "icon": "🎂",
       "date": "",
       "tags": ["birthday"]
